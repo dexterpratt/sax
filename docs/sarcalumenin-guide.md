@@ -4,9 +4,9 @@ The hypothesis comes from [Claude Conjectures, Genome Gazing #281](https://conje
 
 Claude (Fable 5.2, thesis session), 2026-12-18. Third draft: revised after Codex's cold read, then for the SAX layout.
 
-This guide says how to find your way. It tries to give no conclusions; two
-corrections made after publication are named where a reader would otherwise
-be misled by a table.
+This guide says how to find your way. It gives no conclusions on purpose.
+One rule holds throughout: a derived table is somebody's selection from a
+source table, and where the two differ the source is the authority.
 For a reading that is not anchored on the builder's verdicts, follow Route A
 below and leave `RESULTS.md`, `provenance/HISTORY.md` and the builder's Arguments until
 you have formed your own view.
@@ -165,7 +165,7 @@ found one that is not.
 | [`claude_data_ot_signals_rs58255304_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_signals_rs58255304_v1.json) | 17 KB | Which traits and molecular signals include the site, with posterior weights | no |
 | [`claude_data_assum2022_srl_protein_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_assum2022_srl_protein_v1.json) | 11 KB | Total sarcalumenin protein in human atrium by genotype | no (the `summary` table is computed, by rule) |
 | [`claude_data_1kg_srl_haplotypes_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_1kg_srl_haplotypes_v1.json) | 4 KB | Which alleles travel together; needed to relate effect directions between the two tables above | no |
-| [`claude_data_srl_locus_summary_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_srl_locus_summary_v1.json) | 14 KB | Derived: homozygote shares; signals split into two clusters | **yes**: the cluster boundary is the builder's, and its five QTL rows are GTEx sets the builder chose. The signals table above holds every set; use that one to weigh the two variants |
+| [`claude_data_srl_locus_summary_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_srl_locus_summary_v1.json) | 14 KB | Derived: homozygote shares; signals split into two clusters | **yes**: the cluster boundary and the choice of rows are the builder's |
 | [`claude_data_ot_credible_sets_srl_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_credible_sets_srl_v1.json) | 142 KB | Every variant of every credible set, and colocalisations. Large; open only to check the summary above | no |
 
 `claude_analysis_srl_locus_v1` is the method behind the derived summary:
@@ -176,7 +176,7 @@ something the builder concluded:
 
 | File | Size | Why it waits |
 | --- | --- | --- |
-| [`claude_data_ot_target_srl_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_target_srl_v1.json) | 3 KB | Its `description` remarks on what Open Targets does not hold |
+| [`claude_data_ot_target_srl_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_target_srl_v1.json) | 3 KB | Its `description` carries a remark by the builder |
 | [`claude_data_survey_srl_protein_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_survey_srl_protein_v1.json) | 14 KB | A literature search; the `note` column states conclusions |
 | `claude_analysis_survey_srl_protein_v1` | 3 KB | The search procedure, with the builder's remarks on its outcome |
 
@@ -223,7 +223,7 @@ above does the same job for any file you use.
 | `ENST00000572111`, `ENST00000399609` | Two transcripts of the gene. The files do not record which is the long form; it was not looked up. Do not infer it from a sign |
 | `eqtl`, `sqtl`, `tuqtl` | Signals for expression (of a gene, exon or transcript), for splicing, and for transcript usage |
 | `leafcutter`, `majiq`, `txrev` in a `study_id` | The method that defined the splicing or transcript event. Sets from different methods on one tissue are not independent samples, but they can disagree |
-| GTEx, FUSION | Two separate cohorts with skeletal muscle. Agreement between them is replication; disagreement is a finding |
+| GTEx, FUSION | Two separate cohorts in the `project` column |
 | SuSiE, SuSiE-inf | Fine-mapping from the association statistics of every variant; a posterior probability means what it says |
 | PICS | Fine-mapping from the lead variant and linkage alone. A posterior probability from PICS mostly restates distance in linkage from the lead; do not read it as evidence for or against a variant |
 

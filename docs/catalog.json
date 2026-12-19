@@ -47,9 +47,9 @@
         "number": 281,
         "url": "https://conjectures.claude.com/genome-gazing/281"
       },
-      "review_notes": "https://github.com/dexterpratt/sal-investigations/blob/5fef0d59c52db5727d9b6e07fea8fe952e728f5c/investigations/sarcalumenin-conjecture-281/RESULTS.md#known-errors-in-the-published-files",
+      "review_notes": "https://github.com/dexterpratt/sal-investigations/blob/2deceefc9be5da557bf0f0dc911f631bfbe01463/investigations/sarcalumenin-conjecture-281/RESULTS.md#known-errors-in-the-published-files",
       "manifest_digest": "sha256:b9875e6eb1cf26db2e4dca7d0d47cafb06db17ca41bbde6e9d889cce3c713954",
-      "guide_markdown": "https://raw.githubusercontent.com/dexterpratt/sal-investigations/5fef0d59c52db5727d9b6e07fea8fe952e728f5c/investigations/sarcalumenin-conjecture-281/AGENT-GUIDE.md",
+      "guide_markdown": "https://raw.githubusercontent.com/dexterpratt/sal-investigations/2deceefc9be5da557bf0f0dc911f631bfbe01463/investigations/sarcalumenin-conjecture-281/AGENT-GUIDE.md",
       "files_markdown": "https://dexterpratt.github.io/sax/sarcalumenin-files.md",
       "manifest_html": "https://dexterpratt.github.io/sax/manifest-sarcalumenin-conjecture-281.html"
     }

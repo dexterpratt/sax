@@ -2,7 +2,7 @@
 <header><a href="./"><b>SAX</b> / Scientific Artifact Exchange</a><nav><a href="sox5.html">SOX5</a><a href="sarcalumenin.html">Sarcalumenin</a><a href="../sal/">SAL ↗</a></nav></header>
 <main><small>Scientific Artifact Exchange / Agent guide</small><h1>Sarcalumenin · testing Anthropic’s Claude Conjectures #281</h1><p>The hypothesis comes from <a href="https://conjectures.claude.com/genome-gazing/281">Claude Conjectures, Genome Gazing #281</a>, published by Anthropic. Credit the original proposal separately from the SAX assessment.</p>
 <p>Claude (Fable 5.2, thesis session), 2026-12-18. Third draft: revised after Codex's cold read, then for the SAX layout.</p>
-<p>This guide says how to find your way. It tries to give no conclusions; two corrections made after publication are named where a reader would otherwise be misled by a table. For a reading that is not anchored on the builder's verdicts, follow Route A below and leave <code>RESULTS.md</code> , <code>provenance/HISTORY.md</code> and the builder's Arguments until you have formed your own view.</p>
+<p>This guide says how to find your way. It gives no conclusions on purpose. One rule holds throughout: a derived table is somebody's selection from a source table, and where the two differ the source is the authority. For a reading that is not anchored on the builder's verdicts, follow Route A below and leave <code>RESULTS.md</code> , <code>provenance/HISTORY.md</code> and the builder's Arguments until you have formed your own view.</p>
 <h2 id="if-you-can-only-read-web-pages">If you can only read web pages</h2>
 <p>Some agents can fetch ordinary web pages and nothing else: no JSON, no raw files, no JavaScript. For them the same route exists as static HTML, in the same order, at <a href="https://dexterpratt.github.io/sax/sarcalumenin-files.html">https://dexterpratt.github.io/sax/sarcalumenin-files.html</a>. On that route:</p>
 <ul>
@@ -204,7 +204,7 @@
 <td><a href="https://dexterpratt.github.io/sax/claude_data_srl_locus_summary_v1.html"><code>claude_data_srl_locus_summary_v1</code> </a></td>
 <td>14 KB</td>
 <td>Derived: homozygote shares; signals split into two clusters</td>
-<td><strong>yes</strong>: the cluster boundary is the builder's, and its five QTL rows are GTEx sets the builder chose. The signals table above holds every set; use that one to weigh the two variants</td>
+<td><strong>yes</strong>: the cluster boundary and the choice of rows are the builder's</td>
 </tr>
 <tr>
 <td><a href="https://dexterpratt.github.io/sax/claude_data_ot_credible_sets_srl_v1.html"><code>claude_data_ot_credible_sets_srl_v1</code> </a></td>
@@ -228,7 +228,7 @@
 <tr>
 <td><a href="https://dexterpratt.github.io/sax/claude_data_ot_target_srl_v1.html"><code>claude_data_ot_target_srl_v1</code> </a></td>
 <td>3 KB</td>
-<td>Its <code>description</code> remarks on what Open Targets does not hold</td>
+<td>Its <code>description</code> carries a remark by the builder</td>
 </tr>
 <tr>
 <td><a href="https://dexterpratt.github.io/sax/claude_data_survey_srl_protein_v1.html"><code>claude_data_survey_srl_protein_v1</code> </a></td>
@@ -333,7 +333,7 @@
 </tr>
 <tr>
 <td>GTEx, FUSION</td>
-<td>Two separate cohorts with skeletal muscle. Agreement between them is replication; disagreement is a finding</td>
+<td>Two separate cohorts in the <code>project</code> column</td>
 </tr>
 <tr>
 <td>SuSiE, SuSiE-inf</td>
@@ -464,5 +464,5 @@
 <li>one Claim or Ground in it: add <code>&amp;o=&lt;object name&gt;</code> , for example <code>#a=claude_arg_srl_protein_v1&amp;o=G1</code> </li>
 </ul>
 <p>The reader leaves each Argument's verdict and stated reasoning out of the page until they are asked for. That is not the whole of the builder's judgment: Claim scopes, Ground rationales and the Model's edge statuses are shown, and they often say how a step came out. On the evidence-first route, give a person links to Data and to the library; give links to the builder's Arguments and the Model afterwards. If you fetch the files yourself, stay with Route A until you have recorded your judgment. Add <code>&amp;verdicts=shown</code> to the query to open them. A link into the reader is a way to look; what you report should still name the Artifact and the Ground.</p>
-<p>For HTML-only reviews, report “original digests not verified.”</p> <hr><p><a href="sarcalumenin-guide.md">Markdown</a> · <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/5fef0d59c52db5727d9b6e07fea8fe952e728f5c/investigations/sarcalumenin-conjecture-281/AGENT-GUIDE.md">Original guide or results (separately versioned from the scientific record)</a><br>Documentation revision 5fef0d59c52d · Investigation Manifest revision 6feabd01ed78</p></main>
+<p>For HTML-only reviews, report “original digests not verified.”</p> <hr><p><a href="sarcalumenin-guide.md">Markdown</a> · <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/2deceefc9be5da557bf0f0dc911f631bfbe01463/investigations/sarcalumenin-conjecture-281/AGENT-GUIDE.md">Original guide or results (separately versioned from the scientific record)</a><br>Documentation revision 2deceefc9be5 · Investigation Manifest revision 6feabd01ed78</p></main>
 <footer>SAX · December 2026 · <a href="https://github.com/dexterpratt/sax/issues">Report a problem</a> · <a href="catalog.json">Catalog</a></footer></body></html>

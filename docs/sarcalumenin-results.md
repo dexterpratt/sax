@@ -20,7 +20,7 @@ under *Known errors in the published files*.
 | Step | Verdict | Basis |
 | --- | --- | --- |
 | The frameshifted allele is common | Supported | gnomAD counts reproduce the page: 22.8% of 75,984 genomes homozygous; 6% to 52% by ancestry group |
-| The haplotype lowers long-form exon use | Supported | The page's allele-specific reads; five exon or splicing QTL signals |
+| The haplotype lowers long-form exon use | Supported | The page's allele-specific reads; exon-level QTL signals in left ventricle, atrium and skeletal muscle, the last in two cohorts |
 | The frameshift site is the cause of that | ~~Favoured of two~~ **Unresolved between the two** (corrected 2026-12-19; see *Known errors*) | As first written, from five GTEx sets only: posterior weight near 1.0 in skeletal muscle; 0.66 to 0.94 in left ventricle, with one junction signal favouring rs9924822. The page already names this rival |
 | Less, and mostly shortened, long-form protein in tissue | A prediction | No form-specific tissue measurement by genotype was found. Atrial total protein (the data the page drew on) shows nothing at 5% FDR |
 | QRS: association | Supported | Lead variant and direction confirmed. ~~Effect size confirmed~~: it was not checked (corrected 2026-12-19) |
@@ -116,7 +116,27 @@ Found by a second cold reader, 2026-12-19, and checked against the files:
   Argument cites none of the eight. "Favoured of two" in the table above
   should read **unresolved between the two** until an Argument weighs all
   thirteen.
-- The same Argument, Ground G1: a one-variant set at 0.999 in which
+  Two cautions on this correction itself. The thirteen sets are not thirteen
+  independent tests: several use the same donors and different measurements,
+  and for some (a junction at 4,197,916–4,203,261; two that concern
+  `ENST00000399609`) the bearing on the long-form exon was never
+  established. And FUSION has 288 donors against 871 in GTEx; with r² of
+  0.997 between the variants, the disagreement may be noise or the handling
+  of an indel, not a finding about biology. Neither reading was tested.
+- **The same selection error, where it spread** (found by a third cold
+  reader, 2026-12-19, and checked). Three statements say that the variants
+  downstream of the exon never appear in a splicing or expression credible
+  set for the gene: the verdict of `claude_arg_srl_rate_hcm_v1`, Ground G4 of
+  `claude_arg_srl_qrs_v1`, and a rationale in
+  `claude_arg_srl_splicing_variant_v1`. Each is true of the five sets the
+  builder chose and false of the signals table, where nine sets for the gene
+  are led by a downstream variant: one in left ventricle (a splicing
+  junction, lead rs889807, p = 1.1e-19) and eight in other tissues, among
+  them sets led by rs9930802 and rs28575249, the leads of two of the
+  heart-rate and cardiomyopathy signals. "Not attributable to the frameshift
+  site" still follows from the posterior weights; "a separate signal with no
+  molecular counterpart" does not.
+- `claude_arg_srl_splicing_variant_v1`, Ground G1: a one-variant set at 0.999 in which
   rs9924822 is absent. With r² of 0.997 between the two variants, absence
   more probably means the variant was not tested in that set than that it was
   excluded. The Ground is weaker than its place in the Argument suggests.
