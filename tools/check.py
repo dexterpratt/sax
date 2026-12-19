@@ -46,7 +46,7 @@ for name in ['index.html','sarcalumenin.html','AGENT-GUIDE.md','sarcalumenin-fil
     s=(root/name).read_text()
     assert srl['hypothesis_source']['url'] in s and 'Claude Conjectures' in s
 first,last=(root/'sarcalumenin-files.md').read_text().split('## After recording')
-for n in ('claude_data_survey_srl_protein_v1.json','claude_data_ot_target_srl_v1.json'):
+for n in ('claude_analysis_survey_srl_protein_v1.json','claude_data_survey_srl_protein_v1.json','claude_data_ot_target_srl_v1.json'):
     assert n not in first and n in last
 print('Manifest metadata, attribution and independent reading order passed')
 # Traverse only static HTML, starting with the two URLs in each prompt.

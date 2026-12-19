@@ -99,6 +99,15 @@
 <li><code>claude_arg_conjecture_281_assessment_v1</code> : the <code>rationale</code> names a review file by a path that is not in this repository.</li>
 <li><code>claude_analysis_srl_locus_v1</code> : the program is stored as it was run, and reads files from a folder layout that no longer exists.</li>
 </ul>
+<p>Found by a second cold reader, 2026-12-19, and checked against the files:</p>
+<ul>
+<li><code>claude_arg_srl_splicing_variant_v1</code> , Claim C1 and the verdict: <strong>the weight on the frameshift site in skeletal muscle is overstated.</strong> C1 is scoped to GTEx v10 and rests on sets chosen by the builder. The signals table of <code>claude_data_ot_signals_rs58255304_v1</code> holds thirteen skeletal-muscle sets for the gene. Five GTEx sets give the site 0.93 to 1.00. The other eight give it 0.05 to 0.24: all five from FUSION (an independent muscle cohort), led by rs9924822 or another linked variant, and three from GTEx, among them the junction of the long-form exon itself (<code>217ede6e…</code> , 0.10) and a transcript-usage set (<code>410e1fb8…</code> , 0.05). The Argument cites none of the eight. "Favoured of two" in the table above should read <strong>unresolved between the two</strong> until an Argument weighs all thirteen.</li>
+<li>The same Argument, Ground G1: a one-variant set at 0.999 in which rs9924822 is absent. With r² of 0.997 between the two variants, absence more probably means the variant was not tested in that set than that it was excluded. The Ground is weaker than its place in the Argument suggests.</li>
+<li>"QRS: association" in the table above says the page's effect size was confirmed. Only the direction and the lead variant were. <code>lead_beta</code> is 0.0267 in units the table does not record; the Model's "~0.2 ms per allele" repeats the page's figure.</li>
+<li><code>claude_analysis_survey_srl_protein_v1</code> : the procedure says the Zenodo deposit of the atrial study was not opened. It was opened afterwards and is <code>claude_data_assum2022_srl_protein_v1</code> ; the survey's <code>candidates</code> table says so. The procedure text is stale.</li>
+<li>The atrial cohort is given as "73-75", "about 75" and "about 73" in three files. The study's own number was not recorded.</li>
+<li>This note: "All 22 Artifacts" below should read 26 (17 here, 9 in the library).</li>
+</ul>
 <h2 id="what-the-test-showed-about-sal-01">What the test showed about SAL-0.1</h2>
 <p>Issues, for Dexter to weigh. None is decided.</p>
 <ol type="1">
@@ -117,5 +126,5 @@
 <li><strong>Remote content pinned by digest (ATTR-10)</strong> cannot be rechecked without fetching it again.</li>
 <li><strong>Verdicts sit in the Artifacts</strong>, so a reader given the collection is not blind to them. A reader who wants an independent view needs a route that avoids <code>verdict</code> and <code>rationale</code> at first.</li>
 </ol>
-<hr><p><a href="sarcalumenin-results.md">Markdown</a> · <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/3a6c7b901688ed05793fa25b85a426f9cda5074b/investigations/sarcalumenin-conjecture-281/RESULTS.md">Original guide or results (separately versioned from the scientific record)</a></p></main>
+<hr><p><a href="sarcalumenin-results.md">Markdown</a> · <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/5b86c618b50f55ee5965afba5b71bb2900b3ce99/investigations/sarcalumenin-conjecture-281/RESULTS.md">Original guide or results (separately versioned from the scientific record)</a><br>Documentation revision 5b86c618b50f · Investigation Manifest revision 6feabd01ed78</p></main>
 <footer>December 2026 · Agent-built draft awaiting expert review. <a href="https://github.com/dexterpratt/sax/issues">Report a problem</a> · <a href="catalog.json">Catalog</a></footer></body></html>

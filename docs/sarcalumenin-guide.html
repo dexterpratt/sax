@@ -3,6 +3,15 @@
 <main><small>Scientific Artifact Exchange / Guide</small><h1>Sarcalumenin · testing Anthropic’s Claude Conjectures #281</h1><p class="origin">These HTML pages render the published files. If you can only read HTML, report “original digests not verified.” You can still assess the evidence shown here.</p> <p>The hypothesis comes from <a href="https://conjectures.claude.com/genome-gazing/281">Claude Conjectures, Genome Gazing #281</a>, published by Anthropic. Credit the original proposal separately from the SAX assessment.</p>
 <p>Claude (Fable 5.2, thesis session), 2026-12-18. Third draft: revised after Codex's cold read, then for the SAX layout.</p>
 <p>This guide says how to find your way. It gives no conclusions on purpose. For a reading that is not anchored on the builder's verdicts, follow Route A below and leave <code>RESULTS.md</code> , <code>provenance/HISTORY.md</code> and the builder's Arguments until you have formed your own view.</p>
+<h2 id="if-you-can-only-read-web-pages">If you can only read web pages</h2>
+<p>Some agents can fetch ordinary web pages and nothing else: no JSON, no raw files, no JavaScript. For them the same route exists as static HTML, in the same order, at <a href="https://dexterpratt.github.io/sax/sarcalumenin-files.html">https://dexterpratt.github.io/sax/sarcalumenin-files.html</a>. On that route:</p>
+<ul>
+<li>Follow Route A below in its order; each file named here has a page there.</li>
+<li>Skip the instructions to fetch a <code>locations</code> entry, recompute a digest, read <code>manifest.json</code> or <code>pulls/</code> , or run <code>verify.py</code> . They need the original files. Say in your report: "original digests not verified".</li>
+<li>The pages are generated from the JSON files. You cannot check a page against its file; say so too.</li>
+<li>Links marked "interactive reader" need JavaScript. Leave them.</li>
+<li>Everything under <em>How an address resolves</em> is done for you by the links beside each citation.</li>
+</ul>
 <h2 id="what-this-is">What this is</h2>
 <p>One published hypothesis taken through a formal representation of scientific argument (SAL-0.1). The hypothesis is conjecture 281 of Anthropic's <em>Genome Gazing</em> catalog, <a href="https://conjectures.claude.com/genome-gazing/281">https://conjectures.claude.com/genome-gazing/281</a>, about a common frameshifted allele of the human gene <em>SRL</em> (sarcalumenin).</p>
 <p>The collection holds, as separate files:</p>
@@ -156,7 +165,7 @@
 </tbody>
 </table></div>
 <p>Check the reconstruction against the page, including its methods paragraphs. Stop when each Claim you care about is matched to a passage, or you have found one that is not.</p>
-<p><strong>2. The data.</strong> Begin with the first four datasets. Defer the Open Targets target description and protein survey notes until Route B.</p>
+<p><strong>2. The data.</strong> Enough for the question is the first four (about 35 KB).</p>
 <div class="data"><table>
 <thead>
 <tr>
@@ -192,12 +201,6 @@
 <td>no</td>
 </tr>
 <tr>
-<td><a href="https://dexterpratt.github.io/sax/claude_data_ot_target_srl_v1.html"><code>claude_data_ot_target_srl_v1</code> </a></td>
-<td>3 KB</td>
-<td>What Open Targets holds for the gene</td>
-<td>a remark in <code>description</code> </td>
-</tr>
-<tr>
 <td><a href="https://dexterpratt.github.io/sax/claude_data_ot_credible_sets_srl_v1.html"><code>claude_data_ot_credible_sets_srl_v1</code> </a></td>
 <td>142 KB</td>
 <td>Every variant of every credible set, and colocalisations. Large; open only to check the summary below</td>
@@ -209,16 +212,37 @@
 <td>Derived: homozygote shares; signals split into two clusters</td>
 <td><strong>yes</strong>: the cluster boundary is the builder's</td>
 </tr>
+</tbody>
+</table></div>
+<p><code>claude_analysis_srl_locus_v1</code> is the method behind the derived summary: a procedure and code, no verdict, safe to read here.</p>
+<p>Leave these three until you have written your verdicts. Each tells you something the builder concluded:</p>
+<div class="data"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Size</th>
+<th>Why it waits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://dexterpratt.github.io/sax/claude_data_ot_target_srl_v1.html"><code>claude_data_ot_target_srl_v1</code> </a></td>
+<td>3 KB</td>
+<td>Its <code>description</code> remarks on what Open Targets does not hold</td>
+</tr>
 <tr>
 <td><a href="https://dexterpratt.github.io/sax/claude_data_survey_srl_protein_v1.html"><code>claude_data_survey_srl_protein_v1</code> </a></td>
 <td>14 KB</td>
-<td>Derived: a literature search for protein measurements</td>
-<td><strong>yes</strong>: the <code>note</code> column states conclusions. Leave for Route B</td>
+<td>A literature search for protein measurements; the <code>note</code> column states conclusions</td>
+</tr>
+<tr>
+<td><code>claude_analysis_survey_srl_protein_v1</code> </td>
+<td>3 KB</td>
+<td>The search procedure; it says what the search failed to find</td>
 </tr>
 </tbody>
 </table></div>
-<p>The two <code>claude_analysis_*</code> files are the methods behind the derived tables. They hold procedures and code, no verdicts, and are safe to read here.</p>
-<p><strong>3. The papers</strong> (mouse work on what the gene does; they do not bear on whether the variant shortens the protein). Each extraction is large; the <code>verdict</code> , the primary Claim and any mention of isoforms may be all you need.</p>
+<p><strong>3. The papers</strong> (three studies of mice lacking the gene). Each extraction is large; the <code>verdict</code> , the primary Claim and any mention of isoforms may be all you need.</p>
 <div class="data"><table>
 <thead>
 <tr>
@@ -292,8 +316,32 @@
 <td>Position bins chosen by the builder in the locus Analysis, not a property of the data</td>
 </tr>
 <tr>
-<td><code>ex_</code> , <code>sq_</code> , <code>tx_</code> + <code>sm</code> , <code>lv</code> </td>
-<td>Exon, splicing and transcript QTL signals in skeletal muscle and left ventricle</td>
+<td>Long-form exon</td>
+<td>The exon at chr16:4,206,727–4,208,104 (GRCh38). Ids that end <code>_16_4206727_4208104</code> are its exon-level signals; junction ids that name 4206727 or 4208104 are splices into or out of it</td>
+</tr>
+<tr>
+<td><code>ENST00000572111</code> , <code>ENST00000399609</code> </td>
+<td>Two transcripts of the gene. The files do not record which is the long form; it was not looked up. Do not infer it from a sign</td>
+</tr>
+<tr>
+<td><code>eqtl</code> , <code>sqtl</code> , <code>tuqtl</code> </td>
+<td>Signals for expression (of a gene, exon or transcript), for splicing, and for transcript usage</td>
+</tr>
+<tr>
+<td><code>leafcutter</code> , <code>majiq</code> , <code>txrev</code> in a <code>study_id</code> </td>
+<td>The method that defined the splicing or transcript event. Sets from different methods on one tissue are not independent samples, but they can disagree</td>
+</tr>
+<tr>
+<td>GTEx, FUSION</td>
+<td>Two separate cohorts with skeletal muscle. Agreement between them is replication; disagreement is a finding</td>
+</tr>
+<tr>
+<td>SuSiE, SuSiE-inf</td>
+<td>Fine-mapping from the association statistics of every variant; a posterior probability means what it says</td>
+</tr>
+<tr>
+<td>PICS</td>
+<td>Fine-mapping from the lead variant and linkage alone. A posterior probability from PICS mostly restates distance in linkage from the lead; do not read it as evidence for or against a variant</td>
 </tr>
 </tbody>
 </table></div>
@@ -333,7 +381,23 @@
 </tr>
 <tr>
 <td><code>beta_sign</code> (<code>colocalisations</code> , <code>coloc</code> )</td>
-<td>As Open Targets reports it for a pair of signals: 1 if their effects run the same way, −1 if opposite</td>
+<td>As Open Targets reports it for a pair of signals: 1 if their effects run the same way, −1 if opposite, 0 as returned where it gives neither; a 0 was not interpreted here</td>
+</tr>
+<tr>
+<td><code>consequence</code> (<code>members</code> )</td>
+<td>Open Targets' annotation for the transcript it chose. It says <code>intron_variant</code> for rs58255304 and rs9924822, which this work calls the frameshift site and the missense marker after the conjecture page. The two were not reconciled; the names depend on which transcript is read</td>
+</tr>
+<tr>
+<td><code>in_95_set</code> , <code>r2_with_lead</code> (<code>members</code> )</td>
+<td>Whether the variant is inside the 95% credible set; its linkage with the set's lead</td>
+</tr>
+<tr>
+<td><code>n_colocalisations</code> , <code>locus_to_gene</code> (<code>sets</code> )</td>
+<td>Count of colocalisation rows held for the set; Open Targets' gene-assignment score, blank where none</td>
+</tr>
+<tr>
+<td><code>allele1</code> , <code>allele2</code> , <code>t</code> , <code>n</code> </td>
+<td>The two alleles as the study lists them; the test statistic; the sample size</td>
 </tr>
 <tr>
 <td><code>effect_allele</code> (Assum tables)</td>
@@ -380,5 +444,5 @@
 <li>one Claim or Ground in it: add <code>&amp;o=&lt;object name&gt;</code> , for example <code>#a=claude_arg_srl_protein_v1&amp;o=G1</code> </li>
 </ul>
 <p>The reader leaves each Argument's verdict and stated reasoning out of the page until they are asked for. That is not the whole of the builder's judgment: Claim scopes, Ground rationales and the Model's edge statuses are shown, and they often say how a step came out. On the evidence-first route, give a person links to Data and to the library; give links to the builder's Arguments and the Model afterwards. If you fetch the files yourself, stay with Route A until you have recorded your judgment. Add <code>&amp;verdicts=shown</code> to the query to open them. A link into the reader is a way to look; what you report should still name the Artifact and the Ground.</p>
-<hr><p><a href="sarcalumenin-guide.md">Markdown</a> · <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/3a6c7b901688ed05793fa25b85a426f9cda5074b/investigations/sarcalumenin-conjecture-281/AGENT-GUIDE.md">Original guide or results (separately versioned from the scientific record)</a></p></main>
+<hr><p><a href="sarcalumenin-guide.md">Markdown</a> · <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/5b86c618b50f55ee5965afba5b71bb2900b3ce99/investigations/sarcalumenin-conjecture-281/AGENT-GUIDE.md">Original guide or results (separately versioned from the scientific record)</a><br>Documentation revision 5b86c618b50f · Investigation Manifest revision 6feabd01ed78</p></main>
 <footer>December 2026 · Agent-built draft awaiting expert review. <a href="https://github.com/dexterpratt/sax/issues">Report a problem</a> · <a href="catalog.json">Catalog</a></footer></body></html>

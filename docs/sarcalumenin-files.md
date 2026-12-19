@@ -4,11 +4,9 @@ Hypothesis from [Anthropic’s Claude Conjectures · Genome Gazing #281](https:/
 
 [Read the question](https://dexterpratt.github.io/sax/sarcalumenin.html) · [Case guide](https://dexterpratt.github.io/sax/sarcalumenin-guide.html) · [Investigation Manifest](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/manifest.json)
 
-Start with the question and source material. Keep the original authors’ interpretation distinct from your own. Record what each observation measures and what it cannot establish. Do not open the investigator review until you have recorded your judgment.
-
 Read the case guide first. Start with the count and signal tables. The locus summary is derived. Consult the full credible sets only to check details. Defer the protein survey and target description to the audit because they contain investigator interpretations.
 
-[Column glossary](https://dexterpratt.github.io/sax/sarcalumenin-guide.html#columns-that-need-explaining) · Sizes below refer to the original JSON. The HTML renderings vary in size. Start with the hypothesis, then the first four datasets. Use the derived summary for a quick check and the full credible sets for an audit. Read the method descriptions without running the programs.
+[Column glossary](https://dexterpratt.github.io/sax/sarcalumenin-guide.html#columns-that-need-explaining) · Sizes below refer to the original JSON. The HTML renderings vary in size. Read the method descriptions without running the programs.
 
 ## claude-conjectures-281
 
@@ -29,7 +27,6 @@ Read the case guide first. Start with the count and signal tables. The locus sum
 - Derived data · [SRL locus: reference-homozygote frequencies and fine-mapping summary of the cardiac signals](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_srl_locus_summary_v1.json) · 13.7 kB
 - Data · [Open Targets Platform 26.09: twelve credible sets at SRL in full, with their colocalisations](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_credible_sets_srl_v1.json) · 141.8 kB
 - Analysis · [Reference-homozygote frequencies, and where fine-mapping places the cardiac signals at SRL](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_analysis_srl_locus_v1.json) · 7.8 kB
-- Analysis · [Search for reports of sarcalumenin protein in human muscle by SRL genotype](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_analysis_survey_srl_protein_v1.json) · 2.6 kB
 
 ## pmid-15569689
 
@@ -58,6 +55,7 @@ Read the case guide first. Start with the count and signal tables. The locus sum
 
 - Data · [Open Targets Platform 26.09: mouse phenotypes and constraint for SRL (ENSG00000185739)](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_target_srl_v1.json) · 3.0 kB
 - Derived data · [Result of the search for sarcalumenin protein in human muscle by SRL genotype, 2026-12-18](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_survey_srl_protein_v1.json) · 13.7 kB
+- Analysis · [Search for reports of sarcalumenin protein in human muscle by SRL genotype](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_analysis_survey_srl_protein_v1.json) · 2.6 kB
 
 [Known errors and updated results](https://dexterpratt.github.io/sax/sarcalumenin-results.html#known-errors-in-the-published-files)
 
@@ -67,4 +65,3 @@ Read the case guide first. Start with the count and signal tables. The locus sum
 - [Whether the QRS-duration association at SRL is the long-form-exon effect](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_arg_srl_qrs_v1.json)
 - [Whether the heart-rate and cardiomyopathy signals at SRL are attributable to the frameshift](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_arg_srl_rate_hcm_v1.json)
 - [Which variant lowers use of the SRL long-form exon](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_arg_srl_splicing_variant_v1.json)
-- [Task model: from the SRL frameshift to cardiac traits](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_model_srl_pathway_v1.json)

@@ -98,6 +98,37 @@ supersedes them.
 - `claude_analysis_srl_locus_v1`: the program is stored as it was run, and
   reads files from a folder layout that no longer exists.
 
+Found by a second cold reader, 2026-12-19, and checked against the files:
+
+- `claude_arg_srl_splicing_variant_v1`, Claim C1 and the verdict: **the
+  weight on the frameshift site in skeletal muscle is overstated.** C1 is
+  scoped to GTEx v10 and rests on sets chosen by the builder. The signals
+  table of `claude_data_ot_signals_rs58255304_v1` holds thirteen
+  skeletal-muscle sets for the gene. Five GTEx sets give the site 0.93 to
+  1.00. The other eight give it 0.05 to 0.24: all five from FUSION (an
+  independent muscle cohort), led by rs9924822 or another linked variant, and
+  three from GTEx, among them the junction of the long-form exon itself
+  (`217ede6e…`, 0.10) and a transcript-usage set (`410e1fb8…`, 0.05). The
+  Argument cites none of the eight. "Favoured of two" in the table above
+  should read **unresolved between the two** until an Argument weighs all
+  thirteen.
+- The same Argument, Ground G1: a one-variant set at 0.999 in which
+  rs9924822 is absent. With r² of 0.997 between the two variants, absence
+  more probably means the variant was not tested in that set than that it was
+  excluded. The Ground is weaker than its place in the Argument suggests.
+- "QRS: association" in the table above says the page's effect size was
+  confirmed. Only the direction and the lead variant were. `lead_beta` is
+  0.0267 in units the table does not record; the Model's "~0.2 ms per allele"
+  repeats the page's figure.
+- `claude_analysis_survey_srl_protein_v1`: the procedure says the Zenodo
+  deposit of the atrial study was not opened. It was opened afterwards and is
+  `claude_data_assum2022_srl_protein_v1`; the survey's `candidates` table
+  says so. The procedure text is stale.
+- The atrial cohort is given as "73-75", "about 75" and "about 73" in three
+  files. The study's own number was not recorded.
+- This note: "All 22 Artifacts" below should read 26 (17 here, 9 in the
+  library).
+
 ## What the test showed about SAL-0.1
 
 Issues, for Dexter to weigh. None is decided.

@@ -45,8 +45,8 @@ origin_url='https://conjectures.claude.com/genome-gazing/281'
 origin='<p class="origin">Hypothesis from '+link(origin_url,'Anthropic’s Claude Conjectures · Genome Gazing #281')+'. The SAX investigation assesses that proposal separately.</p>'
 def page(path,label,title,body):
     if label.startswith('Sarcalumenin') and 'Source extraction' not in label:body=origin+body
-    if path in ['pathway.html','arguments/sarcalumenin-conjecture-281/claude_arg_srl_protein_v1.html','arguments/sarcalumenin-conjecture-281/claude_arg_conjecture_281_assessment_v1.html']:
-        body='<p>'+link('sarcalumenin-results.html#known-errors-in-the-published-files','Read the corrections to this release')+'</p>'+body
+    if path=='pathway.html' or label=='Sarcalumenin / Investigator judgment':
+        body='<section><strong>Correction to the published interpretation</strong><p>Which variant drives the splicing signal remains unresolved. The original argument omitted eight of thirteen skeletal-muscle signal sets. The QRS comparison confirms direction only. The original judgments appear below for audit.</p>'+link('sarcalumenin-results.html#known-errors-in-the-published-files','Review corrections and evidence')+'</section>'+body
     if path.startswith('arguments/'):
         def local(match):
             href=match[1]
@@ -88,10 +88,18 @@ def resolve(n,addr):
     elif sel.startswith(('row=','col=')):
         opts=dict(s.split('=',1) for s in sel.split('&')); rows=table(target,prop)
         if 'row'in opts:
+            idx=next(i for i,r in enumerate(rows) if next(iter(r.values()))==opts['row'])
+            if len(rows)>100:dest=target+'-'+prop+'-'+str(idx//100*100+1)+'.html'
+            dest+='#'+prop+'-row-'+str(idx+1)
             rows=[r for r in rows if next(iter(r.values()))==opts['row']]
             assert len(rows)==1
         text='\n'.join(' · '.join(k+' = '+v for k,v in r.items() if 'col' not in opts or k==opts['col']) for r in rows)
         assert text.strip()
+        if 'col' in opts and 'row' not in opts:
+            from collections import Counter
+            freq=Counter(text.splitlines())
+            text='Column counts ('+str(len(rows))+' rows)\n'+'\n'.join(k+' · '+str(v) for k,v in freq.items())
+            dest+='#'+prop
     elif sel.startswith('edge='):
         x=next(x for x in cx['edges'] if x['id']==int(sel[5:]))
         text=edge(x)+' · '+x['v']['status'];dest='pathway.html#e'+sel[5:]
@@ -112,7 +120,7 @@ for n,d in docs.items():
         if field in a:body+='<code>'+field+' = '+e(a[field])+'</code>'
     for ref in d['objects']:
         if ref['type']=='Reference':
-            body+='<details><summary>Reference · '+e(ref['name'])+'</summary><code>'+e(ref['locations'][0])+'</code><code>'+e(ref['digest'])+'</code></details>'
+            body+='<details><summary>Reference · '+e(ref['name'])+(' → '+e(ref['target_name']) if ref['target_name']!=ref['name'] else '')+'</summary><code>'+e(ref['locations'][0])+'</code><code>'+e(ref['digest'])+'</code></details>'
     body+='<p>'+e(a['purpose'])+'</p><section id="verdict"><small>'+heading+'</small><p>'+e(a['verdict'])+'</p><p>'+e(a['rationale'])+'</p></section>'
     if 'extraction_method' in a:body+='<details><summary>Extraction scope</summary><p>'+e(a['extraction_method'])+'</p></details>'
     body+='<h2>Claims and evidence</h2>'
@@ -165,11 +173,10 @@ page('sarcalumenin.html','Sarcalumenin / Evidence first','Does a common variant 
 <p>The reference allele (TC) is the frameshifted one. Assuming each person counted here has two called alleles at this site, how many people have two reference copies?</p>
 <details><summary>Check the calculation</summary><p>151,968 ÷ 2 gives 75,984 people. Of these, 24,102 have two deletion copies. Another 82,788 − (2 × 24,102) = 34,584 have one. That leaves 75,984 − 24,102 − 34,584 = 17,298 with two reference copies, or 22.8% of the sample.</p></details>{more(g)}</article>
 <h2>Which protein was measured?</h2><article><small>Human right atrial tissue · protein abundance</small>
-{facts([('Tests for SRL',q['tests_for_srl']),('Tests in the selected window',q['tests_in_window']),('Frameshift or marker tested',q['frameshift_or_marker_tested']),('Minimum false discovery rate',q['min_fdr'])])}
-<p>This dataset measures total sarcalumenin across forms. The conjecture concerns the long form. Which changes could a total measurement miss?</p>{more(p)}</article>
+<p>Inspect the atrial tissue data. Which variants and protein forms were measured? What comparison would the conjecture require?</p>{more(p)}</article>
 <section><small>Your assessment</small><p>Judge the frequency, protein and cardiac claims separately. For a full review, inspect the {link('sarcalumenin-files.html','data, methods and literature')} before opening the investigator’s findings.</p></section>
 {onward('pathway.html','Compare with the pathway model')}<p>{link(paths['claude_arg_conjecture_281_assessment_v1'],'Read the assessment')} · {link('sarcalumenin-results.html','Detailed results')}</p>{cite(srl)}""")
-body='<p>'+link(items[srl]['read']+'#a='+model,'Open the interactive pathway diagram')+' · '+link('sarcalumenin.html','Return to evidence')+' · '+link(paths['claude_arg_conjecture_281_assessment_v1'],'Full assessment')+' · '+more(model)+'</p><p>Each relationship below carries the investigator’s confidence and qualifications. Follow the supporting argument to inspect the evidence behind that step.</p>'
+body='<p>'+link(items[srl]['read']+'#a='+model,'Open the interactive pathway diagram')+' · '+link('sarcalumenin.html','Return to evidence')+' · '+link(paths['claude_arg_conjecture_281_assessment_v1'],'Full assessment')+' · '+link(urls[model],'Model JSON')+'</p><p>Each relationship below carries the investigator’s confidence and qualifications. Follow the supporting argument to inspect the evidence behind that step.</p>'
 for x in cx['edges']:
     v=x['v']
     body+=f'<article id="e{x["id"]}"><small>Edge {x["id"]} · {e(v["status"])}</small><h3>{e(edge(x))}</h3><p>{e(v.get("note",""))}</p>'+link(paths[v['justified_by'][1:]],'Why this relationship?')+'</article>'
@@ -187,11 +194,11 @@ for case,slug in [(sox,'sox5'),(srl,'sarcalumenin')]:
         lines[2]=lines[2].split(' · [Investigation')[0].replace('[Case guide]', '[Case guide without answers]')
         lines[4]='Record your answer before opening any sources below.'
         lines+=['','Use only the two passages on the question page for the first judgment. The publication JSON includes the abstract and the source Argument includes the authors’ conclusion. Open them afterwards to check your reading.','','## After recording your own judgment','',f'[Compare judgments]({i["review"]}) · [Investigation Manifest]({i["manifest"]})']
-    if case==srl:lines+=['','Read the case guide first. Start with the count and signal tables. The locus summary is derived. Consult the full credible sets only to check details. Defer the protein survey and target description to the audit because they contain investigator interpretations.']
+    if case==srl:lines[6:]=['Read the case guide first. Start with the count and signal tables. The locus summary is derived. Consult the full credible sets only to check details. Defer the protein survey and target description to the audit because they contain investigator interpretations.']
     delayed=[]
     if case==srl:
         sources=['claude-conjectures-281',case,'pmid-15569689','pmid-18006473','pmid-19502553']
-        lines+=['',f'[Column glossary]({i["guide"]}#columns-that-need-explaining) · Sizes below refer to the original JSON. The HTML renderings vary in size. Start with the hypothesis, then the first four datasets. Use the derived summary for a quick check and the full credible sets for an audit. Read the method descriptions without running the programs.']
+        lines+=['',f'[Column glossary]({i["guide"]}#columns-that-need-explaining) · Sizes below refer to the original JSON. The HTML renderings vary in size. Read the method descriptions without running the programs.']
     for key in sources if case==srl else sources+[case]:
         group=members[key]
         if key==srl:
@@ -206,14 +213,14 @@ for case,slug in [(sox,'sox5'),(srl,'sarcalumenin')]:
                 if a['type']!=kind or (kind=='Argument' and key==case):continue
                 what='Derived data' if a.get('produced_by') else 'Source interpretation' if kind=='Argument' else kind
                 title=a.get('title',n).replace('[','(').replace(']',')')
-                destination=delayed if n in ('claude_data_survey_srl_protein_v1','claude_data_ot_target_srl_v1') else lines
+                destination=delayed if n in ('claude_analysis_survey_srl_protein_v1','claude_data_survey_srl_protein_v1','claude_data_ot_target_srl_v1') else lines
                 destination.append(f'- {what} · [{title}]({urls[n]}) · {sizes[urls[n]]/1000:.1f} kB')
     if case==sox:lines+=['','## Investigator assessment','']
     else:lines+=['','## After recording your own judgment','',f'[Compare judgments]({i["review"]})','']
     lines+=delayed
     if case==srl:lines+=['',f'[Known errors and updated results]({home}sarcalumenin-results.html#known-errors-in-the-published-files)','']
     for n in members[case]:
-        if art(n)['type'] in ('Argument','Model'):lines.append(f'- [{art(n).get("title",n)}]({urls[n]})')
+        if art(n)['type']=='Argument':lines.append(f'- [{art(n).get("title",n)}]({urls[n]})')
     (out/(slug+'-files.md')).write_text('\n'.join(lines)+'\n')
 (out/'catalog.json').write_text(json.dumps(cat,indent=2)+'\n')
 
@@ -234,6 +241,7 @@ def markdown_page(stem,md,source=None):
     html=html.replace('href="RESULTS.md"', 'href="sarcalumenin-results.html"')
     html=html.replace('<table>', '<div class="data"><table>').replace('</table>','</table></div>')
     links=link(stem+'.md','Markdown')+(' · '+link(source,'Original guide or results (separately versioned from the scientific record)') if source else '')
+    if source:links+='<br>Documentation revision '+source.split('/')[5][:12]+' · Investigation Manifest revision '+items[sox if stem.startswith('sox5') else srl]['manifest'].split('/')[5][:12]
     page(stem+'.html','Scientific Artifact Exchange / Guide',title,html+'<hr><p>'+links+'</p>')
 
 mirrors={url:paths[n] for n,url in urls.items()}
@@ -254,8 +262,10 @@ for ident,entry in items.items():
             body+='<p>'+link('sarcalumenin-guide.html#columns-that-need-explaining','Column glossary')+' · '+link('sarcalumenin-files.html','Evidence index')+'</p>'
         if kind=='ScientificPublication':
             body+='<p>Selected text only. '+e(', '.join(a['authors']))+'</p>'
+        def local_citation(m):
+            return link(paths[m[2]],m[1]) if m[2] in paths else m[0]
         for field in ('description','procedure','import_method'):
-            if field in a:body+='<h2>'+field.replace('_',' ').capitalize()+'</h2><p class="lines">'+e(a[field])+'</p>'
+            if field in a:body+='<h2>'+field.replace('_',' ').capitalize()+'</h2><p class="lines">'+re.sub(r'\[([^\]]+)\]\(@([\w-]+)\)',local_citation,e(a[field]))+'</p>'
         if kind=='Analysis':
             for alias in a.get('inputs',[]):
                 target=alias[1:].split('.')[0]
@@ -274,14 +284,14 @@ for ident,entry in items.items():
                 for start in range(0,len(rows),100):
                     subset=rows[start:start+100]
                     markup='<div class="data" tabindex="0"><table><thead><tr>'+''.join('<th scope="col">'+e(v)+'</th>' for v in head)+'</tr></thead><tbody>'
-                    for row in subset:
+                    for pos,row in enumerate(subset,start+1):
                         assert len(row)==len(head)
-                        markup+='<tr>'+''.join('<td>'+e(v)+'</td>' for v in row)+'</tr>'
+                        markup+='<tr id="'+key+'-row-'+str(pos)+'">'+''.join('<td>'+e(v)+'</td>' for v in row)+'</tr>'
                     markup+='</tbody></table></div>'
                     if len(rows)>100:
                         fn=n+'-'+key+'-'+str(start+1)+'.html'
                         label=key+' · rows '+str(start+1)+'–'+str(start+len(subset))
-                        page(fn,'SAX / Data',label,link(paths[n],'Back to dataset')+markup)
+                        page(fn,'SAX / Data',label,link(paths[n],'Back to dataset')+'<p>'+e(co['description'])+'</p>'+markup)
                         body+='<p>'+link(fn,label)+'</p>'
                     else:body+=markup
         page(paths[n],'SAX / '+kind,a.get('title',n),body)
