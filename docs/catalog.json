@@ -7,14 +7,42 @@
       "collection_id": "urn:uuid:97fe1ab3-4b1d-4686-90cd-0ea76f441ed9",
       "manifest": "https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sox5/manifest.json",
       "browse": "https://github.com/dexterpratt/sal-investigations/tree/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sox5/",
-      "guide": "https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sox5/AGENT-GUIDE.md"
+      "guide": "https://raw.githubusercontent.com/dexterpratt/sal-investigations/26806b992f8da3321e74cf5d63113679d541d733/investigations/sox5/AGENT-GUIDE.md",
+      "evidence": "https://dexterpratt.github.io/sax/sox5.html",
+      "files": "https://dexterpratt.github.io/sax/sox5-files.md",
+      "review": "https://dexterpratt.github.io/sax/sox5-review.html",
+      "source_ids": [
+        "pmid-40274769"
+      ],
+      "read": "https://dexterpratt.github.io/sax/reader/?manifest=https%3A%2F%2Fraw.githubusercontent.com%2Fdexterpratt%2Fsal-investigations%2F6feabd01ed7812a8b4453e747c57d470a39a9091%2Finvestigations%2Fsox5%2Fmanifest.json",
+      "title": "SOX5 \u00b7 a drug response comparison",
+      "question": "Does a combination response establish a DNA repair mechanism?"
     },
     {
       "id": "sarcalumenin-conjecture-281",
       "collection_id": "urn:uuid:df31e220-0662-4b81-a654-7f0a3b4bd9a2",
       "manifest": "https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/manifest.json",
       "browse": "https://github.com/dexterpratt/sal-investigations/tree/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/",
-      "guide": "https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/AGENT-GUIDE.md"
+      "guide": "https://raw.githubusercontent.com/dexterpratt/sal-investigations/26806b992f8da3321e74cf5d63113679d541d733/investigations/sarcalumenin-conjecture-281/AGENT-GUIDE.md",
+      "evidence": "https://dexterpratt.github.io/sax/sarcalumenin.html",
+      "files": "https://dexterpratt.github.io/sax/sarcalumenin-files.md",
+      "review": "https://dexterpratt.github.io/sax/pathway.html",
+      "source_ids": [
+        "pmid-19502553",
+        "pmid-18006473",
+        "pmid-15569689",
+        "claude-conjectures-281"
+      ],
+      "read": "https://dexterpratt.github.io/sax/reader/?manifest=https%3A%2F%2Fraw.githubusercontent.com%2Fdexterpratt%2Fsal-investigations%2F6feabd01ed7812a8b4453e747c57d470a39a9091%2Finvestigations%2Fsarcalumenin-conjecture-281%2Fmanifest.json",
+      "title": "Sarcalumenin \u00b7 testing Anthropic\u2019s Claude Conjectures #281",
+      "question": "Does a common SRL variant change the long form of sarcalumenin in muscle?",
+      "hypothesis_source": {
+        "catalog": "Claude Conjectures",
+        "publisher": "Anthropic",
+        "series": "Genome Gazing",
+        "number": 281,
+        "url": "https://conjectures.claude.com/genome-gazing/281"
+      }
     }
   ],
   "sources": [
@@ -22,31 +50,41 @@
       "id": "pmid-40274769",
       "collection_id": "urn:uuid:5d7d2b5d-9ad4-46c3-b617-5a0ae45398f7",
       "manifest": "https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-40274769/manifest.json",
-      "browse": "https://github.com/dexterpratt/sax-library/tree/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-40274769/"
+      "browse": "https://github.com/dexterpratt/sax-library/tree/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-40274769/",
+      "read": "https://dexterpratt.github.io/sax/reader/?manifest=https%3A%2F%2Fraw.githubusercontent.com%2Fdexterpratt%2Fsax-library%2F6573b19b51c7821779b907b731d497fa513d1897%2Fcollections%2Fpmid-40274769%2Fmanifest.json",
+      "title": "Ghosh et al. \u00b7 SOX5 and PARP inhibitors"
     },
     {
       "id": "pmid-19502553",
       "collection_id": "urn:uuid:91b7c961-9ba0-4923-8ec5-d2a46d8cd10b",
       "manifest": "https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-19502553/manifest.json",
-      "browse": "https://github.com/dexterpratt/sax-library/tree/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-19502553/"
+      "browse": "https://github.com/dexterpratt/sax-library/tree/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-19502553/",
+      "read": "https://dexterpratt.github.io/sax/reader/?manifest=https%3A%2F%2Fraw.githubusercontent.com%2Fdexterpratt%2Fsax-library%2F6573b19b51c7821779b907b731d497fa513d1897%2Fcollections%2Fpmid-19502553%2Fmanifest.json",
+      "title": "Jiao et al. 2009, Am J Physiol Heart Circ Physiol: sarcalumenin and endurance exercise"
     },
     {
       "id": "pmid-18006473",
       "collection_id": "urn:uuid:6fd6d281-f3dc-433f-9597-92774a8e1391",
       "manifest": "https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-18006473/manifest.json",
-      "browse": "https://github.com/dexterpratt/sax-library/tree/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-18006473/"
+      "browse": "https://github.com/dexterpratt/sax-library/tree/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-18006473/",
+      "read": "https://dexterpratt.github.io/sax/reader/?manifest=https%3A%2F%2Fraw.githubusercontent.com%2Fdexterpratt%2Fsax-library%2F6573b19b51c7821779b907b731d497fa513d1897%2Fcollections%2Fpmid-18006473%2Fmanifest.json",
+      "title": "Shimura et al. 2008, Cardiovasc Res: sarcalumenin under pressure overload"
     },
     {
       "id": "pmid-15569689",
       "collection_id": "urn:uuid:db3062cc-2e88-4ff1-8d4a-d366f241ba69",
       "manifest": "https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-15569689/manifest.json",
-      "browse": "https://github.com/dexterpratt/sax-library/tree/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-15569689/"
+      "browse": "https://github.com/dexterpratt/sax-library/tree/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-15569689/",
+      "read": "https://dexterpratt.github.io/sax/reader/?manifest=https%3A%2F%2Fraw.githubusercontent.com%2Fdexterpratt%2Fsax-library%2F6573b19b51c7821779b907b731d497fa513d1897%2Fcollections%2Fpmid-15569689%2Fmanifest.json",
+      "title": "Yoshida et al. 2005, J Biol Chem: sarcalumenin-deficient mice"
     },
     {
       "id": "claude-conjectures-281",
       "collection_id": "urn:uuid:9be48f6e-facd-48a0-a7a9-104d92d2894e",
       "manifest": "https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/claude-conjectures-281/manifest.json",
-      "browse": "https://github.com/dexterpratt/sax-library/tree/6573b19b51c7821779b907b731d497fa513d1897/collections/claude-conjectures-281/"
+      "browse": "https://github.com/dexterpratt/sax-library/tree/6573b19b51c7821779b907b731d497fa513d1897/collections/claude-conjectures-281/",
+      "read": "https://dexterpratt.github.io/sax/reader/?manifest=https%3A%2F%2Fraw.githubusercontent.com%2Fdexterpratt%2Fsax-library%2F6573b19b51c7821779b907b731d497fa513d1897%2Fcollections%2Fclaude-conjectures-281%2Fmanifest.json",
+      "title": "Claude Conjectures 281: a common human frameshift may reduce and shorten long-form sarcalumenin"
     }
   ]
 }
