@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://dexterpratt.github.io/sax/sitemap.xml

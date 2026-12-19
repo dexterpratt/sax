@@ -346,3 +346,39 @@ page('independent-review.html','Case study / Independent review','The eight sign
 <p>Compare the {link(paths[splicing]+'#verdict','original verdict')} with the {link('sarcalumenin-results.html#known-errors-in-the-published-files','documented correction')}. Both remain visible so you can challenge the review too.</p>
 <section><small>What this demonstrates about SAL</small><p>Recording a claim, its supporting citations and the underlying data separately made the omission visible to a reviewer. Whether agents reason more rigorously when they record their work in Artifacts remains untested. Answering that question would require comparing similar investigations with and without SAL.</p></section>
 <p>{link('sox5.html','Try reviewing a different argument · SOX5')}</p>""")
+
+# Each stage works even when a fetcher only accepts user-supplied URLs.
+def prompt(task, files):
+    return task+' Use only these pages. Name inaccessible pages. State that original digests and full papers were not verified on this HTML route.\n'+'\n'.join(home+f for f in files)
+
+def stages(slug):
+    short=slug=='sox5'
+    first=['AGENT-GUIDE.html',slug+'.html']
+    second=[slug+'-review.html']
+    if short:
+        question='Can Figure 2A–B establish how SOX5 affects DNA repair? Identify the comparison, endpoint, one alternative explanation and what would distinguish it. Use the two passages only.'
+        second.extend(paths[n] for n in ('response','assessment','ghosh'))
+        audit='Compare the authors’ result with the investigator’s interpretation. Trace both Grounds and decide whether they are independent evidence.'
+    else:
+        question='Assess Genome Gazing #281 from Anthropic’s Claude Conjectures. Judge frequency, exon use, protein length and abundance, and cardiac effects separately. Check the source signals across cohorts against the derived summary. This is a selected evidence review. Leave unsupported questions open.'
+        first+=['sarcalumenin-guide.html']+[paths[n] for n in (
+            'claude_pub_conjecture_281_v1','claude_arg_conjecture_281_v1','claude_arg_conjecture_281_cardiac_v1',
+            g,signals,'claude_data_assum2022_srl_protein_v1','claude_data_1kg_srl_haplotypes_v1','claude_data_srl_locus_summary_v1')]
+        second+=[paths['claude_arg_conjecture_281_assessment_v1']]+[paths[n] for n in sorted(paths) if n.startswith('claude_arg_srl_')]+['pathway.html','sarcalumenin-results.html','independent-review.html']
+        audit='Compare your judgments with the original assessment, supporting Arguments, pathway and corrections in that order. Identify any omitted evidence and explain whether it changes the conclusion.'
+    return [prompt('Step 1 of 2. Explain SAX and SAL briefly. '+question+' Cite exact evidence, give your independent judgment and STOP. Wait for my comparison prompt. Do not follow links or consult the investigator’s answer.',first),
+            prompt('Step 2 of 2. Use your earlier judgment in this chat. If missing, ask for it before opening anything. '+audit+' Cite the specific passages or rows and explain any change in your view.',second)]
+
+index=(out/'index.html').read_text()
+for slug in ('sox5','sarcalumenin'):
+    one,two=map(e,stages(slug))
+    block=''.join(f'<div class="step"><button hidden>Copy {label}</button><details><summary>Show {label}</summary><p class="prompt">{value}</p></details></div>' for label,value in [('1 · Review evidence',one),('2 · Compare answers',two)])
+    start,end='<!-- '+slug+' prompts -->','<!-- end '+slug+' -->'
+    index=index[:index.index(start)+len(start)]+block+index[index.index(end):]
+    for stem in (slug,slug+'-files'):
+        file=out/(stem+'.html')
+        fallback='<section><h2>Can’t follow links?</h2><p>After your agent gives its judgment, paste the comparison prompt into the same chat.</p><details><summary>Show comparison prompt</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere;user-select:all">'+two+'</p></details></section>'
+        file.write_text(file.read_text().replace('</main>',fallback+'</main>'))
+(out/'index.html').write_text(index)
+locations=[home+str(f.relative_to(out)).removesuffix('index.html') for f in sorted(out.rglob('*.html'))]
+(out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+e(u)+'</loc></url>\n' for u in locations)+'</urlset>\n')
