@@ -129,3 +129,8 @@ assert case not in pages['sarcalumenin.html'].hrefs
 row_links=[h for h in pages[case].hrefs if '#signals-row-' in h]
 assert len(row_links)==len(set(row_links))==13
 assert 'remains untested' in (root/case).read_text()
+landing=(root/'index.html').read_text()
+assert landing.index('href="independent-review.html"') < landing.index('id="investigations"') < landing.index('class="cases"')
+assert 'href="#investigations"' in landing
+assert 'Check the source signals across cohorts' not in landing
+assert landing.count('<details><summary>Collection and source files')==2

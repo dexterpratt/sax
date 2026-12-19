@@ -59,7 +59,7 @@ def page(path,label,title,body):
     (out/path).write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · SAX</title><link rel="stylesheet" href="{prefix}reader.css"></head><body>
 <header><a href="{prefix}./"><b>SAX</b> / Scientific Artifact Exchange</a><nav><a href="{prefix}sox5.html">SOX5</a><a href="{prefix}sarcalumenin.html">Sarcalumenin</a><a href="{prefix}../sal/">SAL ↗</a></nav></header>
 <main><small>{e(label)}</small><h1>{e(title)}</h1>{body}</main>
-<footer>December 2026 · Agent-built draft awaiting expert review. <a href="https://github.com/dexterpratt/sax/issues">Report a problem</a> · <a href="{prefix}catalog.json">Catalog</a></footer></body></html>''')
+<footer>SAX · December 2026 · <a href="https://github.com/dexterpratt/sax/issues">Report a problem</a> · <a href="{prefix}catalog.json">Catalog</a></footer></body></html>''')
 model='claude_model_srl_pathway_v1'
 cx={k:v for b in json.loads(art(model)['network']) for k,v in b.items()}
 nodes={x['id']:x['v']['name'] for x in cx['nodes']}
@@ -246,12 +246,16 @@ def markdown_page(stem,md,source=None):
     html=subprocess.check_output(['pandoc','-f','gfm','-t','html5','--wrap=none'],input=md.partition('\n')[2],text=True)
     for url,path in mirrors.items():
         html=html.replace('href="'+e(url)+'"', 'href="'+home+path+'"')
-    html='<p class="origin">These HTML pages render the published files. If you can only read HTML, report “original digests not verified.” You can still assess the evidence shown here.</p>'+html
+    label='Evidence index' if stem.endswith('-files') else 'Results' if stem.endswith('-results') else 'Agent guide'
+    if label=='Evidence index':
+        html='<p>These pages display the published evidence. To verify file integrity, compare the original JSON files with the digests in the Manifest.</p>'+html
+    elif label=='Agent guide':
+        html+='<p>For HTML-only reviews, report “original digests not verified.”</p>'
     html=html.replace('href="RESULTS.md"', 'href="sarcalumenin-results.html"')
     html=html.replace('<table>', '<div class="data"><table>').replace('</table>','</table></div>')
     links=link(stem+'.md','Markdown')+(' · '+link(source,'Original guide or results (separately versioned from the scientific record)') if source else '')
     if source:links+='<br>Documentation revision '+source.split('/')[5][:12]+' · Investigation Manifest revision '+items[sox if stem.startswith('sox5') else srl]['manifest'].split('/')[5][:12]
-    page(stem+'.html','Scientific Artifact Exchange / Guide',title,html+'<hr><p>'+links+'</p>')
+    page(stem+'.html','Scientific Artifact Exchange / '+label,title,html+'<hr><p>'+links+'</p>')
 
 mirrors={url:paths[n] for n,url in urls.items()}
 for ident,entry in items.items():
@@ -338,7 +342,7 @@ page('independent-review.html','Case study / Independent review','The eight sign
 <p>Two nearby genetic variants tend to be inherited together. Which one better explains a change in how muscle cells splice the <i>SRL</i> transcript? The investigator favored the frameshift site, rs58255304, over rs9924822.</p>
 <p>{link(paths[splicing]+'#C1','Claim C1')} described selected results from GTEx. The broader judgment went beyond that selection. The reviewer formed its own assessment before reading the investigator’s verdict, then checked which results the Argument had used.</p>
 <h2>Repeat the check</h2>
-<p>Open the {link(paths[signals],'signal table')}, select <i>SRL</i> in skeletal muscle and compare the two cohorts. Five GTEx results assign the frameshift site a probability above 0.93. The other three GTEx results and all five FUSION results put it below 0.25. The Argument cited none of those eight.</p>
+<p>The table below collects all 13 skeletal-muscle results for <i>SRL</i> from the {link(paths[signals],'60-row signal table')}. Use the row links to check each result against its source. Five GTEx results assign the frameshift site a probability above 0.93. The other three GTEx results and all five FUSION results put it below 0.25. The Argument cited none of those eight.</p>
 <p>The last column gives the posterior inclusion probability (PIP) for rs58255304 under each statistical model. Follow a row number to inspect the underlying study and measurement.</p>
 <div class="data" tabindex="0"><table><thead><tr><th>Source</th><th>Cohort</th><th>Measurement</th><th>Lead variant</th><th>Frameshift PIP</th></tr></thead><tbody>{rows}</tbody></table></div>
 <h2>What changed</h2>
@@ -360,7 +364,7 @@ def stages(slug):
         second.extend(paths[n] for n in ('response','assessment','ghosh'))
         audit='Compare the authors’ result with the investigator’s interpretation. Trace both Grounds and decide whether they are independent evidence.'
     else:
-        question='Assess Genome Gazing #281 from Anthropic’s Claude Conjectures. Judge frequency, exon use, protein length and abundance, and cardiac effects separately. Check the source signals across cohorts against the derived summary. This is a selected evidence review. Leave unsupported questions open.'
+        question='Assess Genome Gazing #281 from Anthropic’s Claude Conjectures. Judge frequency, exon use, protein length and abundance, and cardiac effects separately. This is a selected evidence review. Leave unsupported questions open.'
         first+=['sarcalumenin-guide.html']+[paths[n] for n in (
             'claude_pub_conjecture_281_v1','claude_arg_conjecture_281_v1','claude_arg_conjecture_281_cardiac_v1',
             g,signals,'claude_data_assum2022_srl_protein_v1','claude_data_1kg_srl_haplotypes_v1','claude_data_srl_locus_summary_v1')]
