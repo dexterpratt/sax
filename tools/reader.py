@@ -310,3 +310,29 @@ for i,slug in zip([items[sox],items[srl]],['sox5','sarcalumenin']):
     markdown_page(slug+'-files',(out/(slug+'-files.md')).read_text())
 markdown_page('AGENT-GUIDE',(out/'AGENT-GUIDE.md').read_text())
 (out/'catalog.json').write_text(json.dumps(cat,indent=2,ensure_ascii=False)+'\n')
+
+# Keep the worked critique separate from the evidence-first route.
+signals='claude_data_ot_signals_rs58255304_v1'
+splicing='claude_arg_srl_splicing_variant_v1'
+muscle=[(i,r) for i,r in enumerate(table(signals,'signals'),1) if 'skeletal' in r['tissue'] and r['gene']=='SRL']
+assert len(muscle)==13
+kinds={'eqtl':'Expression','sqtl':'Splicing','tuqtl':'Transcript usage'}
+rows=''
+for i,r in sorted(muscle,key=lambda pair:-float(pair[1]['pip_rs58255304'])):
+    anchor=link(paths[signals]+'#signals-row-'+str(i),'Row '+str(i))
+    rows+=f"<tr><td>{anchor}</td><td>{e(r['project'])}</td><td>{kinds[r['study_type']]}</td><td>{e(r['lead_rsid'])}</td><td>{e(r['pip_rs58255304'])}</td></tr>"
+page('independent-review.html','Case study / Independent review','The eight signals the argument left out',f"""
+<p>An agent reviewing the sarcalumenin investigation found a reason to change a scientific conclusion without collecting any new data. It compared the evidence cited in one Argument with the full table that the investigator had already published.</p>
+<p>{link(origin_url,'Anthropic’s Claude Conjectures · Genome Gazing #281')} supplied the hypothesis. The error arose in the SAX investigation’s assessment of it.</p>
+<h2>Where the reasoning went too far</h2>
+<p>Two nearby genetic variants tend to be inherited together. Which one better explains a change in how muscle cells splice the <i>SRL</i> transcript? The investigator favored the frameshift site, rs58255304, over rs9924822.</p>
+<p>{link(paths[splicing]+'#C1','Claim C1')} described selected results from GTEx. The broader judgment went beyond that selection. The reviewer formed its own assessment before reading the investigator’s verdict, then checked which results the Argument had used.</p>
+<h2>Repeat the check</h2>
+<p>Open the {link(paths[signals],'signal table')}, select <i>SRL</i> in skeletal muscle and compare the two cohorts. Five GTEx results assign the frameshift site a probability above 0.93. The other three GTEx results and all five FUSION results put it below 0.25. The Argument cited none of those eight.</p>
+<p>The last column gives the posterior inclusion probability (PIP) for rs58255304 under each statistical model. Follow a row number to inspect the underlying study and measurement.</p>
+<div class="data" tabindex="0"><table><thead><tr><th>Source</th><th>Cohort</th><th>Measurement</th><th>Lead variant</th><th>Frameshift PIP</th></tr></thead><tbody>{rows}</tbody></table></div>
+<h2>What changed</h2>
+<p><strong>The attribution remains unresolved.</strong> Several rows use the same participants and different measurements. Counting rows as independent votes would be a second mistake. A stronger argument would explain why particular measurements bear on the proposed mechanism and account for the disagreement across cohorts.</p>
+<p>Compare the {link(paths[splicing]+'#verdict','original verdict')} with the {link('sarcalumenin-results.html#known-errors-in-the-published-files','documented correction')}. Both remain visible so you can challenge the review too.</p>
+<section><small>What this demonstrates about SAL</small><p>Recording a claim, its supporting citations and the underlying data separately made the omission visible to a reviewer. Whether agents reason more rigorously when they record their work in Artifacts remains untested. Answering that question would require comparing similar investigations with and without SAL.</p></section>
+<p>{link('sox5.html','Try reviewing a different argument · SOX5')}</p>""")

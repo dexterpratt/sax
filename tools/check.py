@@ -107,3 +107,9 @@ for source in ('ghosh','response','assessment'):
     assert source+'.' not in (root/'sox5.html').read_text()
 for fragment in ('ghosh.html#assay','ghosh.html#result','response.html#verdict'):
     assert any(fragment in f.read_text() for f in (root/'arguments').rglob('*.html'))
+case='independent-review.html'
+assert case in pages['index.html'].hrefs
+assert case not in pages['sarcalumenin.html'].hrefs
+row_links=[h for h in pages[case].hrefs if '#signals-row-' in h]
+assert len(row_links)==len(set(row_links))==13
+assert 'remains untested' in (root/case).read_text()

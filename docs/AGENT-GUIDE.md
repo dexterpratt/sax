@@ -1,5 +1,7 @@
 # Scientific Artifact Exchange · start here
 
+Use these investigations to review and challenge a scientific argument. Whether recording the reasoning makes agents more rigorous remains untested.
+
 SAX is a catalog of research collections. SAL is the language used to record claims, evidence and judgments. The library holds reusable source extractions. Each investigation adds its own interpretation. Both the extractions and the judgments await expert review.
 
 For an HTML-only review, use the question page, evidence index and static links in the order given. External papers, the interactive reader and original JSON are optional for this route. Say when the source text is incomplete or you cannot verify original digests.
@@ -48,3 +50,5 @@ Use the catalog to discover collections and verify a release. To check an addres
 1. Compare the SHA-256 of the downloaded Manifest bytes to the catalog’s `manifest_digest`. Compare the Manifest’s `collection_id` to the catalog entry.
 2. Resolve each member’s relative location against its Manifest URL. For a Reference, use its pinned location. Compare the retrieved Artifact’s `name` to `target_name` and the SHA-256 of the raw bytes as served to `digest`. Do this before parsing or reformatting JSON.
 3. Resolve `manifest_uri` against the target URL. Compare that Manifest’s `collection_id` to the target Artifact’s. Report a mismatch as unresolved. Never silently substitute the latest branch.
+
+After completing the sarcalumenin review, compare your critique with the [independent review case study](https://dexterpratt.github.io/sax/independent-review.html). It reveals the outcome.
