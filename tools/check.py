@@ -39,3 +39,13 @@ for prompt,i in zip(prompts,cat['investigations']):
     assert 'Verdict</small>' not in (root/i['evidence'].split('/')[-1]).read_text()
 assert sum((root/f).read_text().count('<summary>Evidence · ') for f in pages)==188
 print(len(pages),'HTML pages, internal links, two prompt routes and 188 evidence displays passed')
+for i in cat['investigations']+cat['sources']:
+    assert re.fullmatch('sha256:[0-9a-f]{64}',i['manifest_digest'])
+srl=cat['investigations'][1]
+for name in ['index.html','sarcalumenin.html','AGENT-GUIDE.md','sarcalumenin-files.md']:
+    s=(root/name).read_text()
+    assert srl['hypothesis_source']['url'] in s and 'Claude Conjectures' in s
+first,last=(root/'sarcalumenin-files.md').read_text().split('## After recording')
+for n in ('claude_data_survey_srl_protein_v1.json','claude_data_ot_target_srl_v1.json'):
+    assert n not in first and n in last
+print('Manifest metadata, attribution and independent reading order passed')

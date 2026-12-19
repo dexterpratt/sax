@@ -4,9 +4,17 @@ SAX is a catalog of research collections. SAL is the language used to record cla
 
 If the reader wants an introduction, explain this distinction with SOX5. For independent review, use the selected route below. If they ask for the investigator's answer first, label the result an audit. Never describe a reading as independent after seeing the verdict.
 
+## Reading a SAL citation
+
+- In these cases, `@name` identifies an Artifact. Check the citing Artifact’s own name, then its Reference objects. If no Reference matches, look up the Member in its designated Manifest. For example, `response.json` resolves `@ghosh` through the library Manifest.
+- In `@response.verdict`, the dot selects the Argument’s judgment. A dot can also select a named Claim. In `@ghosh#assay`, the hash points to the Content Object named `assay`. A longer selector such as `#counts.row=genome_all&col=an` selects a cell according to the Content Object’s addressing method.
+- An Argument with `extracted_from` renders the source authors’ reasoning. Its verdict belongs to that reconstruction. The investigator’s assessment is a separate Argument. `published_by` identifies the publisher and does not by itself tell you who made a claim.
+
 ## SOX5 · short comparison
 
 [Question and two passages](https://dexterpratt.github.io/sax/sox5.html) · [Direct file links](https://dexterpratt.github.io/sax/sox5-files.md)
+
+Begin with the two passages on the question page. Defer the abstract, extracted Argument and assessment until after your first judgment. There is no separate dataset for this exercise. The journal may block automated access to the plot. If so, distinguish reading the reported result from inspecting the figure.
 
 What does a viability comparison in two resistant cell lines establish about DNA repair? Identify the comparator, endpoint and one alternative explanation. Write down your judgment before following the comparison link. Then check whether the two Grounds represent independent experiments.
 
@@ -16,7 +24,7 @@ Credit [Anthropic’s Claude Conjectures · Genome Gazing #281](https://conjectu
 
 [Question and two sample checks](https://dexterpratt.github.io/sax/sarcalumenin.html) · [Direct file links](https://dexterpratt.github.io/sax/sarcalumenin-files.md)
 
-Follow Route A in the case guide. The two sample checks alone are insufficient. Examine the underlying conjecture, three papers, data and analyses. Keep imported observations apart from derived quantities. Judge frequency, exon use, protein abundance and length, and cardiac effects separately. Then use Route B to compare against the model and assessment.
+Follow Route A in the case guide. The two sample checks alone are insufficient. Examine the underlying conjecture, three papers, data and analysis methods. Defer the survey notes, target description and review corrections to Route B because they contain investigator interpretations. Keep imported observations apart from derived quantities. Judge frequency, exon use, protein abundance and length, and cardiac effects separately. Then use Route B to compare against the model and assessment.
 
 ## Report back
 
@@ -27,4 +35,8 @@ Follow Route A in the case guide. The two sample checks alone are insufficient. 
 
 [Machine-readable catalog](https://dexterpratt.github.io/sax/catalog.json) · [SAL rules for agents](https://dexterpratt.github.io/sal/AGENT-GUIDE.md)
 
-Resolve member paths against the Manifest URL. For external targets use the citing Artifact's Reference first. Preserve the pinned commit. Verify the target name, collection_id against its own Manifest, and SHA-256 of the exact bytes where possible. Do not silently fall back to main.
+Use the catalog to discover collections and verify a release. To check an address without executing any research code, use these steps.
+
+1. Compare the SHA-256 of the downloaded Manifest bytes to the catalog’s `manifest_digest`. Compare the Manifest’s `collection_id` to the catalog entry.
+2. Resolve each member’s relative location against its Manifest URL. For a Reference, use its pinned location. Compare the retrieved Artifact’s `name` to `target_name` and the SHA-256 of the raw bytes as served to `digest`. Do this before parsing or reformatting JSON.
+3. Resolve `manifest_uri` against the target URL. Compare that Manifest’s `collection_id` to the target Artifact’s. Report a mismatch as unresolved. Never silently substitute the latest branch.

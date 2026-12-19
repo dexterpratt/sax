@@ -86,3 +86,8 @@ td.hit,th.hit{background:#fde9a8}
 .origin{background:#fff;border:1px solid #cdd8d4;border-left:4px solid #5b6f73;padding:10px 14px;margin:14px 0;font-size:15px}
 .question{font-family:Georgia,serif;font-size:21px;line-height:1.3;color:#142e35;margin:4px 0 12px}
 main{overflow-wrap:anywhere}
+.list li.focus{outline:3px solid #b9832a;outline-offset:2px;scroll-margin-top:5rem}
+
+.tools{font:12px system-ui,sans-serif;color:#6a7c7f;white-space:nowrap;margin-left:6px}
+.tools a{color:#6a7c7f}
+.tools a:hover{color:#98401a}

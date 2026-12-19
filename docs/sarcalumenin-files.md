@@ -2,9 +2,11 @@
 
 Hypothesis from [Anthropic’s Claude Conjectures · Genome Gazing #281](https://conjectures.claude.com/genome-gazing/281). The SAX investigation is a separate assessment.
 
-[Read the question](https://dexterpratt.github.io/sax/sarcalumenin.html) · [Case guide](https://raw.githubusercontent.com/dexterpratt/sal-investigations/26806b992f8da3321e74cf5d63113679d541d733/investigations/sarcalumenin-conjecture-281/AGENT-GUIDE.md) · [Investigation Manifest](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/manifest.json)
+[Read the question](https://dexterpratt.github.io/sax/sarcalumenin.html) · [Case guide](https://raw.githubusercontent.com/dexterpratt/sal-investigations/e2910820b2709fc6f22e190ab60e538753b44d91/investigations/sarcalumenin-conjecture-281/AGENT-GUIDE.md) · [Investigation Manifest](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/manifest.json)
 
 Start with the question and source material. Keep the original authors’ interpretation distinct from your own. Record what each observation measures and what it cannot establish. Do not open the investigator review until you have recorded your judgment.
+
+Read the case guide first. Start with the count and signal tables. The locus summary is derived. Consult the full credible sets only to check details. Defer the protein survey and target description to the audit because they contain investigator interpretations.
 
 ## pmid-19502553
 
@@ -44,15 +46,18 @@ Start with the question and source material. Keep the original authors’ interp
 - Data · [gnomAD v4 genotype counts at rs58255304 (chr16:4206754 TC>T), the SRL long-form exon frameshift site](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_gnomad_rs58255304_v1.json)
 - Data · [Open Targets Platform 26.09: twelve credible sets at SRL in full, with their colocalisations](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_credible_sets_srl_v1.json)
 - Data · [Open Targets Platform 26.09: every fine-mapped signal whose credible set contains rs58255304](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_signals_rs58255304_v1.json)
-- Data · [Open Targets Platform 26.09: mouse phenotypes and constraint for SRL (ENSG00000185739)](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_target_srl_v1.json)
 - Derived data · [SRL locus: reference-homozygote frequencies and fine-mapping summary of the cardiac signals](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_srl_locus_summary_v1.json)
-- Derived data · [Result of the search for sarcalumenin protein in human muscle by SRL genotype, 2026-12-18](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_survey_srl_protein_v1.json)
 - Analysis · [Reference-homozygote frequencies, and where fine-mapping places the cardiac signals at SRL](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_analysis_srl_locus_v1.json)
 - Analysis · [Search for reports of sarcalumenin protein in human muscle by SRL genotype](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_analysis_survey_srl_protein_v1.json)
 
 ## After recording your own judgment
 
 [Compare judgments](https://dexterpratt.github.io/sax/pathway.html)
+
+- Data · [Open Targets Platform 26.09: mouse phenotypes and constraint for SRL (ENSG00000185739)](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_target_srl_v1.json)
+- Derived data · [Result of the search for sarcalumenin protein in human muscle by SRL genotype, 2026-12-18](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_survey_srl_protein_v1.json)
+
+[Known errors and updated results](https://github.com/dexterpratt/sal-investigations/blob/e2910820b2709fc6f22e190ab60e538753b44d91/investigations/sarcalumenin-conjecture-281/RESULTS.md#known-errors-in-the-published-files)
 
 - [Assessment of conjecture 281 against public data](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_arg_conjecture_281_assessment_v1.json)
 - [What sarcalumenin does for calcium handling, and whether that transfers to the long form](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_arg_srl_function_v1.json)

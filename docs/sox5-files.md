@@ -4,6 +4,8 @@
 
 Start with the question and source material. Keep the original authors’ interpretation distinct from your own. Record what each observation measures and what it cannot establish. Do not open the investigator review until you have recorded your judgment.
 
+Use only the two passages on the question page for the first judgment. The publication JSON includes the abstract and the source Argument includes the authors’ conclusion. Open them afterwards to check your reading.
+
 ## pmid-40274769
 
 [Manifest](https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-40274769/manifest.json)

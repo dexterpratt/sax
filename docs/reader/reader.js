@@ -61,28 +61,27 @@ function load(url) {
   return fetched.get(url);
 }
 // The catalog beside the reader may name a collection, state its question and say where its hypothesis came from.
-let catalogEntries = null;
-async function catalogEntry(collectionId) {
-  if (!catalogEntries) catalogEntries = load(new URL('../catalog.json', location.href).href).then(({ doc }) => [...(doc.investigations || []), ...(doc.sources || [])]).catch(() => []);
-  return (await catalogEntries).find((e) => e.collection_id === collectionId) || null;
-}
 const webURL = (u) => (/^https?:\/\//.test(u || '') ? u : null);
 function originHTML(entry) {
   const h = entry && entry.hypothesis_source; if (!h || !webURL(h.url)) return '';
   const what = [h.catalog, h.series, h.number != null ? '#' + h.number : ''].filter(Boolean).join(' · ');
-  return `<div class="origin"><b>Origin of the hypothesis:</b> <a href="${esc(h.url)}" rel="noopener">${esc(what || h.url)} ↗</a>${h.publisher ? `, published by ${esc(h.publisher)}` : ''}. This collection is an independent test of it and is not affiliated with or reviewed by its publisher.</div>`;
+  return `<div class="origin"><b>Origin of the hypothesis:</b> <a href="${esc(h.url)}" rel="noopener">${esc(what || h.url)} ↗</a>${h.publisher ? `, published by ${esc(h.publisher)}` : ''}. The SAX investigation assesses this proposal separately. ${webURL(entry.review_notes) ? `<a href="${esc(entry.review_notes)}">Corrections and review notes</a>` : ''}</div>`;
 }
 const collections = new Map();
 function collection(url) {
   if (!collections.has(url)) collections.set(url, (async () => {
-    const { doc } = await load(url);
+    const { doc, digest } = await load(url);
+    const listed = (await load(new URL('../catalog.json',location.href).href).catch(()=>null))?.doc;
+    const exact = [...(listed?.investigations || []), ...(listed?.sources || [])].find(x=>x.manifest===url);
+    if (exact && exact.manifest_digest && digest && exact.manifest_digest!==digest) throw new Error('Manifest bytes do not match the SAX catalog digest.');
+    if (exact && exact.collection_id!==doc.artifact.collection_id) throw new Error('Collection identifier differs from the catalog.');
     const members = new Map(), publishers = new Map();
     for (const o of doc.objects || []) {
       if (o.type === 'Member') members.set(o.name, { name: o.name, url: new URL(o.locations[0], url).href, digest: o.digest, target: o.target_name });
       if (o.type === 'Publisher') publishers.set(o.name, o);
     }
-    const entry = await catalogEntry(doc.artifact.collection_id);
-    return { url, man: doc.artifact, members, publishers, entry, title: (entry && entry.title) || doc.artifact.title || doc.artifact.collection_id };
+    const entry = exact;
+    return { url, man: doc.artifact, members, publishers, checked: !!(exact?.manifest_digest && digest), entry, title: (entry && entry.title) || doc.artifact.title || doc.artifact.collection_id };
   })());
   return collections.get(url);
 }
@@ -90,6 +89,8 @@ function collection(url) {
 async function member(coll, name) {
   const m = coll.members.get(name);
   const f = await load(m.url);
+  if (m.target && f.doc.artifact.name !== m.target) throw new Error('Member target name differs from the Manifest');
+  if (f.doc.artifact.manifest_uri && new URL(f.doc.artifact.manifest_uri, f.url).href === coll.url && f.doc.artifact.collection_id !== coll.man.collection_id) throw new Error('Member declares a different collection identifier for this Manifest');
   return { ...f, coll, name, declared: m.digest, match: f.digest && m.digest ? f.digest === m.digest : null, via: 'Manifest' };
 }
 
@@ -104,6 +105,7 @@ async function resolve(ctx, addr) {
   const { name, segs, schema } = splitAddress(addr);
   const ref = (ctx.doc.objects || []).find((o) => o.type === 'Reference' && o.name === name);
   try {
+    if (name === ctx.doc.artifact.name) return { target: ctx, segs, schema, self: true };
     if (ref) {
       const url = new URL(ref.locations[0], ctx.url).href;
       const f = await load(url);
@@ -117,7 +119,6 @@ async function resolve(ctx, addr) {
       return { target: { ...f, coll, name: a.name, declared: ref.digest, match: ref.digest && f.digest ? ref.digest === f.digest : null, via: 'Reference' },
                segs, schema, pinned: !!ref.digest, crossCollection: !sameColl, idOk, nameOk: !ref.target_name || ref.target_name === a.name };
     }
-    if (name === ctx.doc.artifact.name) return { target: ctx, segs, schema, self: true };
     if (ctx.coll.members.has(name)) return { target: await member(ctx.coll, name), segs, schema };
     if (ctx.coll.publishers.has(name)) return { publisher: ctx.coll.publishers.get(name) };
     return { error: `“${name}” is not a member of this collection, a Reference in this Artifact, or a publisher.` };
@@ -213,7 +214,7 @@ function network(text) {
 }
 // A small layered drawing: each node sits one row below the deepest node that points at it.
 const STATUS_CLASS = (st) => /^supported/.test(st || '') ? 'ok' : /unresolved|extrapolated|not supported|untested/.test(st || '') ? 'open' : 'part';
-function diagram(net) {
+function diagram(net, artifactName) {
   const ids = [...net.nodes.keys()], layer = new Map(ids.map((i) => [i, 0]));
   for (let k = 0; k < ids.length; k++) for (const e of net.edges) if (layer.get(e.t) <= layer.get(e.s) && e.s !== e.t) layer.set(e.t, Math.min(layer.get(e.s) + 1, ids.length));
   const rows = []; for (const i of ids) (rows[layer.get(i)] ||= []).push(i);
@@ -226,7 +227,7 @@ function diagram(net) {
     const a = pos.get(e.s), b = pos.get(e.t); if (!a || !b) return '';
     const down = b.y > a.y, y1 = a.y + (down ? BH / 2 : 0), y2 = b.y - (down ? BH / 2 + 7 : 0), x1 = a.x + (b.x - a.x) * 0.12, x2 = b.x - (b.x - a.x) * 0.12;
     const v = e.v || {}, k = (seenRow[layer.get(e.s)] = (seenRow[layer.get(e.s)] ?? -1) + 1), f = [0.5, 0.26, 0.74, 0.38, 0.62][k % 5], mx = x1 + (x2 - x1) * f, my = y1 + (y2 - y1) * f;
-    return `<a href="#o-edge-${e.id}"><title>${esc(v.status || '')}: ${esc(v.note || '')}</title><line class="e ${STATUS_CLASS(v.status)}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#arrow)"/>`
+    return `<a href="#a=${encodeURIComponent(artifactName)}&amp;o=edge-${encodeURIComponent(e.id)}"><title>${esc(v.status || '')}: ${esc(v.note || '')}</title><line class="e ${STATUS_CLASS(v.status)}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#arrow)"/>`
       + `<text class="el" x="${mx}" y="${my - 3}" text-anchor="middle">${esc(v.interaction || '')}</text><text class="es ${STATUS_CLASS(v.status)}" x="${mx}" y="${my + 11}" text-anchor="middle">${esc(v.status || '')}</text></a>`;
   }).join('');
   const nodes = ids.map((id) => { const p = pos.get(id), lines = wrap((net.nodes.get(id) || {}).name || id);
@@ -282,20 +283,33 @@ function contentObjects(doc) {
     + `<div class="line small">How to cite: ${esc(c.addressing_method || '')}${c.location ? ` · Held at <span class="mono">${esc(c.location)}</span>` : ''}${c.content_digest ? ' · digest recorded' : ''}</div></li>`).join('')}</ul>`;
 }
 
+// The verdict and the reasoning given for it travel together, and both wait until the reader asks.
+const verdictHTML = (a) => prose(a.verdict || 'None stated.') + (a.rationale ? `<div class="eyebrow">Reasoning given</div>${prose(a.rationale)}` : '');
+// Each Claim, Ground and Assumption carries a permanent link to itself and a link that opens a prefilled issue,
+// so that a critique names the exact object it is about. The issue is only drafted; the reader sends nothing.
+const ISSUES = 'https://github.com/dexterpratt/sax/issues/new';
+function toolsHTML(ctx, o, kind) {
+  const a = ctx.doc.artifact, link = new URL(linkTo(ctx, o.name), location.href).href;
+  const title = `${a.name} ${o.name}: `;
+  const body = [`**What I am questioning:** ${kind} \`${o.name}\` of \`@${a.name}\``, o.citation ? `**It cites:** \`${o.citation}\`` : '', `**Collection:** ${ctx.coll.man.collection_id}`, `**Manifest:** ${ctx.coll.url}`, `**In the reader:** ${link}`, '',
+    '**The problem** (the evidence does not say this / something relevant is left out / the step does not follow / other):', '', '', '**What would settle it:**', ''].filter((x) => x !== '').join('\n');
+  return `<span class="tools"><a href="${esc(linkTo(ctx, o.name))}" title="Permanent link to ${esc(o.name)}">link</a> · <a href="${ISSUES}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}" rel="noopener" title="Draft an issue about ${esc(o.name)}; nothing is sent until you submit it on GitHub">question this ↗</a></span>`;
+}
 function argumentPage(ctx, focus) {
   const d = ctx.doc, a = d.artifact, objs = new Map((d.objects || []).map((o) => [o.name, o])), rels = d.relationships || [];
   const out = (name, rel) => rels.filter((r) => r.source === name && r.rel === rel).map((r) => objs.get(r.target)).filter(Boolean);
   const seen = new Set(); let n = 0;
-  const ground = (g) => `<div class="ground${focus === g.name ? ' focus' : ''}" id="o-${esc(g.name)}"><span class="tag g">${esc(g.name)}</span><b>Evidence.</b> ${esc(g.rationale || '')}`
+  const ground = (g) => `<div class="ground${focus === g.name ? ' focus' : ''}" id="o-${esc(g.name)}"><span class="tag g">${esc(g.name)}</span><b>Evidence.</b> ${esc(g.rationale || '')} ${toolsHTML(ctx, g, 'Ground')}`
     + (g.criterion ? `<div class="criterion"><b>What would count against it:</b> ${esc(g.criterion)}</div>` : '')
     + `<div data-cite="${esc(g.citation)}" data-n="${n++}"><div class="cite muted">Resolving ${esc(g.citation.slice(0, 80))}…</div></div></div>`;
-  const assume = (x) => `<div class="assume${focus === x.name ? ' focus' : ''}" id="o-${esc(x.name)}"><span class="tag a">${esc(x.name)}</span><b>Assumed, not shown.</b> ${esc(x.rationale || x.statement || '')}</div>`;
+  const assume = (x) => `<div class="assume${focus === x.name ? ' focus' : ''}" id="o-${esc(x.name)}"><span class="tag a">${esc(x.name)}</span><b>Assumed, not shown.</b> ${esc(x.rationale || x.statement || '')} ${toolsHTML(ctx, x, 'Assumption')}</div>`;
   const claim = (c, depth) => {
     if (seen.has(c.name)) return `<div class="claim"><span class="tag">${esc(c.name)}</span>shown above</div>`;
     seen.add(c.name);
     const gs = out(c.name, 'grounded_by'), as = out(c.name, 'assumes'), ds = out(c.name, 'depends_on');
     const basis = [gs.length && `${gs.length} piece${gs.length > 1 ? 's' : ''} of evidence`, as.length && `${as.length} assumption${as.length > 1 ? 's' : ''}`, ds.length && `${ds.length} supporting claim${ds.length > 1 ? 's' : ''}`].filter(Boolean).join(', ');
-    return `<div class="claim${focus === c.name ? ' focus' : ''}" id="o-${esc(c.name)}"><div class="statement"><span class="tag">${esc(c.name)}</span>${esc(c.statement)}</div>`
+    return `<div class="claim${focus === c.name ? ' focus' : ''}" id="o-${esc(c.name)}"><div class="statement"><span class="tag">${esc(c.name)}</span>${esc(c.statement)} ${toolsHTML(ctx, c, 'Claim')}</div>`
+      + (c.name === a.primary_claim ? `<div class="scope"><b>${a.extracted_from ? 'The authors\' main claim.' : 'The claim examined.'}</b> ${a.extracted_from ? '' : 'An Argument may examine a claim and find against it; the verdict says which.'}</div>` : '')
       + `<div class="scope"><b>Scope:</b> ${esc(c.scope || 'not stated')}</div>`
       + (basis ? `<details class="kids" ${depth < 1 || focus ? 'open' : ''}><summary>Rests on ${basis}</summary>${gs.map(ground).join('')}${as.map(assume).join('')}${ds.map((x) => claim(x, depth + 1)).join('')}</details>` : '<div class="error">No basis is given for this Claim.</div>')
       + '</div>';
@@ -308,10 +322,10 @@ function argumentPage(ctx, focus) {
     : `<div class="banner"><b>An investigator's Argument.</b> The Claims and the verdict are those of ${esc((a.authors || [a.published_by]).join(', '))}. No expert has reviewed them.</div>`;
   return `<div class="eyebrow">Argument</div><h1>${esc(a.title || a.name)}</h1>${banner}${metaHTML(ctx)}`
     + (a.purpose ? `<div class="eyebrow">The question</div>${prose(a.purpose)}` : '')
-    + `<details class="verdict"${EVIDENCE_FIRST ? '' : ' open'}><summary>${a.extracted_from ? "The authors' conclusion, as extracted" : "The investigator's verdict"} <span class="muted small">— read the evidence below first, then open this to compare</span></summary>${prose(a.verdict || 'None stated.')}</details>`
+    + `<details class="verdict"${EVIDENCE_FIRST ? '' : ' open'}><summary>${a.extracted_from ? "The authors' conclusion, as extracted" : "The investigator's verdict"} <span class="muted small">— read the evidence below first, then open this to compare</span></summary>${EVIDENCE_FIRST ? '<div data-verdict></div>' : verdictHTML(a)}</details>`
     + `<h2>The reasoning, claim by claim</h2><p class="muted small">Start at ${esc(a.primary_claim)}. Each Claim opens to show what it rests on: evidence cited from a source or data, assumptions that are stated but not shown, and further Claims.</p>${tree}`
     + (stray.length ? `<h2>Claims not reached from the primary Claim</h2>${stray.map((c) => claim(c, 1)).join('')}` : '')
-    + otherProps(a, ['purpose', 'verdict', 'extracted_from']);
+    + otherProps(a, ['purpose', 'verdict', 'rationale', 'extracted_from']);
 }
 function publicationPage(ctx, focus) {
   const a = ctx.doc.artifact, text = typeof a.text === 'string' ? a.text : '';
@@ -325,7 +339,7 @@ function publicationPage(ctx, focus) {
 function modelPage(ctx) {
   const a = ctx.doc.artifact, net = network(a.network);
   return `<div class="eyebrow">Model</div><h1>${esc(a.title || a.name)}</h1>${metaHTML(ctx)}${a.description ? prose(a.description) : ''}`
-    + (net ? diagram(net) + `<h2>The steps</h2><p class="muted small">Each edge names the Argument that justifies it. Read the status: an edge may be drawn to mark a step that is unresolved.</p><ul class="list">${net.edges.map((e) => `<li id="o-edge-${e.id}">${edgeHTML(net, e)}</li>`).join('')}</ul>` : '')
+    + (net ? diagram(net, ctx.name) + `<h2>The steps</h2><p class="muted small">Each edge names the Argument that justifies it. Read the status: an edge may be drawn to mark a step that is unresolved.</p><ul class="list">${net.edges.map((e) => `<li id="o-edge-${esc(e.id)}">${edgeHTML(net, e)}</li>`).join('')}</ul>` : '')
     + contentObjects(ctx.doc) + otherProps(a, ['description', 'justifying_arguments']);
 }
 function genericPage(ctx) {
@@ -349,12 +363,16 @@ async function showArtifact(coll, name, obj) {
   const warn = ctx.match === false ? `<div class="error"><b>These bytes do not match the digest in the Manifest.</b> What follows is not the file the collection lists (declared ${esc(ctx.declared)}, fetched ${esc(ctx.digest)}).</div>` : '';
   $main.innerHTML = warn + page + originHTML(coll.entry) + '<div id="citedby"></div>';
   wire(ctx);
+  // Evidence first: the verdict's text is put into the page only when the reader opens it.
+  const vd = $main.querySelector('details.verdict');
+  if (vd) vd.addEventListener('toggle', () => { const slot = vd.querySelector('[data-verdict]'); if (vd.open && slot) { slot.outerHTML = verdictHTML(a); wire(ctx, vd); } });
   const focusEl = obj && document.getElementById('o-' + obj);
-  if (focusEl) { for (let p = focusEl.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true; focusEl.scrollIntoView({ block: 'center' }); }
+  if (focusEl) { focusEl.classList.add('focus'); for (let p = focusEl.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true; focusEl.scrollIntoView({ block: 'center' }); }
   else window.scrollTo(0, 0);
   const marked = document.querySelector('.passage.focus'); if (marked && !focusEl) marked.scrollIntoView({ block: 'center' });
   for (const box of $main.querySelectorAll('[data-cite]')) citationHTML(ctx, box.dataset.cite).then((h) => { box.innerHTML = h; wire(ctx, box); });
-  citedBy(ctx).then((h) => { const c = document.getElementById('citedby'); if (c) c.innerHTML = h; });
+  const current = document.getElementById('citedby');
+  citedBy(ctx).then((h) => { const c = document.getElementById('citedby'); if (c && c === current) c.innerHTML = h; });
 }
 
 // Links written as addresses are resolved when clicked, so that a link into another collection opens that collection.
@@ -374,23 +392,24 @@ async function showCollection(coll) {
   document.title = `${coll.title} · SAX reader`;
   $crumbs.textContent = '';
   const ms = await Promise.all([...coll.members.keys()].map((n) => member(coll, n).catch((e) => ({ name: n, error: e.message }))));
-  const ok = ms.filter((m) => !m.error), bad = ms.filter((m) => m.error || m.match === false);
+  const ok = ms.filter((m) => !m.error), bad = ms.filter((m) => m.error || m.match !== true);
   const args = ok.filter((m) => m.doc.artifact.type === 'Argument');
   const citedArgs = new Set();
   for (const m of args) for (const o of m.doc.objects || []) if (o.type === 'Ground') { const n = splitAddress(o.citation).name; if (n !== m.name) citedArgs.add(n); }
   const tops = args.filter((m) => !citedArgs.has(m.name));
   const item = (m) => { const a = m.doc.artifact; return `<li><h3><a href="${hereLink(coll.url, m.name)}">${esc(a.title || a.label || m.name)}</a></h3>`
-    + (a.type === 'Argument' ? `<div class="line">${esc(first(a.purpose || ''))}</div><details class="fold"><summary>${a.extracted_from ? "Authors' conclusion" : 'Verdict'}</summary><div class="line">${esc(first(a.verdict, 400))}</div></details>` : `<div class="line">${esc(first(a.description || a.label || ''))}</div>`)
+    + (a.type === 'Argument' ? `<div class="line">${esc(first(a.purpose || ''))}</div><details class="fold" ${EVIDENCE_FIRST ? '' : 'open'} data-late="${esc(m.name)}"><summary>${a.extracted_from ? "Authors' conclusion" : 'Verdict'}</summary><div class="line"></div></details>` : `<div class="line">${esc(first(a.description || a.label || ''))}</div>`)
     + `<div class="line small mono">${esc(m.name)} ${m.match === false ? '<span class="chip bad">digest mismatch</span>' : ''}</div></li>`; };
   const groups = [...new Set([...TYPE_ORDER, ...ok.map((m) => m.doc.artifact.type)])].map((t) => [t, ok.filter((m) => m.doc.artifact.type === t)]).filter(([, l]) => l.length);
   $main.innerHTML = `<div class="eyebrow">Collection</div><h1>${esc(coll.title)}</h1>${coll.entry && coll.entry.question ? `<p class="question">${esc(coll.entry.question)}</p>` : ''}${coll.man.description ? prose(coll.man.description) : ''}${originHTML(coll.entry)}`
     + `<dl class="meta"><dt>Published by</dt><dd>${esc(coll.man.published_by || '')}${coll.man.created ? ', ' + esc(coll.man.created) : ' <span class="chip warn">unpublished submission</span>'}</dd>`
-    + `<dt>Identifier</dt><dd class="mono">${esc(coll.man.collection_id)}</dd><dt>Manifest</dt><dd><a href="${esc(coll.url)}">raw JSON ↗</a> `
-    + (bad.length ? `<span class="chip bad">${bad.length} of ${ms.length} files failed the digest check or could not be fetched</span>` : `<span class="chip ok">all ${ms.length} files match their Manifest digests</span>`) + '</dd></dl>'
+    + `<dt>Identifier</dt><dd class="mono">${esc(coll.man.collection_id)}</dd><dt>Manifest</dt><dd><a href="${esc(coll.url)}">raw JSON ↗</a> ${coll.checked ? '<span class="chip ok">Manifest matches catalog digest</span>' : '<span class="chip warn">Manifest digest not checked</span>'} `
+    + (bad.length ? `<span class="chip bad">${bad.length} of ${ms.length} files could not be verified</span>` : `<span class="chip ok">all ${ms.length} files match their Manifest digests</span>`) + '</dd></dl>'
     + '<div class="banner">Unreviewed working drafts, built by AI agents. Read the evidence before the verdicts.</div>'
     + (tops.length && args.length > 1 ? `<h2>Where to start</h2><p class="muted small">${tops.length === 1 ? 'This Argument draws on the others.' : 'These Arguments are not cited by any other here; the rest support them.'}</p><ul class="list">${tops.map(item).join('')}</ul>` : '')
     + groups.map(([t, l]) => `<h2>${esc(TYPE_LABEL[t] || t)} <span class="muted small">${l.length}</span></h2><ul class="list">${l.map(item).join('')}</ul>`).join('')
     + ms.filter((m) => m.error).map((m) => `<div class="error">${esc(m.name)}: ${esc(m.error)}</div>`).join('');
+  for (const d of $main.querySelectorAll('details[data-late]')) d.addEventListener('toggle', () => { if (d.open) d.querySelector('.line').textContent = first(ok.find((m) => m.name === d.dataset.late).doc.artifact.verdict, 400); });
 }
 
 async function showCatalog() {

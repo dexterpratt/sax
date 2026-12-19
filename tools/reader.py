@@ -9,15 +9,17 @@ from urllib.parse import urljoin,quote
 out=Path('docs')
 home='https://dexterpratt.github.io/sax/'
 cat=json.loads((out/'catalog.json').read_text())
+file_hashes={}
 def fetch(url,sha=None):
     repo,rev,path=url.removeprefix('https://raw.githubusercontent.com/dexterpratt/').split('/',2)
     assert repo in ('sal-investigations','sax-library') and re.fullmatch('[a-f0-9]{40}',rev)
     b=subprocess.check_output(['git','-C','../'+repo,'show',rev+':'+path])
+    file_hashes[url]='sha256:'+hashlib.sha256(b).hexdigest()
     if sha: assert 'sha256:'+hashlib.sha256(b).hexdigest()==sha
     return json.loads(b)
 docs={}; urls={}; paths={}; items={}; members={}
 for item in cat['investigations']+cat['sources']:
-    uri=item['manifest'];m=fetch(uri); ident=item['id']
+    uri=item['manifest'];m=fetch(uri); item['manifest_digest']=file_hashes[uri]; ident=item['id']
     assert m['artifact']['collection_id']==item['collection_id']
     item['read']=home+'reader/?manifest='+quote(uri,safe='')
     item['title']={'sox5':'SOX5 · a drug response comparison','sarcalumenin-conjecture-281':'Sarcalumenin · conjecture 281','pmid-40274769':'Ghosh et al. · SOX5 and PARP inhibitors'}.get(ident,m['artifact'].get('title',ident))
@@ -42,6 +44,8 @@ origin_url='https://conjectures.claude.com/genome-gazing/281'
 origin='<p class="origin">Hypothesis from '+link(origin_url,'Anthropic’s Claude Conjectures · Genome Gazing #281')+'. The SAX investigation assesses that proposal separately.</p>'
 def page(path,label,title,body):
     if label.startswith('Sarcalumenin') and 'Source extraction' not in label:body=origin+body
+    if path in ['pathway.html','arguments/sarcalumenin-conjecture-281/claude_arg_srl_protein_v1.html','arguments/sarcalumenin-conjecture-281/claude_arg_conjecture_281_assessment_v1.html']:
+        body='<p>'+link(items['sarcalumenin-conjecture-281']['review_notes'],'Read the corrections to this release')+'</p>'+body
     if path.startswith('arguments/'):
         def local(match):
             href=match[1]
@@ -154,7 +158,7 @@ page('sarcalumenin.html','Sarcalumenin / Evidence first','Does a common variant 
 {facts([('Tests for SRL',q['tests_for_srl']),('Tests in the selected window',q['tests_in_window']),('Frameshift or marker tested',q['frameshift_or_marker_tested']),('Minimum false discovery rate',q['min_fdr'])])}
 <p>This dataset measures total sarcalumenin across forms. The conjecture concerns the long form. Which changes could a total measurement miss?</p>{more(p)}</article>
 <section><small>Your assessment</small><p>Judge the frequency, protein and cardiac claims separately. For a full review, inspect the {link('sarcalumenin-files.md','data, methods and literature')} before opening the investigator’s findings.</p></section>
-{onward('pathway.html','Compare with the pathway model')}<p>{link(paths['claude_arg_conjecture_281_assessment_v1'],'Read the assessment')} · {link(items[srl]['browse'].replace('/tree/','/blob/')+'RESULTS.md','Detailed results')}</p>{cite(srl)}""")
+{onward('pathway.html','Compare with the pathway model')}<p>{link(paths['claude_arg_conjecture_281_assessment_v1'],'Read the assessment')} · {link(items[srl]['review_notes'].split('#')[0],'Detailed results')}</p>{cite(srl)}""")
 body='<p>'+link(items[srl]['read']+'#a='+model,'Open the interactive pathway diagram')+' · '+link('sarcalumenin.html','Return to evidence')+' · '+link(paths['claude_arg_conjecture_281_assessment_v1'],'Full assessment')+' · '+more(model)+'</p><p>Each relationship below carries the investigator’s confidence and qualifications. Follow the supporting argument to inspect the evidence behind that step.</p>'
 for x in cx['edges']:
     v=x['v']
@@ -167,6 +171,9 @@ for case,slug in [(sox,'sox5'),(srl,'sarcalumenin')]:
     lines=['# '+slug.upper()+' · evidence index','',f'[Read the question]({i["evidence"]}) · [Case guide]({i["guide"]}) · [Investigation Manifest]({i["manifest"]})','',
            'Start with the question and source material. Keep the original authors’ interpretation distinct from your own. Record what each observation measures and what it cannot establish. Do not open the investigator review until you have recorded your judgment.']
     if case==srl:lines[1:1]=['',f'Hypothesis from [Anthropic’s Claude Conjectures · Genome Gazing #281]({origin_url}). The SAX investigation is a separate assessment.']
+    if case==sox:lines+=['','Use only the two passages on the question page for the first judgment. The publication JSON includes the abstract and the source Argument includes the authors’ conclusion. Open them afterwards to check your reading.']
+    if case==srl:lines+=['','Read the case guide first. Start with the count and signal tables. The locus summary is derived. Consult the full credible sets only to check details. Defer the protein survey and target description to the audit because they contain investigator interpretations.']
+    delayed=[]
     for key in sources+[case]:
         group=members[key]
         if key==case and case==sox:continue
@@ -177,8 +184,11 @@ for case,slug in [(sox,'sox5'),(srl,'sarcalumenin')]:
                 if a['type']!=kind or (kind=='Argument' and key==case):continue
                 what='Derived data' if a.get('produced_by') else 'Source interpretation' if kind=='Argument' else kind
                 title=a.get('title',n).replace('[','(').replace(']',')')
-                lines.append(f'- {what} · [{title}]({urls[n]})')
+                destination=delayed if n in ('claude_data_survey_srl_protein_v1','claude_data_ot_target_srl_v1') else lines
+                destination.append(f'- {what} · [{title}]({urls[n]})')
     lines+=['','## After recording your own judgment','',f'[Compare judgments]({i["review"]})','']
+    lines+=delayed
+    if case==srl:lines+=['',f'[Known errors and updated results]({i["review_notes"]})','']
     for n in members[case]:
         if art(n)['type'] in ('Argument','Model'):lines.append(f'- [{art(n).get("title",n)}]({urls[n]})')
     (out/(slug+'-files.md')).write_text('\n'.join(lines)+'\n')
