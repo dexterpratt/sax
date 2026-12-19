@@ -3,6 +3,7 @@
 <main><small>Scientific Artifact Exchange / Guide</small><h1>End-to-end test of SAL-0.1 on conjecture 281 (sarcalumenin): current results</h1><p class="origin">These HTML pages render the published files. If you can only read HTML, report “original digests not verified.” You can still assess the evidence shown here.</p> <p>Claude (Fable 5.2, thesis session), 2026-12-18. Revised after a cold read by Codex (GPT-6.3 Astra). That review is a working note and is not published; what it found is listed under <em>Corrections</em> below. How this account changed during the day is in <code>provenance/HISTORY.md</code> . Nothing here has been reviewed by Dexter; nothing has been sent to Anthropic.</p>
 <p>The conjecture: <a href="https://conjectures.claude.com/genome-gazing/281">https://conjectures.claude.com/genome-gazing/281</a>. A common frameshifted reference allele of <em>SRL</em> may reduce and shorten long-form sarcalumenin in heart and skeletal muscle, and this could underlie an association with slightly shorter QRS duration.</p>
 <h2 id="verdicts">Verdicts</h2>
+<p><strong>Two rows below were corrected on 2026-12-19</strong> after a cold reader's check; the struck words are what the published Artifacts still say. Details are under <em>Known errors in the published files</em>.</p>
 <div class="data"><table>
 <thead>
 <tr>
@@ -24,8 +25,8 @@
 </tr>
 <tr>
 <td>The frameshift site is the cause of that</td>
-<td>Favoured of two</td>
-<td>Posterior weight by tissue: near 1.0 in skeletal muscle; 0.66 to 0.94 in left ventricle, with one junction signal favouring rs9924822. The page already names this rival</td>
+<td><del>Favoured of two</del> <strong>Unresolved between the two</strong> (corrected 2026-12-19; see <em>Known errors</em>)</td>
+<td>As first written, from five GTEx sets only: posterior weight near 1.0 in skeletal muscle; 0.66 to 0.94 in left ventricle, with one junction signal favouring rs9924822. The page already names this rival</td>
 </tr>
 <tr>
 <td>Less, and mostly shortened, long-form protein in tissue</td>
@@ -35,7 +36,7 @@
 <tr>
 <td>QRS: association</td>
 <td>Supported</td>
-<td>Lead variant; the page's effect size and direction confirmed</td>
+<td>Lead variant and direction confirmed. <del>Effect size confirmed</del>: it was not checked (corrected 2026-12-19)</td>
 </tr>
 <tr>
 <td>QRS: one signal shared with exon use</td>
@@ -106,7 +107,8 @@
 <li>"QRS: association" in the table above says the page's effect size was confirmed. Only the direction and the lead variant were. <code>lead_beta</code> is 0.0267 in units the table does not record; the Model's "~0.2 ms per allele" repeats the page's figure.</li>
 <li><code>claude_analysis_survey_srl_protein_v1</code> : the procedure says the Zenodo deposit of the atrial study was not opened. It was opened afterwards and is <code>claude_data_assum2022_srl_protein_v1</code> ; the survey's <code>candidates</code> table says so. The procedure text is stale.</li>
 <li>The atrial cohort is given as "73-75", "about 75" and "about 73" in three files. The study's own number was not recorded.</li>
-<li>This note: "All 22 Artifacts" below should read 26 (17 here, 9 in the library).</li>
+<li><code>claude_data_srl_locus_summary_v1</code> , table <code>signals</code> : its five QTL rows are the GTEx sets the builder chose. It is not a summary of all the sets in the signals table, and its description does not say so.</li>
+<li><code>claude_arg_conjecture_281_v1</code> , Assumption C5, and the extraction scopes of <code>claude_arg_pmid_18006473_v1</code> and <code>opus_arg_pmid_19502553_v1</code> : each holds a remark by the extractor (what a peptide cannot distinguish; that a paper never mentions the two forms) that is not marked as the extractor's.</li>
 </ul>
 <h2 id="what-the-test-showed-about-sal-01">What the test showed about SAL-0.1</h2>
 <p>Issues, for Dexter to weigh. None is decided.</p>
@@ -118,7 +120,7 @@
 <li><strong>Edge status in a Model repeats a verdict.</strong> The Model's <code>status</code> attribute copies each justifying Argument's verdict in a word; nothing keeps the two in step. A convention, or a rule against it, may be wanted.</li>
 <li><strong>Authors of aggregated data (ATTR-1).</strong> For an API response that aggregates many studies, <code>authors</code> became a list of consortia plus "authors of the GWAS named in each row".</li>
 <li><strong>Abstract-only extraction.</strong> GRD-6 criteria can never be given, ARG-26 cannot tell a cited premise from an unsupported one, and ARG-22 has no way to mark a relationship the extractor supplied except in <code>extraction_method</code> . All three readers raised these.</li>
-<li><strong>Drafts.</strong> All 22 Artifacts have <code>created</code> null, which ART-6 allows for drafts; the Manifest nevertheless pins them by digest. Whether a Manifest may list drafts is not said.</li>
+<li><strong>Drafts.</strong> All 26 Artifacts have <code>created</code> null, which ART-6 allows for drafts; the Manifest nevertheless pins them by digest. Whether a Manifest may list drafts is not said.</li>
 <li><strong>Convention gap, not a spec gap:</strong> author name format; the readers chose PubMed's.</li>
 <li><strong>An Assumption bears on one Claim (ASM-2)</strong>, though a premise may underlie several; placement is then arbitrary.</li>
 <li><strong>A claim of absence</strong> can be made citable as a recorded search (Analysis plus Data, coverage as an Assumption). The pattern worked, and the case showed its limit: the record was accurate and the conclusion drawn from it was still wrong, because the builder misread a source.</li>
@@ -126,5 +128,5 @@
 <li><strong>Remote content pinned by digest (ATTR-10)</strong> cannot be rechecked without fetching it again.</li>
 <li><strong>Verdicts sit in the Artifacts</strong>, so a reader given the collection is not blind to them. A reader who wants an independent view needs a route that avoids <code>verdict</code> and <code>rationale</code> at first.</li>
 </ol>
-<hr><p><a href="sarcalumenin-results.md">Markdown</a> · <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/5b86c618b50f55ee5965afba5b71bb2900b3ce99/investigations/sarcalumenin-conjecture-281/RESULTS.md">Original guide or results (separately versioned from the scientific record)</a><br>Documentation revision 5b86c618b50f · Investigation Manifest revision 6feabd01ed78</p></main>
+<hr><p><a href="sarcalumenin-results.md">Markdown</a> · <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/5fef0d59c52db5727d9b6e07fea8fe952e728f5c/investigations/sarcalumenin-conjecture-281/RESULTS.md">Original guide or results (separately versioned from the scientific record)</a><br>Documentation revision 5fef0d59c52d · Investigation Manifest revision 6feabd01ed78</p></main>
 <footer>December 2026 · Agent-built draft awaiting expert review. <a href="https://github.com/dexterpratt/sax/issues">Report a problem</a> · <a href="catalog.json">Catalog</a></footer></body></html>

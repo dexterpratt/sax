@@ -51,7 +51,13 @@ Read the case guide first. Start with the count and signal tables. The locus sum
 
 ## After recording your own judgment
 
-[Compare judgments](https://dexterpratt.github.io/sax/pathway.html)
+[Compare judgments](https://dexterpratt.github.io/sax/sarcalumenin-review.html)
+
+1. [Assessment](https://dexterpratt.github.io/sax/arguments/sarcalumenin-conjecture-281/claude_arg_conjecture_281_assessment_v1.html) and supporting Arguments
+2. [Pathway](https://dexterpratt.github.io/sax/pathway.html)
+3. [Results and corrections](https://dexterpratt.github.io/sax/sarcalumenin-results.html)
+
+### Supporting files
 
 - Data · [Open Targets Platform 26.09: mouse phenotypes and constraint for SRL (ENSG00000185739)](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_target_srl_v1.json) · 3.0 kB
 - Derived data · [Result of the search for sarcalumenin protein in human muscle by SRL genotype, 2026-12-18](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_survey_srl_protein_v1.json) · 13.7 kB

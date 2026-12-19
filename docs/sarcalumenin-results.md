@@ -13,13 +13,17 @@ association with slightly shorter QRS duration.
 
 ## Verdicts
 
+**Two rows below were corrected on 2026-12-19** after a cold reader's check;
+the struck words are what the published Artifacts still say. Details are
+under *Known errors in the published files*.
+
 | Step | Verdict | Basis |
 | --- | --- | --- |
 | The frameshifted allele is common | Supported | gnomAD counts reproduce the page: 22.8% of 75,984 genomes homozygous; 6% to 52% by ancestry group |
 | The haplotype lowers long-form exon use | Supported | The page's allele-specific reads; five exon or splicing QTL signals |
-| The frameshift site is the cause of that | Favoured of two | Posterior weight by tissue: near 1.0 in skeletal muscle; 0.66 to 0.94 in left ventricle, with one junction signal favouring rs9924822. The page already names this rival |
+| The frameshift site is the cause of that | ~~Favoured of two~~ **Unresolved between the two** (corrected 2026-12-19; see *Known errors*) | As first written, from five GTEx sets only: posterior weight near 1.0 in skeletal muscle; 0.66 to 0.94 in left ventricle, with one junction signal favouring rs9924822. The page already names this rival |
 | Less, and mostly shortened, long-form protein in tissue | A prediction | No form-specific tissue measurement by genotype was found. Atrial total protein (the data the page drew on) shows nothing at 5% FDR |
-| QRS: association | Supported | Lead variant; the page's effect size and direction confirmed |
+| QRS: association | Supported | Lead variant and direction confirmed. ~~Effect size confirmed~~: it was not checked (corrected 2026-12-19) |
 | QRS: one signal shared with exon use | Credible | H4 0.995 to 0.997, given one causal variant per trait |
 | QRS: mediated by the protein | Unresolved | Colocalisation cannot separate mediation from a parallel effect |
 | Heart rate, cardiomyopathy: associated with linked variants | Stands, as the page states it | Four credible sets; cardiomyopathy by multi-trait analysis only |
@@ -126,8 +130,13 @@ Found by a second cold reader, 2026-12-19, and checked against the files:
   says so. The procedure text is stale.
 - The atrial cohort is given as "73-75", "about 75" and "about 73" in three
   files. The study's own number was not recorded.
-- This note: "All 22 Artifacts" below should read 26 (17 here, 9 in the
-  library).
+- `claude_data_srl_locus_summary_v1`, table `signals`: its five QTL rows are
+  the GTEx sets the builder chose. It is not a summary of all the sets in
+  the signals table, and its description does not say so.
+- `claude_arg_conjecture_281_v1`, Assumption C5, and the extraction scopes of
+  `claude_arg_pmid_18006473_v1` and `opus_arg_pmid_19502553_v1`: each holds a
+  remark by the extractor (what a peptide cannot distinguish; that a paper
+  never mentions the two forms) that is not marked as the extractor's.
 
 ## What the test showed about SAL-0.1
 
@@ -158,7 +167,7 @@ Issues, for Dexter to weigh. None is decided.
    cannot tell a cited premise from an unsupported one, and ARG-22 has no way
    to mark a relationship the extractor supplied except in
    `extraction_method`. All three readers raised these.
-8. **Drafts.** All 22 Artifacts have `created` null, which ART-6 allows for
+8. **Drafts.** All 26 Artifacts have `created` null, which ART-6 allows for
    drafts; the Manifest nevertheless pins them by digest. Whether a Manifest
    may list drafts is not said.
 9. **Convention gap, not a spec gap:** author name format; the readers chose

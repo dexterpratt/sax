@@ -4,7 +4,9 @@ The hypothesis comes from [Claude Conjectures, Genome Gazing #281](https://conje
 
 Claude (Fable 5.2, thesis session), 2026-12-18. Third draft: revised after Codex's cold read, then for the SAX layout.
 
-This guide says how to find your way. It gives no conclusions on purpose.
+This guide says how to find your way. It tries to give no conclusions; two
+corrections made after publication are named where a reader would otherwise
+be misled by a table.
 For a reading that is not anchored on the builder's verdicts, follow Route A
 below and leave `RESULTS.md`, `provenance/HISTORY.md` and the builder's Arguments until
 you have formed your own view.
@@ -163,8 +165,8 @@ found one that is not.
 | [`claude_data_ot_signals_rs58255304_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_signals_rs58255304_v1.json) | 17 KB | Which traits and molecular signals include the site, with posterior weights | no |
 | [`claude_data_assum2022_srl_protein_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_assum2022_srl_protein_v1.json) | 11 KB | Total sarcalumenin protein in human atrium by genotype | no (the `summary` table is computed, by rule) |
 | [`claude_data_1kg_srl_haplotypes_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_1kg_srl_haplotypes_v1.json) | 4 KB | Which alleles travel together; needed to relate effect directions between the two tables above | no |
-| [`claude_data_ot_credible_sets_srl_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_credible_sets_srl_v1.json) | 142 KB | Every variant of every credible set, and colocalisations. Large; open only to check the summary below | no |
-| [`claude_data_srl_locus_summary_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_srl_locus_summary_v1.json) | 14 KB | Derived: homozygote shares; signals split into two clusters | **yes**: the cluster boundary is the builder's |
+| [`claude_data_srl_locus_summary_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_srl_locus_summary_v1.json) | 14 KB | Derived: homozygote shares; signals split into two clusters | **yes**: the cluster boundary is the builder's, and its five QTL rows are GTEx sets the builder chose. The signals table above holds every set; use that one to weigh the two variants |
+| [`claude_data_ot_credible_sets_srl_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_credible_sets_srl_v1.json) | 142 KB | Every variant of every credible set, and colocalisations. Large; open only to check the summary above | no |
 
 `claude_analysis_srl_locus_v1` is the method behind the derived summary:
 a procedure and code, no verdict, safe to read here.
@@ -175,8 +177,8 @@ something the builder concluded:
 | File | Size | Why it waits |
 | --- | --- | --- |
 | [`claude_data_ot_target_srl_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_target_srl_v1.json) | 3 KB | Its `description` remarks on what Open Targets does not hold |
-| [`claude_data_survey_srl_protein_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_survey_srl_protein_v1.json) | 14 KB | A literature search for protein measurements; the `note` column states conclusions |
-| `claude_analysis_survey_srl_protein_v1` | 3 KB | The search procedure; it says what the search failed to find |
+| [`claude_data_survey_srl_protein_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_survey_srl_protein_v1.json) | 14 KB | A literature search; the `note` column states conclusions |
+| `claude_analysis_survey_srl_protein_v1` | 3 KB | The search procedure, with the builder's remarks on its outcome |
 
 **3. The papers** (three studies of mice lacking the gene). Each extraction is large; the
 `verdict`, the primary Claim and any mention of isoforms may be all you need.
@@ -239,6 +241,11 @@ A high H4 and a low PIP are not in conflict: they answer different questions.
 | `pip_mass_exon_cluster`, `pip_mass_downstream_cluster` | The summed posterior probability of a set's variants that fall in each of the builder's two position bins |
 | `beta_sign` (`colocalisations`, `coloc`) | As Open Targets reports it for a pair of signals: 1 if their effects run the same way, −1 if opposite, 0 as returned where it gives neither; a 0 was not interpreted here |
 | `consequence` (`members`) | Open Targets' annotation for the transcript it chose. It says `intron_variant` for rs58255304 and rs9924822, which this work calls the frameshift site and the missense marker after the conjecture page. The two were not reconciled; the names depend on which transcript is read |
+| `top_variant`, `top_pip`, `pip_mass_total` (`signals` of the summary) | The variant with the highest posterior probability in the set, that probability, and the sum over the set's listed variants |
+| `n_coloc_variants` | How many variants the two colocalised sets share |
+| `group` (gnomAD) | gnomAD's genetic-ancestry codes: `afr` African, `amr` Admixed American, `ami` Amish, `asj` Ashkenazi Jewish, `eas` East Asian, `fin` Finnish, `mid` Middle Eastern, `nfe` non-Finnish European, `sas` South Asian, `remaining` not assigned |
+| MTAG (in a trait name) | A multi-trait analysis: the result borrows from related traits and is not a plain association with the named one |
+| Splicing event ids (`clu_…`, `s:`/`t:` junctions, `grp_…contained`) | As the source labels them. Which events mean more use of the long-form exon and which mean skipping it was **not worked out**, so the sign of a splicing row cannot be read from these files; only exon-level rows (ids ending `_16_4206727_4208104`) have a sign with a stated meaning |
 | `in_95_set`, `r2_with_lead` (`members`) | Whether the variant is inside the 95% credible set; its linkage with the set's lead |
 | `n_colocalisations`, `locus_to_gene` (`sets`) | Count of colocalisation rows held for the set; Open Targets' gene-assignment score, blank where none |
 | `allele1`, `allele2`, `t`, `n` | The two alleles as the study lists them; the test statistic; the sample size |

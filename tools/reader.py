@@ -171,11 +171,18 @@ page('sarcalumenin.html','Sarcalumenin / Evidence first','Does a common variant 
 <h2>How common is this genotype?</h2><article><small>gnomAD v4 · rs58255304 · genomes</small>
 {facts([('Total allele count',row['an']),('Deletion copies (T)',row['ac']),('People with two deletions',row['hom_alt'])])}
 <p>The reference allele (TC) is the frameshifted one. Assuming each person counted here has two called alleles at this site, how many people have two reference copies?</p>
-<details><summary>Check the calculation</summary><p>151,968 ÷ 2 gives 75,984 people. Of these, 24,102 have two deletion copies. Another 82,788 − (2 × 24,102) = 34,584 have one. That leaves 75,984 − 24,102 − 34,584 = 17,298 with two reference copies, or 22.8% of the sample.</p></details>{more(g)}</article>
+{more(g)}</article>
 <h2>Which protein was measured?</h2><article><small>Human right atrial tissue · protein abundance</small>
 <p>Inspect the atrial tissue data. Which variants and protein forms were measured? What comparison would the conjecture require?</p>{more(p)}</article>
 <section><small>Your assessment</small><p>Judge the frequency, protein and cardiac claims separately. For a full review, inspect the {link('sarcalumenin-files.html','data, methods and literature')} before opening the investigator’s findings.</p></section>
-{onward('pathway.html','Compare with the pathway model')}<p>{link(paths['claude_arg_conjecture_281_assessment_v1'],'Read the assessment')} · {link('sarcalumenin-results.html','Detailed results')}</p>{cite(srl)}""")
+{onward('sarcalumenin-review.html','After your judgment · compare answers')}{cite(srl)}""")
+page('sarcalumenin-review.html','Sarcalumenin / Route B','Compare your judgment with the investigation',f"""
+<p>Use this route after writing down your own conclusions. {link('sarcalumenin.html','Return to the question')}</p>
+<ol><li>{link(paths['claude_arg_conjecture_281_assessment_v1'],'Read the assessment')} and follow the supporting Arguments to their evidence.</li>
+<li>{link('pathway.html','Inspect the pathway')} and check which qualifications the diagram leaves out.</li>
+<li>{link('sarcalumenin-results.html','Review results and corrections')} and consult the {link('sarcalumenin-guide.html','case guide')} for the history of the investigation.</li></ol>
+<h2>How common is the genotype?</h2><details><summary>Check the calculation</summary><p>151,968 ÷ 2 gives 75,984 people. Of these, 24,102 have two deletion copies. Another 82,788 − (2 × 24,102) = 34,584 have one. That leaves 75,984 − 24,102 − 34,584 = 17,298 with two reference copies, or 22.8% of the sample.</p></details>
+<p>{link('independent-review.html','Case study · What an independent reader caught')}</p>""")
 body='<p>'+link(items[srl]['read']+'#a='+model,'Open the interactive pathway diagram')+' · '+link('sarcalumenin.html','Return to evidence')+' · '+link(paths['claude_arg_conjecture_281_assessment_v1'],'Full assessment')+' · '+link(urls[model],'Model JSON')+'</p><p>Each relationship below carries the investigator’s confidence and qualifications. Follow the supporting argument to inspect the evidence behind that step.</p>'
 for x in cx['edges']:
     v=x['v']
@@ -186,7 +193,7 @@ for case,slug in [(sox,'sox5'),(srl,'sarcalumenin')]:
     sources=[x['id'] for x in cat['sources'] if (x['id']=='pmid-40274769')==(case==sox)]
     i.setdefault('guide_markdown',i['guide'])
     i.update(guide=home+slug+'-guide.html',files_markdown=home+slug+'-files.md')
-    i.update(evidence=home+slug+'.html',files=home+slug+'-files.html',review=home+('sox5-review.html' if case==sox else 'pathway.html'),source_ids=sources)
+    i.update(evidence=home+slug+'.html',files=home+slug+'-files.html',review=home+('sox5-review.html' if case==sox else 'sarcalumenin-review.html'),source_ids=sources)
     lines=['# '+slug.upper()+' · evidence index','',f'[Read the question]({i["evidence"]}) · [Case guide]({i["guide"]}) · [Investigation Manifest]({i["manifest"]})','',
            'Start with the question and source material. Keep the original authors’ interpretation distinct from your own. Record what each observation measures and what it cannot establish. Do not open the investigator review until you have recorded your judgment.']
     if case==srl:lines[1:1]=['',f'Hypothesis from [Anthropic’s Claude Conjectures · Genome Gazing #281]({origin_url}). The SAX investigation is a separate assessment.']
@@ -217,6 +224,8 @@ for case,slug in [(sox,'sox5'),(srl,'sarcalumenin')]:
                 destination.append(f'- {what} · [{title}]({urls[n]}) · {sizes[urls[n]]/1000:.1f} kB')
     if case==sox:lines+=['','## Investigator assessment','']
     else:lines+=['','## After recording your own judgment','',f'[Compare judgments]({i["review"]})','']
+    if case==srl:
+        lines+=[f'1. [Assessment]({home+paths["claude_arg_conjecture_281_assessment_v1"]}) and supporting Arguments',f'2. [Pathway]({home}pathway.html)',f'3. [Results and corrections]({home}sarcalumenin-results.html)','','### Supporting files','']
     lines+=delayed
     if case==srl:lines+=['',f'[Known errors and updated results]({home}sarcalumenin-results.html#known-errors-in-the-published-files)','']
     for n in members[case]:
@@ -324,6 +333,7 @@ for i,r in sorted(muscle,key=lambda pair:-float(pair[1]['pip_rs58255304'])):
 page('independent-review.html','Case study / Independent review','The eight signals the argument left out',f"""
 <p>An agent reviewing the sarcalumenin investigation found a reason to change a scientific conclusion without collecting any new data. It compared the evidence cited in one Argument with the full table that the investigator had already published.</p>
 <p>{link(origin_url,'Anthropic’s Claude Conjectures · Genome Gazing #281')} supplied the hypothesis. The error arose in the SAX investigation’s assessment of it.</p>
+<p>Claude started a fresh Claude agent with the prompt from the investigation card and restricted it to the HTML pages. A second fresh reader independently flagged the same omission. The investigator and reviewer belonged to the same model family. Independence here refers to forming a judgment before seeing the investigator’s answer.</p>
 <h2>Where the reasoning went too far</h2>
 <p>Two nearby genetic variants tend to be inherited together. Which one better explains a change in how muscle cells splice the <i>SRL</i> transcript? The investigator favored the frameshift site, rs58255304, over rs9924822.</p>
 <p>{link(paths[splicing]+'#C1','Claim C1')} described selected results from GTEx. The broader judgment went beyond that selection. The reviewer formed its own assessment before reading the investigator’s verdict, then checked which results the Argument had used.</p>

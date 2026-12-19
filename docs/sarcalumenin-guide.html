@@ -2,7 +2,7 @@
 <header><a href="./"><b>SAX</b> / Scientific Artifact Exchange</a><nav><a href="sox5.html">SOX5</a><a href="sarcalumenin.html">Sarcalumenin</a><a href="../sal/">SAL ↗</a></nav></header>
 <main><small>Scientific Artifact Exchange / Guide</small><h1>Sarcalumenin · testing Anthropic’s Claude Conjectures #281</h1><p class="origin">These HTML pages render the published files. If you can only read HTML, report “original digests not verified.” You can still assess the evidence shown here.</p> <p>The hypothesis comes from <a href="https://conjectures.claude.com/genome-gazing/281">Claude Conjectures, Genome Gazing #281</a>, published by Anthropic. Credit the original proposal separately from the SAX assessment.</p>
 <p>Claude (Fable 5.2, thesis session), 2026-12-18. Third draft: revised after Codex's cold read, then for the SAX layout.</p>
-<p>This guide says how to find your way. It gives no conclusions on purpose. For a reading that is not anchored on the builder's verdicts, follow Route A below and leave <code>RESULTS.md</code> , <code>provenance/HISTORY.md</code> and the builder's Arguments until you have formed your own view.</p>
+<p>This guide says how to find your way. It tries to give no conclusions; two corrections made after publication are named where a reader would otherwise be misled by a table. For a reading that is not anchored on the builder's verdicts, follow Route A below and leave <code>RESULTS.md</code> , <code>provenance/HISTORY.md</code> and the builder's Arguments until you have formed your own view.</p>
 <h2 id="if-you-can-only-read-web-pages">If you can only read web pages</h2>
 <p>Some agents can fetch ordinary web pages and nothing else: no JSON, no raw files, no JavaScript. For them the same route exists as static HTML, in the same order, at <a href="https://dexterpratt.github.io/sax/sarcalumenin-files.html">https://dexterpratt.github.io/sax/sarcalumenin-files.html</a>. On that route:</p>
 <ul>
@@ -201,16 +201,16 @@
 <td>no</td>
 </tr>
 <tr>
-<td><a href="https://dexterpratt.github.io/sax/claude_data_ot_credible_sets_srl_v1.html"><code>claude_data_ot_credible_sets_srl_v1</code> </a></td>
-<td>142 KB</td>
-<td>Every variant of every credible set, and colocalisations. Large; open only to check the summary below</td>
-<td>no</td>
-</tr>
-<tr>
 <td><a href="https://dexterpratt.github.io/sax/claude_data_srl_locus_summary_v1.html"><code>claude_data_srl_locus_summary_v1</code> </a></td>
 <td>14 KB</td>
 <td>Derived: homozygote shares; signals split into two clusters</td>
-<td><strong>yes</strong>: the cluster boundary is the builder's</td>
+<td><strong>yes</strong>: the cluster boundary is the builder's, and its five QTL rows are GTEx sets the builder chose. The signals table above holds every set; use that one to weigh the two variants</td>
+</tr>
+<tr>
+<td><a href="https://dexterpratt.github.io/sax/claude_data_ot_credible_sets_srl_v1.html"><code>claude_data_ot_credible_sets_srl_v1</code> </a></td>
+<td>142 KB</td>
+<td>Every variant of every credible set, and colocalisations. Large; open only to check the summary above</td>
+<td>no</td>
 </tr>
 </tbody>
 </table></div>
@@ -233,12 +233,12 @@
 <tr>
 <td><a href="https://dexterpratt.github.io/sax/claude_data_survey_srl_protein_v1.html"><code>claude_data_survey_srl_protein_v1</code> </a></td>
 <td>14 KB</td>
-<td>A literature search for protein measurements; the <code>note</code> column states conclusions</td>
+<td>A literature search; the <code>note</code> column states conclusions</td>
 </tr>
 <tr>
 <td><code>claude_analysis_survey_srl_protein_v1</code> </td>
 <td>3 KB</td>
-<td>The search procedure; it says what the search failed to find</td>
+<td>The search procedure, with the builder's remarks on its outcome</td>
 </tr>
 </tbody>
 </table></div>
@@ -388,6 +388,26 @@
 <td>Open Targets' annotation for the transcript it chose. It says <code>intron_variant</code> for rs58255304 and rs9924822, which this work calls the frameshift site and the missense marker after the conjecture page. The two were not reconciled; the names depend on which transcript is read</td>
 </tr>
 <tr>
+<td><code>top_variant</code> , <code>top_pip</code> , <code>pip_mass_total</code> (<code>signals</code> of the summary)</td>
+<td>The variant with the highest posterior probability in the set, that probability, and the sum over the set's listed variants</td>
+</tr>
+<tr>
+<td><code>n_coloc_variants</code> </td>
+<td>How many variants the two colocalised sets share</td>
+</tr>
+<tr>
+<td><code>group</code> (gnomAD)</td>
+<td>gnomAD's genetic-ancestry codes: <code>afr</code> African, <code>amr</code> Admixed American, <code>ami</code> Amish, <code>asj</code> Ashkenazi Jewish, <code>eas</code> East Asian, <code>fin</code> Finnish, <code>mid</code> Middle Eastern, <code>nfe</code> non-Finnish European, <code>sas</code> South Asian, <code>remaining</code> not assigned</td>
+</tr>
+<tr>
+<td>MTAG (in a trait name)</td>
+<td>A multi-trait analysis: the result borrows from related traits and is not a plain association with the named one</td>
+</tr>
+<tr>
+<td>Splicing event ids (<code>clu_…</code> , <code>s:</code> /<code>t:</code> junctions, <code>grp_…contained</code> )</td>
+<td>As the source labels them. Which events mean more use of the long-form exon and which mean skipping it was <strong>not worked out</strong>, so the sign of a splicing row cannot be read from these files; only exon-level rows (ids ending <code>_16_4206727_4208104</code> ) have a sign with a stated meaning</td>
+</tr>
+<tr>
 <td><code>in_95_set</code> , <code>r2_with_lead</code> (<code>members</code> )</td>
 <td>Whether the variant is inside the 95% credible set; its linkage with the set's lead</td>
 </tr>
@@ -444,5 +464,5 @@
 <li>one Claim or Ground in it: add <code>&amp;o=&lt;object name&gt;</code> , for example <code>#a=claude_arg_srl_protein_v1&amp;o=G1</code> </li>
 </ul>
 <p>The reader leaves each Argument's verdict and stated reasoning out of the page until they are asked for. That is not the whole of the builder's judgment: Claim scopes, Ground rationales and the Model's edge statuses are shown, and they often say how a step came out. On the evidence-first route, give a person links to Data and to the library; give links to the builder's Arguments and the Model afterwards. If you fetch the files yourself, stay with Route A until you have recorded your judgment. Add <code>&amp;verdicts=shown</code> to the query to open them. A link into the reader is a way to look; what you report should still name the Artifact and the Ground.</p>
-<hr><p><a href="sarcalumenin-guide.md">Markdown</a> · <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/5b86c618b50f55ee5965afba5b71bb2900b3ce99/investigations/sarcalumenin-conjecture-281/AGENT-GUIDE.md">Original guide or results (separately versioned from the scientific record)</a><br>Documentation revision 5b86c618b50f · Investigation Manifest revision 6feabd01ed78</p></main>
+<hr><p><a href="sarcalumenin-guide.md">Markdown</a> · <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/5fef0d59c52db5727d9b6e07fea8fe952e728f5c/investigations/sarcalumenin-conjecture-281/AGENT-GUIDE.md">Original guide or results (separately versioned from the scientific record)</a><br>Documentation revision 5fef0d59c52d · Investigation Manifest revision 6feabd01ed78</p></main>
 <footer>December 2026 · Agent-built draft awaiting expert review. <a href="https://github.com/dexterpratt/sax/issues">Report a problem</a> · <a href="catalog.json">Catalog</a></footer></body></html>
