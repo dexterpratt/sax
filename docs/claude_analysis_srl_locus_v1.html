@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reference-homozygote frequencies, and where fine-mapping places the cardiac signals at SRL · SAX</title><link rel="stylesheet" href="reader.css"></head><body>
+<header><a href="./"><b>SAX</b> / Scientific Artifact Exchange</a><nav><a href="sox5.html">SOX5</a><a href="sarcalumenin.html">Sarcalumenin</a><a href="../sal/">SAL ↗</a></nav></header>
+<main><small>SAX / Analysis</small><h1>Reference-homozygote frequencies, and where fine-mapping places the cardiac signals at SRL</h1><p><a href="manifest-sarcalumenin-conjecture-281.html">Collection and digests</a> · <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_analysis_srl_locus_v1.json">Pinned JSON</a></p><code>claude_analysis_srl_locus_v1</code><h2>Description</h2><p class="lines">From gnomAD counts: the share of participants homozygous for the frameshifted reference allele, by ancestry group, against Hardy-Weinberg expectation. From twelve Open Targets credible sets: the posterior probability of the frameshift site in each, the probability mass in two position clusters, colocalisation of each trait signal with the long-form-exon QTLs, and the overlap of the GWAS sets.</p><h2>Procedure</h2><p class="lines">Performed by claude (Claude Fable 5.2) on 2026-12-18 with scripts/locus_analysis.py (Python 3, standard library only), whose source as run is in `text`. It reads the two input Artifacts named in `inputs`, pinned by the Reference Objects of this Artifact, and nothing else. The two position clusters (constant CLUSTERS) were fixed by claude after seeing the QRS credible set and before tabulating the other traits; that choice is a judgment of the analyst, not a property of the data. No statistical test is performed: every probability reported is Open Targets&#x27; own, re-tabulated.</p><p>Input · <a href="claude_data_gnomad_rs58255304_v1.html">claude_data_gnomad_rs58255304_v1</a></p><p>Input · <a href="claude_data_ot_credible_sets_srl_v1.html">claude_data_ot_credible_sets_srl_v1</a></p><h2>Recorded program</h2><pre>#!/usr/bin/env python3
+&quot;&quot;&quot;Analysis of the SRL locus from the imported Data Artifacts.
+
+Claude (Fable 5.2, thesis session), 2026-12-18. Standard library only.
+    python3 scripts/locus_analysis.py            (run from the test folder)
+
+Reads three Data Artifacts of the collection and writes the tables of the
+derived Data Artifact as CSV on standard output sections; build_derived.py
+wraps them. Nothing is read from the network.
+
+1. refhom: for each gnomAD dataset and ancestry group, the number and
+   percentage of participants homozygous for the reference (frameshifted)
+   allele, and the percentage expected under Hardy-Weinberg proportions.
+2. signals: for each of the twelve credible sets, its size, the posterior
+   probability (PIP) of the frameshift site rs58255304 and of the linked
+   missense marker rs9924822, the top variant, and the PIP mass that falls
+   in each of two position clusters (see CLUSTERS).
+3. coloc: for each GWAS or pQTL set, its colocalisation (h4) with each of the
+   five long-form-exon QTL sets, where Open Targets reports one.
+4. overlap: for each pair of GWAS sets, shared and total variants.
+&quot;&quot;&quot;
+import csv, io, json, sys
+
+FS, MS = &#x27;16_4206754_TC_T&#x27;, &#x27;16_4207285_T_C&#x27;
+# Two clusters by GRCh38 position on chr16, fixed before looking at traits other than QRS:
+# &#x27;exon&#x27; = within 1.5 kb of the long-form exon (chr16:4,206,727-4,208,104) on its 5&#x27; side, where the frameshift
+# and the linked marker lie; &#x27;downstream&#x27; = 4,208,105 and beyond (toward and past the next exons).
+CLUSTERS = {&#x27;exon&#x27;: (4205200, 4208104), &#x27;downstream&#x27;: (4208105, 4225000)}
+
+
+def tab(art, prop):
+    return list(csv.DictReader(io.StringIO(art[&#x27;artifact&#x27;][prop])))
+
+
+def load(name):
+    return json.load(open(f&#x27;collection/{name}.json&#x27;))
+
+
+def run():
+    out = {}
+    g = tab(load(&#x27;claude_data_gnomad_rs58255304_v1&#x27;), &#x27;counts&#x27;)
+    rows = []
+    for r in g:
+        ac, an, hom = int(r[&#x27;ac&#x27;]), int(r[&#x27;an&#x27;]), int(r[&#x27;hom_alt&#x27;])
+        n = an // 2
+        het = ac - 2 * hom
+        refhom = n - het - hom
+        q = 1 - ac / an                     # reference (frameshift) allele frequency
+        rows.append([r[&#x27;key&#x27;], r[&#x27;dataset&#x27;], r[&#x27;group&#x27;], n, refhom, f&#x27;{100 * refhom / n:.1f}&#x27;, f&#x27;{q:.3f}&#x27;, f&#x27;{100 * q * q:.1f}&#x27;])
+    out[&#x27;refhom&#x27;] = ([&#x27;key&#x27;, &#x27;dataset&#x27;, &#x27;group&#x27;, &#x27;participants&#x27;, &#x27;ref_homozygotes&#x27;, &#x27;ref_hom_pct&#x27;, &#x27;ref_allele_freq&#x27;,
+                      &#x27;hwe_expected_pct&#x27;], rows)
+
+    cs = load(&#x27;claude_data_ot_credible_sets_srl_v1&#x27;)
+    sets, mem, col = tab(cs, &#x27;sets&#x27;), tab(cs, &#x27;members&#x27;), tab(cs, &#x27;colocalisations&#x27;)
+    bymem = {}
+    for m in mem:
+        bymem.setdefault(m[&#x27;study_locus_id&#x27;], []).append(m)
+    rows = []
+    for s in sets:
+        ms = bymem[s[&#x27;study_locus_id&#x27;]]
+        pip = {m[&#x27;variant&#x27;]: float(m[&#x27;pip&#x27;]) for m in ms}
+        top = max(ms, key=lambda m: float(m[&#x27;pip&#x27;]))
+        mass = {}
+        for k, (a, b) in CLUSTERS.items():
+            mass[k] = sum(p for v, p in pip.items() if a &lt;= int(v.split(&#x27;_&#x27;)[1]) &lt;= b)
+        rank = 1 + sum(1 for p in pip.values() if p &gt; pip.get(FS, -1)) if FS in pip else &#x27;&#x27;
+        rows.append([s[&#x27;study_locus_id&#x27;], s[&#x27;study_type&#x27;], s[&#x27;trait&#x27;], s[&#x27;tissue&#x27;], s[&#x27;finemapping_method&#x27;], len(ms),
+                     f&#x27;{pip[FS]:.3f}&#x27; if FS in pip else &#x27;absent&#x27;, rank, f&#x27;{pip[MS]:.3f}&#x27; if MS in pip else &#x27;absent&#x27;,
+                     top[&#x27;variant&#x27;], top[&#x27;rsid&#x27;], top[&#x27;pip&#x27;], f&#x27;{mass[&quot;exon&quot;]:.2f}&#x27;, f&#x27;{mass[&quot;downstream&quot;]:.2f}&#x27;,
+                     f&#x27;{sum(pip.values()):.2f}&#x27;])
+    out[&#x27;signals&#x27;] = ([&#x27;study_locus_id&#x27;, &#x27;study_type&#x27;, &#x27;trait&#x27;, &#x27;tissue&#x27;, &#x27;finemapping_method&#x27;, &#x27;n_variants&#x27;, &#x27;pip_frameshift&#x27;,
+                       &#x27;rank_frameshift&#x27;, &#x27;pip_missense_marker&#x27;, &#x27;top_variant&#x27;, &#x27;top_rsid&#x27;, &#x27;top_pip&#x27;, &#x27;pip_mass_exon_cluster&#x27;,
+                       &#x27;pip_mass_downstream_cluster&#x27;, &#x27;pip_mass_total&#x27;], rows)
+
+    qtl = {s[&#x27;study_locus_id&#x27;]: f&quot;{s[&#x27;study_type&#x27;]} {s[&#x27;trait&#x27;]} / {s[&#x27;tissue&#x27;]}&quot; for s in sets
+           if s[&#x27;study_type&#x27;] in (&#x27;eqtl&#x27;, &#x27;sqtl&#x27;)}
+    rows = []
+    for s in sets:
+        if s[&#x27;study_type&#x27;] not in (&#x27;gwas&#x27;, &#x27;pqtl&#x27;):
+            continue
+        for c in col:
+            if c[&#x27;study_locus_id&#x27;] == s[&#x27;study_locus_id&#x27;] and c[&#x27;other_study_locus_id&#x27;] in qtl:
+                rows.append([c[&#x27;key&#x27;], s[&#x27;trait&#x27;], qtl[c[&#x27;other_study_locus_id&#x27;]], c[&#x27;h4&#x27;], c[&#x27;clpp&#x27;], c[&#x27;n_coloc_variants&#x27;],
+                             c[&#x27;beta_sign&#x27;]])
+    out[&#x27;coloc&#x27;] = ([&#x27;key&#x27;, &#x27;trait&#x27;, &#x27;long_form_exon_qtl&#x27;, &#x27;h4&#x27;, &#x27;clpp&#x27;, &#x27;n_coloc_variants&#x27;, &#x27;beta_sign&#x27;], rows)
+
+    gw = [s for s in sets if s[&#x27;study_type&#x27;] == &#x27;gwas&#x27;]
+    rows = []
+    for i, a in enumerate(gw):
+        for b in gw[i + 1:]:
+            A = {m[&#x27;variant&#x27;] for m in bymem[a[&#x27;study_locus_id&#x27;]]}
+            B = {m[&#x27;variant&#x27;] for m in bymem[b[&#x27;study_locus_id&#x27;]]}
+            rows.append([f&quot;{a[&#x27;study_locus_id&#x27;]}:{b[&#x27;study_locus_id&#x27;]}&quot;, a[&#x27;trait&#x27;], b[&#x27;trait&#x27;], len(A &amp; B), len(A | B)])
+    out[&#x27;overlap&#x27;] = ([&#x27;key&#x27;, &#x27;trait_a&#x27;, &#x27;trait_b&#x27;, &#x27;shared_variants&#x27;, &#x27;union_variants&#x27;], rows)
+    return out
+
+
+if __name__ == &#x27;__main__&#x27;:
+    for k, (h, rows) in run().items():
+        print(f&#x27;## {k}&#x27;)
+        w = csv.writer(sys.stdout, lineterminator=&#x27;\n&#x27;)
+        w.writerow(h)
+        w.writerows(rows)
+</pre></main>
+<footer>December 2026 · Agent-built draft awaiting expert review. <a href="https://github.com/dexterpratt/sax/issues">Report a problem</a> · <a href="catalog.json">Catalog</a></footer></body></html>

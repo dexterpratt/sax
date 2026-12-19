@@ -30,8 +30,8 @@ cat=json.loads((root/'catalog.json').read_text())
 prompts=re.findall(r'<p class="prompt">(.*?)</p>',(root/'index.html').read_text())
 assert len(prompts)==2
 for prompt,i in zip(prompts,cat['investigations']):
-    assert base+'AGENT-GUIDE.md' in prompt and i['files'] in prompt
-    index=(root/i['files'].split('/')[-1]).read_text()
+    assert base+'AGENT-GUIDE.html' in prompt and i['files'] in prompt
+    index=(root/i['files_markdown'].split('/')[-1]).read_text()
     assert i['guide'] in index and i['manifest'] in index and i['evidence'] in index
     before,after=index.split('## After recording')
     assert not re.search(r'/[^/ ]*assessment[^/ ]*\.json',before) and 'assessment' in after
@@ -49,3 +49,22 @@ first,last=(root/'sarcalumenin-files.md').read_text().split('## After recording'
 for n in ('claude_data_survey_srl_protein_v1.json','claude_data_ot_target_srl_v1.json'):
     assert n not in first and n in last
 print('Manifest metadata, attribution and independent reading order passed')
+# Traverse only static HTML, starting with the two URLs in each prompt.
+for prompt,i in zip(prompts,cat['investigations']):
+    targets=re.findall(r'https://dexterpratt.github.io/sax/[A-Za-z0-9-]+\.html',prompt)
+    assert len(targets)==2 and i['files'] in targets
+    route=pages[i['files'][len(base):]]
+    assert i['guide'] in route.hrefs and i['evidence'] in route.hrefs
+    assert i['review'] in route.hrefs
+    for group in [i]+[x for x in cat['sources'] if x['id'] in i['source_ids']]:
+        assert group['manifest_html'] in route.hrefs
+        manifest=pages[group['manifest_html'][len(base):]]
+        for h in manifest.hrefs:
+            if h.endswith('.json') and 'raw.githubusercontent.com' in h:
+                n=h.rsplit('/',1)[1][:-5]
+                if n=='manifest':continue
+                assert any(x.endswith('/'+n+'.html') or ('_model_' in n and x.endswith('/pathway.html')) for x in route.hrefs),n
+for f in pages:
+    if f.startswith('reader/'):continue
+    assert '<script' not in (root/f).read_text() or f=='index.html'
+print('Both agent routes include all members as static HTML')

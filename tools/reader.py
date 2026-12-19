@@ -1,6 +1,6 @@
 """Build static pages for the two December demonstrations from their pinned catalog.
 Run python3 tools/reader.py in sax with sibling clones of both evidence repositories.
-Uses read-only git show. No network or packages required. Codex, December 2026.
+Uses read-only git show. Requires Pandoc for Markdown rendering. No network required. Codex, December 2026.
 """
 import json, csv, io, subprocess, hashlib, re
 from pathlib import Path
@@ -9,11 +9,12 @@ from urllib.parse import urljoin,quote
 out=Path('docs')
 home='https://dexterpratt.github.io/sax/'
 cat=json.loads((out/'catalog.json').read_text())
-file_hashes={}
+file_hashes={}; sizes={}
 def fetch(url,sha=None):
     repo,rev,path=url.removeprefix('https://raw.githubusercontent.com/dexterpratt/').split('/',2)
     assert repo in ('sal-investigations','sax-library') and re.fullmatch('[a-f0-9]{40}',rev)
     b=subprocess.check_output(['git','-C','../'+repo,'show',rev+':'+path])
+    sizes[url]=len(b)
     file_hashes[url]='sha256:'+hashlib.sha256(b).hexdigest()
     if sha: assert 'sha256:'+hashlib.sha256(b).hexdigest()==sha
     return json.loads(b)
@@ -35,7 +36,7 @@ for item in cat['investigations']+cat['sources']:
         assert name==a['name']==obj['target_name'] and name not in docs
         assert urljoin(url,a['manifest_uri'])==uri and a['collection_id']==item['collection_id']
         docs[name]=d;urls[name]=url;members[ident].append(name)
-        paths[name]='arguments/'+ident+'/'+name+'.html' if a['type']=='Argument' else url
+        paths[name]='arguments/'+ident+'/'+name+'.html' if a['type']=='Argument' else ('pathway.html' if a['type']=='Model' else name+'.html')
 def link(h,t):return f'<a href="{e(h)}">{e(t)}</a>'
 def art(n):return docs[n]['artifact']
 def obj(n,k):return next(x for x in docs[n]['objects'] if x['name']==k)
@@ -45,7 +46,7 @@ origin='<p class="origin">Hypothesis from '+link(origin_url,'Anthropic’s Claud
 def page(path,label,title,body):
     if label.startswith('Sarcalumenin') and 'Source extraction' not in label:body=origin+body
     if path in ['pathway.html','arguments/sarcalumenin-conjecture-281/claude_arg_srl_protein_v1.html','arguments/sarcalumenin-conjecture-281/claude_arg_conjecture_281_assessment_v1.html']:
-        body='<p>'+link(items['sarcalumenin-conjecture-281']['review_notes'],'Read the corrections to this release')+'</p>'+body
+        body='<p>'+link('sarcalumenin-results.html#known-errors-in-the-published-files','Read the corrections to this release')+'</p>'+body
     if path.startswith('arguments/'):
         def local(match):
             href=match[1]
@@ -93,7 +94,7 @@ def resolve(n,addr):
         x=next(x for x in cx['edges'] if x['id']==int(sel[5:]))
         text=edge(x)+' · '+x['v']['status'];dest='pathway.html#e'+sel[5:]
     else:text=obj(target,key)['excerpt']
-    return '<blockquote>'+e(text)+'</blockquote>'+link(dest,'Inspect original artifact')
+    return '<blockquote>'+e(text)+'</blockquote>'+link(dest,'Read the source artifact')
 count=0
 for n,d in docs.items():
     a=art(n)
@@ -102,7 +103,7 @@ for n,d in docs.items():
     label=('SOX5' if sox else 'Sarcalumenin')+' / '+('Source extraction' if 'extracted_from'in a else 'Investigator judgment')
     title=a.get('title',{'response':'Drug response in resistant cells','assessment':'What the assay establishes'}.get(n,n))
     collection=next(k for k in members if n in members[k])
-    body='<p>'+link(items[collection]['read']+'#a='+n,'Inspect in the live reader')+' · '+e(', '.join(a['authors']))+' · '+link(urls[n],'Artifact JSON')+'</p>'
+    body='<p>'+link(items[collection]['read']+'#a='+n,'Interactive reader (JavaScript)')+' · '+e(', '.join(a['authors']))+' · '+link(urls[n],'Artifact JSON')+'</p>'
     body+='<code>Generated from '+e(n)+'.json · '+urls[n].split('/')[5][:12]+'</code>'
     body+='<p>'+e(a['purpose'])+'</p><section><small>Verdict</small><p>'+e(a['verdict'])+'</p><p>'+e(a['rationale'])+'</p></section>'
     if 'extraction_method' in a:body+='<details><summary>Extraction scope</summary><p>'+e(a['extraction_method'])+'</p></details>'
@@ -124,7 +125,7 @@ for n,d in docs.items():
     page(paths[n],label,title,body)
 print(count,'displayed grounds')
 sox='sox5';srl='sarcalumenin-conjecture-281'
-def more(n):return link(urls[n],'Source JSON')
+def more(n):return link(paths[n],'Read source data')+' · '+link(urls[n],'Source JSON')
 def onward(path,label):return f'<a class="next" href="{path}">{label} →</a>'
 def facts(rows):return '<table>'+''.join(f'<tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>' for k,v in rows)+'</table>'
 def cite(id):
@@ -137,7 +138,7 @@ page('sox5.html','SOX5 / Evidence first','Does a change in drug response explain
 {link('https://doi.org/10.1038/s41419-025-07660-7','Original paper')} · {link(obj('ghosh','figure2')['location'],'Figure 2')} · {more('ghosh')}</article>
 <p>MTT is a readout of metabolic activity used to estimate cell viability. The authors refer to a supplementary analysis for synergy. That analysis is outside this example. The figure and supplement remain at the journal.</p>
 <section><small>Your assessment</small><h3>What did the assay measure directly?</h3>Write down the comparison, one other explanation for the result, and the additional evidence you would need to distinguish them.</section>
-{onward('sox5-review.html','Compare judgments')} <p>{link('sox5-files.md','Files for agents')}</p>{cite(sox)}""")
+{onward('sox5-review.html','Compare judgments')} <p>{link('sox5-files.html','Files for agents')}</p>{cite(sox)}""")
 page('sox5-review.html','SOX5 / Compare judgments','One experiment, two questions',f"""
 <p>{link('sox5.html','Return to the evidence')}</p>
 <h2>What the authors reported</h2><p>{e(art('response')['verdict'])}</p>{link(paths['response'],'Inspect the extraction and its limits')}
@@ -149,7 +150,7 @@ row=next(r for r in table(g,'counts') if r['key']=='genome_all')
 q=next(r for r in table(p,'summary') if r['analysis']=='pqtl')
 page('sarcalumenin.html','Sarcalumenin / Evidence first','Does a common variant shorten a muscle protein?',f"""
 <p>The conjecture proposes that people with two copies of a particular version of the <i>SRL</i> gene produce less of the long form of sarcalumenin, and that much of what remains is shorter. Could that also explain a small change in the heart’s electrical activity?</p>
-<p>These two checks introduce the investigation. For the complete set of studies, tables and methods, use the {link('sarcalumenin-files.md','evidence index')}.</p>
+<p>These two checks introduce the investigation. For the complete set of studies, tables and methods, use the {link('sarcalumenin-files.html','evidence index')}.</p>
 <h2>How common is this genotype?</h2><article><small>gnomAD v4 · rs58255304 · genomes</small>
 {facts([('Total allele count',row['an']),('Deletion copies (T)',row['ac']),('People with two deletions',row['hom_alt'])])}
 <p>The reference allele (TC) is the frameshifted one. Assuming each person counted here has two called alleles at this site, how many people have two reference copies?</p>
@@ -157,8 +158,8 @@ page('sarcalumenin.html','Sarcalumenin / Evidence first','Does a common variant 
 <h2>Which protein was measured?</h2><article><small>Human right atrial tissue · protein abundance</small>
 {facts([('Tests for SRL',q['tests_for_srl']),('Tests in the selected window',q['tests_in_window']),('Frameshift or marker tested',q['frameshift_or_marker_tested']),('Minimum false discovery rate',q['min_fdr'])])}
 <p>This dataset measures total sarcalumenin across forms. The conjecture concerns the long form. Which changes could a total measurement miss?</p>{more(p)}</article>
-<section><small>Your assessment</small><p>Judge the frequency, protein and cardiac claims separately. For a full review, inspect the {link('sarcalumenin-files.md','data, methods and literature')} before opening the investigator’s findings.</p></section>
-{onward('pathway.html','Compare with the pathway model')}<p>{link(paths['claude_arg_conjecture_281_assessment_v1'],'Read the assessment')} · {link(items[srl]['review_notes'].split('#')[0],'Detailed results')}</p>{cite(srl)}""")
+<section><small>Your assessment</small><p>Judge the frequency, protein and cardiac claims separately. For a full review, inspect the {link('sarcalumenin-files.html','data, methods and literature')} before opening the investigator’s findings.</p></section>
+{onward('pathway.html','Compare with the pathway model')}<p>{link(paths['claude_arg_conjecture_281_assessment_v1'],'Read the assessment')} · {link('sarcalumenin-results.html','Detailed results')}</p>{cite(srl)}""")
 body='<p>'+link(items[srl]['read']+'#a='+model,'Open the interactive pathway diagram')+' · '+link('sarcalumenin.html','Return to evidence')+' · '+link(paths['claude_arg_conjecture_281_assessment_v1'],'Full assessment')+' · '+more(model)+'</p><p>Each relationship below carries the investigator’s confidence and qualifications. Follow the supporting argument to inspect the evidence behind that step.</p>'
 for x in cx['edges']:
     v=x['v']
@@ -167,15 +168,24 @@ page('pathway.html','Sarcalumenin / Compare judgments','From genetic variation t
 for case,slug in [(sox,'sox5'),(srl,'sarcalumenin')]:
     i=items[case]
     sources=[x['id'] for x in cat['sources'] if (x['id']=='pmid-40274769')==(case==sox)]
-    i.update(evidence=home+slug+'.html',files=home+slug+'-files.md',review=home+('sox5-review.html' if case==sox else 'pathway.html'),source_ids=sources)
+    i.setdefault('guide_markdown',i['guide'])
+    i.update(guide=home+slug+'-guide.html',files_markdown=home+slug+'-files.md')
+    i.update(evidence=home+slug+'.html',files=home+slug+'-files.html',review=home+('sox5-review.html' if case==sox else 'pathway.html'),source_ids=sources)
     lines=['# '+slug.upper()+' · evidence index','',f'[Read the question]({i["evidence"]}) · [Case guide]({i["guide"]}) · [Investigation Manifest]({i["manifest"]})','',
            'Start with the question and source material. Keep the original authors’ interpretation distinct from your own. Record what each observation measures and what it cannot establish. Do not open the investigator review until you have recorded your judgment.']
     if case==srl:lines[1:1]=['',f'Hypothesis from [Anthropic’s Claude Conjectures · Genome Gazing #281]({origin_url}). The SAX investigation is a separate assessment.']
     if case==sox:lines+=['','Use only the two passages on the question page for the first judgment. The publication JSON includes the abstract and the source Argument includes the authors’ conclusion. Open them afterwards to check your reading.']
     if case==srl:lines+=['','Read the case guide first. Start with the count and signal tables. The locus summary is derived. Consult the full credible sets only to check details. Defer the protein survey and target description to the audit because they contain investigator interpretations.']
     delayed=[]
-    for key in sources+[case]:
+    if case==srl:
+        sources=['claude-conjectures-281',case,'pmid-15569689','pmid-18006473','pmid-19502553']
+        lines+=['',f'[Column glossary]({i["guide"]}#columns-that-need-explaining) · Sizes below refer to the original JSON. The HTML renderings vary in size. Start with the hypothesis, then the first four datasets. Use the derived summary for a quick check and the full credible sets for an audit. Read the method descriptions without running the programs.']
+    for key in sources if case==srl else sources+[case]:
         group=members[key]
+        if key==srl:
+            order=['gnomad_rs58255304','ot_signals_rs58255304','assum2022_srl_protein','1kg_srl_haplotypes','srl_locus_summary','ot_credible_sets_srl']
+            group=sorted(group,key=lambda n:next((k for k,t in enumerate(order) if n=='claude_data_'+t+'_v1'),99))
+        if key=='claude-conjectures-281':group=sorted(group,key=lambda n:'cardiac' in n)
         if key==case and case==sox:continue
         lines+=['','## '+key,'',f'[Manifest]({items[key]["manifest"]})','']
         for kind in ('ScientificPublication','Argument','Data','Analysis'):
@@ -185,11 +195,94 @@ for case,slug in [(sox,'sox5'),(srl,'sarcalumenin')]:
                 what='Derived data' if a.get('produced_by') else 'Source interpretation' if kind=='Argument' else kind
                 title=a.get('title',n).replace('[','(').replace(']',')')
                 destination=delayed if n in ('claude_data_survey_srl_protein_v1','claude_data_ot_target_srl_v1') else lines
-                destination.append(f'- {what} · [{title}]({urls[n]})')
+                destination.append(f'- {what} · [{title}]({urls[n]}) · {sizes[urls[n]]/1000:.1f} kB')
     lines+=['','## After recording your own judgment','',f'[Compare judgments]({i["review"]})','']
     lines+=delayed
-    if case==srl:lines+=['',f'[Known errors and updated results]({i["review_notes"]})','']
+    if case==srl:lines+=['',f'[Known errors and updated results]({home}sarcalumenin-results.html#known-errors-in-the-published-files)','']
     for n in members[case]:
         if art(n)['type'] in ('Argument','Model'):lines.append(f'- [{art(n).get("title",n)}]({urls[n]})')
     (out/(slug+'-files.md')).write_text('\n'.join(lines)+'\n')
 (out/'catalog.json').write_text(json.dumps(cat,indent=2)+'\n')
+
+# A same-host route for readers limited to static HTML. Always preserve the
+# canonical URLs separately. HTML is a rendering, never the bytes to hash.
+def pinned_text(url):
+    repo,rev,path=url.removeprefix('https://raw.githubusercontent.com/dexterpratt/').split('/',2)
+    assert repo=='sal-investigations' and re.fullmatch('[a-f0-9]{40}',rev)
+    return subprocess.check_output(['git','-C','../'+repo,'show',rev+':'+path],text=True)
+
+def markdown_page(stem,md,source=None):
+    (out/(stem+'.md')).write_text(md)
+    title=md.splitlines()[0].lstrip('# ')
+    html=subprocess.check_output(['pandoc','-f','gfm','-t','html5','--wrap=none'],input=md.partition('\n')[2],text=True)
+    for url,path in mirrors.items():
+        html=html.replace('href="'+e(url)+'"', 'href="'+home+path+'"')
+    html='<p class="origin">These HTML pages render the published files. If you can only read HTML, report “original digests not verified.” You can still assess the evidence shown here.</p>'+html
+    html=html.replace('href="RESULTS.md"', 'href="sarcalumenin-results.html"')
+    html=html.replace('<table>', '<div class="data"><table>').replace('</table>','</table></div>')
+    links=link(stem+'.md','Markdown')+(' · '+link(source,'Pinned original') if source else '')
+    page(stem+'.html','Scientific Artifact Exchange / Guide',title,html+'<hr><p>'+links+'</p>')
+
+mirrors={url:paths[n] for n,url in urls.items()}
+for ident,entry in items.items():
+    route='manifest-'+ident+'.html'
+    mirrors[entry['manifest']]=route
+    entry['manifest_html']=home+route
+    body='<p>Versioned collection · '+link(entry['manifest'],'Original Manifest JSON')+'</p><code>'+e(entry['collection_id'])+'<br>'+entry['manifest_digest']+'</code><h2>Members</h2>'
+    for n in members[ident]:
+        a=art(n)
+        body+='<article><small>'+e(a['type'])+'</small><h3>'+link(paths[n],a.get('title',n))+'</h3><code>'+n+'<br>'+file_hashes[urls[n]]+'</code>'+link(urls[n],'Original JSON')+'</article>'
+    page(route,'SAX / Manifest',entry['title'],body)
+    for n in members[ident]:
+        a=art(n);kind=a['type']
+        if kind in ('Argument','Model'):continue
+        body='<p>'+link(route,'Collection and digests')+' · '+link(urls[n],'Pinned JSON')+'</p><code>'+n+'</code>'
+        if kind=='Data':
+            body+='<p>'+link('sarcalumenin-guide.html#columns-that-need-explaining','Column glossary')+' · '+link('sarcalumenin-files.html','Evidence index')+'</p>'
+        if kind=='ScientificPublication':
+            body+='<p>Selected text only. '+e(', '.join(a['authors']))+'</p>'
+        for field in ('description','procedure','import_method'):
+            if field in a:body+='<h2>'+field.replace('_',' ').capitalize()+'</h2><p class="lines">'+e(a[field])+'</p>'
+        if kind=='Analysis':
+            for alias in a.get('inputs',[]):
+                target=alias[1:].split('.')[0]
+                if target in paths:body+='<p>Input · '+link(paths[target],target)+'</p>'
+            if 'text' in a:body+='<h2>Recorded program</h2><pre>'+e(a['text'])+'</pre>'
+        elif kind=='ScientificPublication':
+            if 'text' in a:body+='<h2>Source text held</h2><div class="lines">'+e(a['text'])+'</div>'
+            for x in docs[n]['objects']:
+                if 'excerpt' in x:body+='<article id="'+e(x['name'])+'"><small>'+e(x['name'])+'</small><p>'+e(x['description'])+'</p><blockquote>'+e(x['excerpt'])+'</blockquote></article>'
+        elif kind=='Data':
+            for co in docs[n]['objects']:
+                if co['type']!='Content' or not co.get('groundable'):continue
+                key=co['name'];rows=list(csv.reader(io.StringIO(a[key])))
+                head=rows.pop(0)
+                body+='<h2 id="'+key+'">'+e(key)+'</h2><p>'+e(co['description'])+'</p>'
+                for start in range(0,len(rows),100):
+                    subset=rows[start:start+100]
+                    markup='<div class="data" tabindex="0"><table><thead><tr>'+''.join('<th scope="col">'+e(v)+'</th>' for v in head)+'</tr></thead><tbody>'
+                    for row in subset:
+                        assert len(row)==len(head)
+                        markup+='<tr>'+''.join('<td>'+e(v)+'</td>' for v in row)+'</tr>'
+                    markup+='</tbody></table></div>'
+                    if len(rows)>100:
+                        fn=n+'-'+key+'-'+str(start+1)+'.html'
+                        label=key+' · rows '+str(start+1)+'–'+str(start+len(subset))
+                        page(fn,'SAX / Data',label,link(paths[n],'Back to dataset')+markup)
+                        body+='<p>'+link(fn,label)+'</p>'
+                    else:body+=markup
+        page(paths[n],'SAX / '+kind,a.get('title',n),body)
+for i,slug in zip([items[sox],items[srl]],['sox5','sarcalumenin']):
+    guide=i['guide_markdown'];mirrors[guide]=slug+'-guide.html'
+    md=pinned_text(guide)
+    if slug=='sox5':
+        md=md.replace('[the publication excerpts]('+urls['ghosh']+')','[the two passages]('+home+'sox5.html)').replace('Read [the extracted Argument]', 'Now inspect [the publication excerpts including the abstract]('+urls['ghosh']+'). Read [the extracted Argument]').replace('[assessment.json]', '[the assessment]').replace('via the Reference locations','via their source links')
+        md=md.replace('](assessment.json)',']('+urls['assessment']+')').replace('](manifest.json)',']('+i['manifest']+')')
+    else:
+        md=md.replace('Every link is pinned to a commit.', 'Use the [ordered evidence index]('+i['files']+') for the HTML route. The sizes in these tables refer to the pinned source files.').replace('Enough for the question is the first five (about 38 KB).','Begin with the first four datasets. Defer the Open Targets target description and protein survey notes until Route B.').replace('its figures need JavaScript','its figures need JavaScript. If access fails, use the quoted passages below and report the limitation')
+        result=urljoin(guide,'RESULTS.md')
+        markdown_page('sarcalumenin-results',pinned_text(result),result)
+    markdown_page(slug+'-guide',md,guide)
+    markdown_page(slug+'-files',(out/(slug+'-files.md')).read_text())
+markdown_page('AGENT-GUIDE',(out/'AGENT-GUIDE.md').read_text())
+(out/'catalog.json').write_text(json.dumps(cat,indent=2,ensure_ascii=False)+'\n')

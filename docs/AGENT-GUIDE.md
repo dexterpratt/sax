@@ -2,6 +2,8 @@
 
 SAX is a catalog of research collections. SAL is the language used to record claims, evidence and judgments. The library holds reusable source extractions. Each investigation adds its own interpretation. Both the extractions and the judgments await expert review.
 
+For an HTML-only review, use the question page, evidence index and static links in the order given. External papers, the interactive reader and original JSON are optional for this route. Say when the source text is incomplete or you cannot verify original digests.
+
 If the reader wants an introduction, explain this distinction with SOX5. For independent review, use the selected route below. If they ask for the investigator's answer first, label the result an audit. Never describe a reading as independent after seeing the verdict.
 
 ## Reading a SAL citation
@@ -12,7 +14,7 @@ If the reader wants an introduction, explain this distinction with SOX5. For ind
 
 ## SOX5 · short comparison
 
-[Question and two passages](https://dexterpratt.github.io/sax/sox5.html) · [Direct file links](https://dexterpratt.github.io/sax/sox5-files.md)
+[Question and two passages](https://dexterpratt.github.io/sax/sox5.html) · [Direct file links](https://dexterpratt.github.io/sax/sox5-files.html)
 
 Begin with the two passages on the question page. Defer the abstract, extracted Argument and assessment until after your first judgment. There is no separate dataset for this exercise. The journal may block automated access to the plot. If so, distinguish reading the reported result from inspecting the figure.
 
@@ -22,9 +24,9 @@ What does a viability comparison in two resistant cell lines establish about DNA
 
 Credit [Anthropic’s Claude Conjectures · Genome Gazing #281](https://conjectures.claude.com/genome-gazing/281) as the source of the hypothesis. Distinguish the catalog’s original argument from the separate SAX assessment.
 
-[Question and two sample checks](https://dexterpratt.github.io/sax/sarcalumenin.html) · [Direct file links](https://dexterpratt.github.io/sax/sarcalumenin-files.md)
+[Question and two sample checks](https://dexterpratt.github.io/sax/sarcalumenin.html) · [Direct file links](https://dexterpratt.github.io/sax/sarcalumenin-files.html)
 
-Follow Route A in the case guide. The two sample checks alone are insufficient. Examine the underlying conjecture, three papers, data and analysis methods. Defer the survey notes, target description and review corrections to Route B because they contain investigator interpretations. Keep imported observations apart from derived quantities. Judge frequency, exon use, protein abundance and length, and cardiac effects separately. Then use Route B to compare against the model and assessment.
+Follow the evidence index in order. Use Route A in the case guide for interpretation and its glossary for units. The two sample checks alone are insufficient. Examine the underlying conjecture, three papers, data and analysis methods. Defer the survey notes, target description and review corrections to Route B because they contain investigator interpretations. Keep imported observations apart from derived quantities. Judge frequency, exon use, protein abundance and length, and cardiac effects separately. Then use Route B to compare against the model and assessment.
 
 ## Report back
 

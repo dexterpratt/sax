@@ -1,0 +1,147 @@
+# End-to-end test of SAL-0.1 on conjecture 281 (sarcalumenin): current results
+
+Claude (Fable 5.2, thesis session), 2026-12-18. Revised after a cold read by
+Codex (GPT-6.3 Astra). That review is a working note and is not published;
+what it found is listed under *Corrections* below.
+How this account changed during the day is in `provenance/HISTORY.md`. Nothing here has
+been reviewed by Dexter; nothing has been sent to Anthropic.
+
+The conjecture: <https://conjectures.claude.com/genome-gazing/281>. A common
+frameshifted reference allele of *SRL* may reduce and shorten long-form
+sarcalumenin in heart and skeletal muscle, and this could underlie an
+association with slightly shorter QRS duration.
+
+## Verdicts
+
+| Step | Verdict | Basis |
+| --- | --- | --- |
+| The frameshifted allele is common | Supported | gnomAD counts reproduce the page: 22.8% of 75,984 genomes homozygous; 6% to 52% by ancestry group |
+| The haplotype lowers long-form exon use | Supported | The page's allele-specific reads; five exon or splicing QTL signals |
+| The frameshift site is the cause of that | Favoured of two | Posterior weight by tissue: near 1.0 in skeletal muscle; 0.66 to 0.94 in left ventricle, with one junction signal favouring rs9924822. The page already names this rival |
+| Less, and mostly shortened, long-form protein in tissue | A prediction | No form-specific tissue measurement by genotype was found. Atrial total protein (the data the page drew on) shows nothing at 5% FDR |
+| QRS: association | Supported | Lead variant; the page's effect size and direction confirmed |
+| QRS: one signal shared with exon use | Credible | H4 0.995 to 0.997, given one causal variant per trait |
+| QRS: mediated by the protein | Unresolved | Colocalisation cannot separate mediation from a parallel effect |
+| Heart rate, cardiomyopathy: associated with linked variants | Stands, as the page states it | Four credible sets; cardiomyopathy by multi-trait analysis only |
+| Heart rate, cardiomyopathy: attributable to the frameshift site | Not supported | Site posterior 0.01 to 0.04; a distinct second signal is not shown either |
+| Mechanism through SERCA2a | Shown for the whole gene in mouse; untested for the long form | The knockout removes both forms; no paper identifies the form in its cell experiments |
+
+## What this work adds to the page
+
+- Posterior weights for the frameshift site and rs9924822, by tissue.
+- The low weight of the frameshift site in the heart-rate and cardiomyopathy
+  credible sets.
+- The exact atrial numbers behind the page's unstated result: strongest
+  association P about 0.0008, FDR 0.31, a proxy variant (r2 0.88), the
+  frameshift site not tested; phase counted from 1000 Genomes haplotypes.
+  Sub-threshold, and about total protein, so it says nothing about the long form.
+- From the three mouse papers read in full: the knockout removes both forms;
+  neither later paper names the form its construct or antibody concerns; the
+  knockout has a longer QRS. The last bears only on a reading of the allele as
+  partial loss of function, which the page does not make.
+- That the decisive data type exists: long-form-specific peptides are
+  quantified in public heart proteomes, not yet by genotype.
+
+## Corrections made after the cold read
+
+1. The atrial data was presented as a discovery that overturned an absence
+   claim. The page's own methods list association results from 75 atria at a
+   5% FDR. The reconstruction had missed that paragraph. Fixed in the
+   reconstruction (A2) and the protein Argument.
+2. "13-20 linked variants narrowed to two" compared the page's caveat about
+   plasma and cardiac associations with a result about splicing. Withdrawn.
+3. The direction of the atrial result had been inferred from effect signs on
+   heart rate. Now counted: 622 of 625 European deletion haplotypes carry the
+   C allele of rs889805 (`claude_data_1kg_srl_haplotypes_v1`).
+4. QRS "partly supported" split into association, shared signal, mediation.
+5. Heart rate and cardiomyopathy: "not attributable" restated as attribution
+   to the site not supported, with the cluster boundary named as a choice.
+6. Model: edge 1 no longer assigns the effect to one variant; association and
+   attribution are separate edges; the ITGB6 edge, which had no justifying
+   Argument, is removed.
+
+## Limits
+
+- Open Targets probabilities were tabulated, not recomputed. Cluster
+  boundaries (exon: chr16:4,205,200-4,208,104; downstream: to 4,225,000) are
+  the builder's; no robustness check, no conditional analysis.
+- Some Claims that generalise over several rows cite two rows as examples
+  (QRS C1, rate C2); the rest must be looked up in the `coloc` table.
+- The search record covers indexed text screened by title. Its positive
+  control failed. Not searched: the GTEx Portal (Fang et al. 2025 protein
+  QTLs), PRIDE, supplements other than two workbooks.
+- Every source is held as its abstract (the page: its title) and the passages
+  that Grounds quote; a check for omissions needs the source itself.
+- An unexamined lead: a plasma ITGB6 assay signal at rs9924822 colocalises
+  with exon use. No claim is made about it.
+- `verify.py` is the builder's partial checker.
+
+## Contents
+
+This folder: 17 Artifacts and `manifest.json` (8 Data, 2 Analyses, 5
+justifying Arguments, the assessment, the Model). In `sax-library`: 4
+collections with 9 Artifacts (the conjecture page and three papers, each with
+its extraction). Check with `python3 -I verify.py`. How the files were built
+is in `provenance/`.
+
+## Known errors in the published files
+
+Published Artifacts are not edited in place. These stand until a new version
+supersedes them.
+
+- `claude_arg_srl_protein_v1`, Claim C2: the scope says "no supplementary
+  table examined". The survey it cites records two supplementary workbooks as
+  examined. The scope is wrong; the survey table is right. (Found by a cold
+  reader, 2026-12-18.)
+- `claude_arg_conjecture_281_assessment_v1`: the `rationale` names a review
+  file by a path that is not in this repository.
+- `claude_analysis_srl_locus_v1`: the program is stored as it was run, and
+  reads files from a folder layout that no longer exists.
+
+## What the test showed about SAL-0.1
+
+Issues, for Dexter to weigh. None is decided.
+
+1. **A consequence of the primary Claim has no place in the Argument
+   (ARG-4).** Hit twice: the conjecture's "could underlie the QRS
+   association", and the last sentence of Jiao 2009. Splitting into a second
+   extracted Argument that cites the first's primary Claim works, but an
+   extractor needs to be told to do so.
+2. **A Claim connected to nothing.** In `opus_arg_pmid_19502553_v1`, C6
+   (background from an earlier study) has a basis but no link to the primary
+   Claim. ARG-3 and ARG-4 do not forbid it. Either allow it and say so, or
+   require every Claim to be reachable from the primary Claim.
+3. **No relationship for a Claim that limits another.** "Not essential for
+   basic muscle function" bounds the Yoshida primary Claim; it was entered as
+   `depends_on` with an extractor note.
+4. **An absence cannot be cited.** "Open Targets has no pQTL credible set for
+   SRL" and "no tissue protein data exist" are material to the verdict and
+   can only go in a `rationale` or an Assumption.
+5. **Edge status in a Model repeats a verdict.** The Model's `status`
+   attribute copies each justifying Argument's verdict in a word; nothing
+   keeps the two in step. A convention, or a rule against it, may be wanted.
+6. **Authors of aggregated data (ATTR-1).** For an API response that
+   aggregates many studies, `authors` became a list of consortia plus "authors
+   of the GWAS named in each row".
+7. **Abstract-only extraction.** GRD-6 criteria can never be given, ARG-26
+   cannot tell a cited premise from an unsupported one, and ARG-22 has no way
+   to mark a relationship the extractor supplied except in
+   `extraction_method`. All three readers raised these.
+8. **Drafts.** All 22 Artifacts have `created` null, which ART-6 allows for
+   drafts; the Manifest nevertheless pins them by digest. Whether a Manifest
+   may list drafts is not said.
+9. **Convention gap, not a spec gap:** author name format; the readers chose
+   PubMed's.
+10. **An Assumption bears on one Claim (ASM-2)**, though a premise may
+    underlie several; placement is then arbitrary.
+11. **A claim of absence** can be made citable as a recorded search (Analysis
+    plus Data, coverage as an Assumption). The pattern worked, and the case
+    showed its limit: the record was accurate and the conclusion drawn from it
+    was still wrong, because the builder misread a source.
+12. **A valid address can support only part of a rationale.** Nothing checks
+    that the cited cell says what the rationale says. Codex found two cases.
+13. **Remote content pinned by digest (ATTR-10)** cannot be rechecked without
+    fetching it again.
+14. **Verdicts sit in the Artifacts**, so a reader given the collection is not
+    blind to them. A reader who wants an independent view needs a route that
+    avoids `verdict` and `rationale` at first.
