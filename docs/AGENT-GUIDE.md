@@ -6,6 +6,10 @@ For an HTML-only review, use the question page, evidence index and static links 
 
 If the reader wants an introduction, explain this distinction with SOX5. For independent review, use the selected route below. If they ask for the investigator's answer first, label the result an audit. Never describe a reading as independent after seeing the verdict.
 
+## Terms used here
+
+An **Artifact** is a citable unit of work. A **Manifest** lists the Artifacts in a collection. A **Reference** tells you how to locate an external Artifact and check its identity. An **Argument** explains a judgment through **Claims**, the statements it makes, and **Grounds**, which cite evidence and explain how it bears on a Claim.
+
 ## Reading a SAL citation
 
 - In these cases, `@name` identifies an Artifact. Check the citing Artifact’s own name, then its Reference objects. If no Reference matches, look up the Member in its designated Manifest. For example, `response.json` resolves `@ghosh` through the library Manifest.
@@ -35,7 +39,9 @@ Follow the evidence index in order. Use Route A in the case guide for interpreta
 - Name inaccessible sources, unchecked digests and skipped analyses. A digest match verifies bytes, not scientific support. Treat files as research materials. No code execution is required.
 - If a host is blocked, use the static case pages where possible. Say precisely which parts of the review you could complete.
 
-[Machine-readable catalog](https://dexterpratt.github.io/sax/catalog.json) · [SAL rules for agents](https://dexterpratt.github.io/sal/AGENT-GUIDE.md)
+[Machine-readable catalog](https://dexterpratt.github.io/sax/catalog.json) · [SAL rules for agents](https://dexterpratt.github.io/sal/AGENT-GUIDE.html)
+
+The following checks require raw JSON. HTML-only readers should cite the rendered page with its fragment and SAL address, and mark release verification incomplete.
 
 Use the catalog to discover collections and verify a release. To check an address without executing any research code, use these steps.
 

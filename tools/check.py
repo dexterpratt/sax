@@ -37,7 +37,7 @@ for prompt,i in zip(prompts,cat['investigations']):
     assert not re.search(r'/[^/ ]*assessment[^/ ]*\.json',before) and 'assessment' in after
     assert i['read'] in pages['index.html'].hrefs
     assert 'Verdict</small>' not in (root/i['evidence'].split('/')[-1]).read_text()
-assert sum((root/f).read_text().count('<summary>Evidence · ') for f in pages)==188
+assert sum((root/f).read_text().count('<summary>Ground · ') for f in pages)==188
 print(len(pages),'HTML pages, internal links, two prompt routes and 188 evidence displays passed')
 for i in cat['investigations']+cat['sources']:
     assert re.fullmatch('sha256:[0-9a-f]{64}',i['manifest_digest'])
@@ -68,3 +68,42 @@ for f in pages:
     if f.startswith('reader/'):continue
     assert '<script' not in (root/f).read_text() or f=='index.html'
 print('Both agent routes include all members as static HTML')
+
+# Re-read the emitted HTML tables as text and compare with the original CSV.
+import subprocess,csv,io
+revision=srl['manifest'].split('/')[5]
+class Rows(HTMLParser):
+ def __init__(self):
+  super().__init__();self.rows=[];self.cell=None
+ def handle_starttag(self,tag,attrs):
+  if tag=='tr':self.rows.append([])
+  if tag in ['td','th']:self.cell=''
+ def handle_data(self,s):
+  if self.cell is not None:self.cell+=s
+ def handle_endtag(self,tag):
+  if tag in ['td','th']:self.rows[-1].append(self.cell);self.cell=None
+def read(f):
+ t=Rows();t.feed(f.read_text());return t.rows
+count=0;tables=0;cells=0
+for p in Path('docs').glob('claude_data_*_v1.html'):
+ name=p.stem
+ d=json.loads(subprocess.check_output(['git','-C','../sal-investigations','show',revision+':investigations/sarcalumenin-conjecture-281/'+name+'.json']))
+ rows=read(p)
+ for c in d['objects']:
+  if c['type']!='Content' or not c.get('groundable'):continue
+  field=c['name'];orig=list(csv.reader(io.StringIO(d['artifact'][field])))
+  if len(orig)>101:
+   for k in range(1,len(orig),100):
+    assert read(Path('docs')/(name+'-'+field+'-'+str(k)+'.html'))==[orig[0]]+orig[k:k+100]
+  else:
+   assert rows[:len(orig)]==orig,(field,name)
+   rows=rows[len(orig):]
+  count+=len(orig)-1;tables+=1;cells+=sum(map(len,orig[1:]))
+ assert not rows,name
+print(tables,'tables,',count,'rows and',cells,'cells match original CSV')
+first,after=(root/'sox5-files.md').read_text().split('## After recording')
+for source in ('ghosh','response','assessment'):
+    assert source+'.json' not in first and source+'.json' in after
+    assert source+'.' not in (root/'sox5.html').read_text()
+for fragment in ('ghosh.html#assay','ghosh.html#result','response.html#verdict'):
+    assert any(fragment in f.read_text() for f in (root/'arguments').rglob('*.html'))

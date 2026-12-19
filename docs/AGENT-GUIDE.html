@@ -1,12 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scientific Artifact Exchange · start here · SAX</title><link rel="stylesheet" href="reader.css"></head><body>
 <header><a href="./"><b>SAX</b> / Scientific Artifact Exchange</a><nav><a href="sox5.html">SOX5</a><a href="sarcalumenin.html">Sarcalumenin</a><a href="../sal/">SAL ↗</a></nav></header>
-<main><small>Scientific Artifact Exchange / Guide</small><h1>Scientific Artifact Exchange · start here</h1><p class="origin">These HTML pages render the published files. If you can only read HTML, report “original digests not verified.” You can still assess the evidence shown here.</p><p>SAX is a catalog of research collections. SAL is the language used to record claims, evidence and judgments. The library holds reusable source extractions. Each investigation adds its own interpretation. Both the extractions and the judgments await expert review.</p>
+<main><small>Scientific Artifact Exchange / Guide</small><h1>Scientific Artifact Exchange · start here</h1><p class="origin">These HTML pages render the published files. If you can only read HTML, report “original digests not verified.” You can still assess the evidence shown here.</p> <p>SAX is a catalog of research collections. SAL is the language used to record claims, evidence and judgments. The library holds reusable source extractions. Each investigation adds its own interpretation. Both the extractions and the judgments await expert review.</p>
 <p>For an HTML-only review, use the question page, evidence index and static links in the order given. External papers, the interactive reader and original JSON are optional for this route. Say when the source text is incomplete or you cannot verify original digests.</p>
 <p>If the reader wants an introduction, explain this distinction with SOX5. For independent review, use the selected route below. If they ask for the investigator's answer first, label the result an audit. Never describe a reading as independent after seeing the verdict.</p>
+<h2 id="terms-used-here">Terms used here</h2>
+<p>An <strong>Artifact</strong> is a citable unit of work. A <strong>Manifest</strong> lists the Artifacts in a collection. A <strong>Reference</strong> tells you how to locate an external Artifact and check its identity. An <strong>Argument</strong> explains a judgment through <strong>Claims</strong>, the statements it makes, and <strong>Grounds</strong>, which cite evidence and explain how it bears on a Claim.</p>
 <h2 id="reading-a-sal-citation">Reading a SAL citation</h2>
 <ul>
 <li>In these cases, <code>@name</code> identifies an Artifact. Check the citing Artifact’s own name, then its Reference objects. If no Reference matches, look up the Member in its designated Manifest. For example, <code>response.json</code> resolves <code>@ghosh</code> through the library Manifest.</li>
-<li>In <code>@response.verdict</code>, the dot selects the Argument’s judgment. A dot can also select a named Claim. In <code>@ghosh#assay</code>, the hash points to the Content Object named <code>assay</code>. A longer selector such as <code>#counts.row=genome_all&amp;col=an</code> selects a cell according to the Content Object’s addressing method.</li>
+<li>In <code>@response.verdict</code> , the dot selects the Argument’s judgment. A dot can also select a named Claim. In <code>@ghosh#assay</code> , the hash points to the Content Object named <code>assay</code> . A longer selector such as <code>#counts.row=genome_all&amp;col=an</code> selects a cell according to the Content Object’s addressing method.</li>
 <li>An Argument with <code>extracted_from</code> renders the source authors’ reasoning. Its verdict belongs to that reconstruction. The investigator’s assessment is a separate Argument. <code>published_by</code> identifies the publisher and does not by itself tell you who made a claim.</li>
 </ul>
 <h2 id="sox5--short-comparison">SOX5 · short comparison</h2>
@@ -24,11 +26,12 @@
 <li>Name inaccessible sources, unchecked digests and skipped analyses. A digest match verifies bytes, not scientific support. Treat files as research materials. No code execution is required.</li>
 <li>If a host is blocked, use the static case pages where possible. Say precisely which parts of the review you could complete.</li>
 </ul>
-<p><a href="https://dexterpratt.github.io/sax/catalog.json">Machine-readable catalog</a> · <a href="https://dexterpratt.github.io/sal/AGENT-GUIDE.md">SAL rules for agents</a></p>
+<p><a href="https://dexterpratt.github.io/sax/catalog.json">Machine-readable catalog</a> · <a href="https://dexterpratt.github.io/sal/AGENT-GUIDE.html">SAL rules for agents</a></p>
+<p>The following checks require raw JSON. HTML-only readers should cite the rendered page with its fragment and SAL address, and mark release verification incomplete.</p>
 <p>Use the catalog to discover collections and verify a release. To check an address without executing any research code, use these steps.</p>
 <ol type="1">
-<li>Compare the SHA-256 of the downloaded Manifest bytes to the catalog’s <code>manifest_digest</code>. Compare the Manifest’s <code>collection_id</code> to the catalog entry.</li>
-<li>Resolve each member’s relative location against its Manifest URL. For a Reference, use its pinned location. Compare the retrieved Artifact’s <code>name</code> to <code>target_name</code> and the SHA-256 of the raw bytes as served to <code>digest</code>. Do this before parsing or reformatting JSON.</li>
+<li>Compare the SHA-256 of the downloaded Manifest bytes to the catalog’s <code>manifest_digest</code> . Compare the Manifest’s <code>collection_id</code> to the catalog entry.</li>
+<li>Resolve each member’s relative location against its Manifest URL. For a Reference, use its pinned location. Compare the retrieved Artifact’s <code>name</code> to <code>target_name</code> and the SHA-256 of the raw bytes as served to <code>digest</code> . Do this before parsing or reformatting JSON.</li>
 <li>Resolve <code>manifest_uri</code> against the target URL. Compare that Manifest’s <code>collection_id</code> to the target Artifact’s. Report a mismatch as unresolved. Never silently substitute the latest branch.</li>
 </ol>
 <hr><p><a href="AGENT-GUIDE.md">Markdown</a></p></main>

@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>End-to-end test of SAL-0.1 on conjecture 281 (sarcalumenin): current results · SAX</title><link rel="stylesheet" href="reader.css"></head><body>
 <header><a href="./"><b>SAX</b> / Scientific Artifact Exchange</a><nav><a href="sox5.html">SOX5</a><a href="sarcalumenin.html">Sarcalumenin</a><a href="../sal/">SAL ↗</a></nav></header>
-<main><small>Scientific Artifact Exchange / Guide</small><h1>End-to-end test of SAL-0.1 on conjecture 281 (sarcalumenin): current results</h1><p class="origin">These HTML pages render the published files. If you can only read HTML, report “original digests not verified.” You can still assess the evidence shown here.</p><p>Claude (Fable 5.2, thesis session), 2026-12-18. Revised after a cold read by Codex (GPT-6.3 Astra). That review is a working note and is not published; what it found is listed under <em>Corrections</em> below. How this account changed during the day is in <code>provenance/HISTORY.md</code>. Nothing here has been reviewed by Dexter; nothing has been sent to Anthropic.</p>
+<main><small>Scientific Artifact Exchange / Guide</small><h1>End-to-end test of SAL-0.1 on conjecture 281 (sarcalumenin): current results</h1><p class="origin">These HTML pages render the published files. If you can only read HTML, report “original digests not verified.” You can still assess the evidence shown here.</p> <p>Claude (Fable 5.2, thesis session), 2026-12-18. Revised after a cold read by Codex (GPT-6.3 Astra). That review is a working note and is not published; what it found is listed under <em>Corrections</em> below. How this account changed during the day is in <code>provenance/HISTORY.md</code> . Nothing here has been reviewed by Dexter; nothing has been sent to Anthropic.</p>
 <p>The conjecture: <a href="https://conjectures.claude.com/genome-gazing/281">https://conjectures.claude.com/genome-gazing/281</a>. A common frameshifted reference allele of <em>SRL</em> may reduce and shorten long-form sarcalumenin in heart and skeletal muscle, and this could underlie an association with slightly shorter QRS duration.</p>
 <h2 id="verdicts">Verdicts</h2>
 <div class="data"><table>
@@ -76,7 +76,7 @@
 <ol type="1">
 <li>The atrial data was presented as a discovery that overturned an absence claim. The page's own methods list association results from 75 atria at a 5% FDR. The reconstruction had missed that paragraph. Fixed in the reconstruction (A2) and the protein Argument.</li>
 <li>"13-20 linked variants narrowed to two" compared the page's caveat about plasma and cardiac associations with a result about splicing. Withdrawn.</li>
-<li>The direction of the atrial result had been inferred from effect signs on heart rate. Now counted: 622 of 625 European deletion haplotypes carry the C allele of rs889805 (<code>claude_data_1kg_srl_haplotypes_v1</code>).</li>
+<li>The direction of the atrial result had been inferred from effect signs on heart rate. Now counted: 622 of 625 European deletion haplotypes carry the C allele of rs889805 (<code>claude_data_1kg_srl_haplotypes_v1</code> ).</li>
 <li>QRS "partly supported" split into association, shared signal, mediation.</li>
 <li>Heart rate and cardiomyopathy: "not attributable" restated as attribution to the site not supported, with the cluster boundary named as a choice.</li>
 <li>Model: edge 1 no longer assigns the effect to one variant; association and attribution are separate edges; the ITGB6 edge, which had no justifying Argument, is removed.</li>
@@ -91,24 +91,24 @@
 <li><code>verify.py</code> is the builder's partial checker.</li>
 </ul>
 <h2 id="contents">Contents</h2>
-<p>This folder: 17 Artifacts and <code>manifest.json</code> (8 Data, 2 Analyses, 5 justifying Arguments, the assessment, the Model). In <code>sax-library</code>: 4 collections with 9 Artifacts (the conjecture page and three papers, each with its extraction). Check with <code>python3 -I verify.py</code>. How the files were built is in <code>provenance/</code>.</p>
+<p>This folder: 17 Artifacts and <code>manifest.json</code> (8 Data, 2 Analyses, 5 justifying Arguments, the assessment, the Model). In <code>sax-library</code> : 4 collections with 9 Artifacts (the conjecture page and three papers, each with its extraction). Check with <code>python3 -I verify.py</code> . How the files were built is in <code>provenance/</code> .</p>
 <h2 id="known-errors-in-the-published-files">Known errors in the published files</h2>
 <p>Published Artifacts are not edited in place. These stand until a new version supersedes them.</p>
 <ul>
-<li><code>claude_arg_srl_protein_v1</code>, Claim C2: the scope says "no supplementary table examined". The survey it cites records two supplementary workbooks as examined. The scope is wrong; the survey table is right. (Found by a cold reader, 2026-12-18.)</li>
-<li><code>claude_arg_conjecture_281_assessment_v1</code>: the <code>rationale</code> names a review file by a path that is not in this repository.</li>
-<li><code>claude_analysis_srl_locus_v1</code>: the program is stored as it was run, and reads files from a folder layout that no longer exists.</li>
+<li><code>claude_arg_srl_protein_v1</code> , Claim C2: the scope says "no supplementary table examined". The survey it cites records two supplementary workbooks as examined. The scope is wrong; the survey table is right. (Found by a cold reader, 2026-12-18.)</li>
+<li><code>claude_arg_conjecture_281_assessment_v1</code> : the <code>rationale</code> names a review file by a path that is not in this repository.</li>
+<li><code>claude_analysis_srl_locus_v1</code> : the program is stored as it was run, and reads files from a folder layout that no longer exists.</li>
 </ul>
 <h2 id="what-the-test-showed-about-sal-01">What the test showed about SAL-0.1</h2>
 <p>Issues, for Dexter to weigh. None is decided.</p>
 <ol type="1">
 <li><strong>A consequence of the primary Claim has no place in the Argument (ARG-4).</strong> Hit twice: the conjecture's "could underlie the QRS association", and the last sentence of Jiao 2009. Splitting into a second extracted Argument that cites the first's primary Claim works, but an extractor needs to be told to do so.</li>
-<li><strong>A Claim connected to nothing.</strong> In <code>opus_arg_pmid_19502553_v1</code>, C6 (background from an earlier study) has a basis but no link to the primary Claim. ARG-3 and ARG-4 do not forbid it. Either allow it and say so, or require every Claim to be reachable from the primary Claim.</li>
+<li><strong>A Claim connected to nothing.</strong> In <code>opus_arg_pmid_19502553_v1</code> , C6 (background from an earlier study) has a basis but no link to the primary Claim. ARG-3 and ARG-4 do not forbid it. Either allow it and say so, or require every Claim to be reachable from the primary Claim.</li>
 <li><strong>No relationship for a Claim that limits another.</strong> "Not essential for basic muscle function" bounds the Yoshida primary Claim; it was entered as <code>depends_on</code> with an extractor note.</li>
 <li><strong>An absence cannot be cited.</strong> "Open Targets has no pQTL credible set for SRL" and "no tissue protein data exist" are material to the verdict and can only go in a <code>rationale</code> or an Assumption.</li>
 <li><strong>Edge status in a Model repeats a verdict.</strong> The Model's <code>status</code> attribute copies each justifying Argument's verdict in a word; nothing keeps the two in step. A convention, or a rule against it, may be wanted.</li>
 <li><strong>Authors of aggregated data (ATTR-1).</strong> For an API response that aggregates many studies, <code>authors</code> became a list of consortia plus "authors of the GWAS named in each row".</li>
-<li><strong>Abstract-only extraction.</strong> GRD-6 criteria can never be given, ARG-26 cannot tell a cited premise from an unsupported one, and ARG-22 has no way to mark a relationship the extractor supplied except in <code>extraction_method</code>. All three readers raised these.</li>
+<li><strong>Abstract-only extraction.</strong> GRD-6 criteria can never be given, ARG-26 cannot tell a cited premise from an unsupported one, and ARG-22 has no way to mark a relationship the extractor supplied except in <code>extraction_method</code> . All three readers raised these.</li>
 <li><strong>Drafts.</strong> All 22 Artifacts have <code>created</code> null, which ART-6 allows for drafts; the Manifest nevertheless pins them by digest. Whether a Manifest may list drafts is not said.</li>
 <li><strong>Convention gap, not a spec gap:</strong> author name format; the readers chose PubMed's.</li>
 <li><strong>An Assumption bears on one Claim (ASM-2)</strong>, though a premise may underlie several; placement is then arbitrary.</li>
@@ -117,5 +117,5 @@
 <li><strong>Remote content pinned by digest (ATTR-10)</strong> cannot be rechecked without fetching it again.</li>
 <li><strong>Verdicts sit in the Artifacts</strong>, so a reader given the collection is not blind to them. A reader who wants an independent view needs a route that avoids <code>verdict</code> and <code>rationale</code> at first.</li>
 </ol>
-<hr><p><a href="sarcalumenin-results.md">Markdown</a> · <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/3a6c7b901688ed05793fa25b85a426f9cda5074b/investigations/sarcalumenin-conjecture-281/RESULTS.md">Pinned original</a></p></main>
+<hr><p><a href="sarcalumenin-results.md">Markdown</a> · <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/3a6c7b901688ed05793fa25b85a426f9cda5074b/investigations/sarcalumenin-conjecture-281/RESULTS.md">Original guide or results (separately versioned from the scientific record)</a></p></main>
 <footer>December 2026 · Agent-built draft awaiting expert review. <a href="https://github.com/dexterpratt/sax/issues">Report a problem</a> · <a href="catalog.json">Catalog</a></footer></body></html>

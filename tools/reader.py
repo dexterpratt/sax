@@ -53,6 +53,7 @@ def page(path,label,title,body):
             if href.startswith(('#','https://')):return match[0]
             return 'href="../../'+href+'"'
         body=re.sub('href="([^"]+)"',local,body)
+    body=re.sub(r'(</(?:small|h[1-4]|p|code|blockquote|summary|section|article|details)>)(?=\S)',r'\1 ',body)
     (out/path).parent.mkdir(exist_ok=True,parents=True)
     prefix='../../' if path.startswith('arguments/') else ''
     (out/path).write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · SAX</title><link rel="stylesheet" href="{prefix}reader.css"></head><body>
@@ -77,6 +78,7 @@ def resolve(n,addr):
         if prop and prop!='verdict':
             text=obj(target,prop)['statement'];dest+='#'+prop
         else:text=a['verdict'] if prop else a['purpose']
+        if prop=='verdict':dest+='#verdict'
         return link(dest,'Read supporting argument')+'<p>'+e(text)+'</p>'
     key,_,sel=schema.partition('.')
     assert obj(target,key)['groundable']
@@ -93,7 +95,7 @@ def resolve(n,addr):
     elif sel.startswith('edge='):
         x=next(x for x in cx['edges'] if x['id']==int(sel[5:]))
         text=edge(x)+' · '+x['v']['status'];dest='pathway.html#e'+sel[5:]
-    else:text=obj(target,key)['excerpt']
+    else:text=obj(target,key)['excerpt'];dest+='#'+key
     return '<blockquote>'+e(text)+'</blockquote>'+link(dest,'Read the source artifact')
 count=0
 for n,d in docs.items():
@@ -105,7 +107,13 @@ for n,d in docs.items():
     collection=next(k for k in members if n in members[k])
     body='<p>'+link(items[collection]['read']+'#a='+n,'Interactive reader (JavaScript)')+' · '+e(', '.join(a['authors']))+' · '+link(urls[n],'Artifact JSON')+'</p>'
     body+='<code>Generated from '+e(n)+'.json · '+urls[n].split('/')[5][:12]+'</code>'
-    body+='<p>'+e(a['purpose'])+'</p><section><small>Verdict</small><p>'+e(a['verdict'])+'</p><p>'+e(a['rationale'])+'</p></section>'
+    heading='Authors’ reported result' if 'extracted_from' in a else 'Investigator verdict'
+    for field in ('published_by','extracted_from'):
+        if field in a:body+='<code>'+field+' = '+e(a[field])+'</code>'
+    for ref in d['objects']:
+        if ref['type']=='Reference':
+            body+='<details><summary>Reference · '+e(ref['name'])+'</summary><code>'+e(ref['locations'][0])+'</code><code>'+e(ref['digest'])+'</code></details>'
+    body+='<p>'+e(a['purpose'])+'</p><section id="verdict"><small>'+heading+'</small><p>'+e(a['verdict'])+'</p><p>'+e(a['rationale'])+'</p></section>'
     if 'extraction_method' in a:body+='<details><summary>Extraction scope</summary><p>'+e(a['extraction_method'])+'</p></details>'
     body+='<h2>Claims and evidence</h2>'
     for c in d['objects']:
@@ -116,7 +124,7 @@ for n,d in docs.items():
             t=obj(n,r['target'])
             if t['type']=='Ground':
                 count+=1
-                body+='<details id="'+t['name']+'"><summary>Evidence · '+t['name']+'</summary><p>'+e(t['rationale'])+'</p>'+resolve(n,t['citation'])+'<code>'+e(t['citation'])+'</code>'
+                body+='<details id="'+t['name']+'"><summary>Ground · '+t['name']+'</summary><p>'+e(t['rationale'])+'</p>'+resolve(n,t['citation'])+'<code>'+e(t['citation'])+'</code>'
                 if t.get('criterion'):body+='<p>Criterion · '+e(t['criterion'])+'</p>'
                 body+='</details>'
             elif t['type']=='Claim':body+='<p>'+link('#'+t['name'],'Depends on '+t['name']+' · '+t['statement'])+'</p>'
@@ -135,15 +143,16 @@ page('sox5.html','SOX5 / Evidence first','Does a change in drug response explain
 <p>Ghosh and colleagues combined a treatment that reduces SOX5 with a PARP inhibitor in two drug-resistant cancer cell lines. Can Figure 2A–B alone establish whether SOX5 acts through homologous recombination, a DNA repair process?</p>
 <h2>Read the experiment</h2><article><small>Figure 2A–B · assay</small><blockquote>{e(obj('ghosh','assay')['excerpt'])}</blockquote>
 <small>Results · authors’ words</small><blockquote>{e(obj('ghosh','result')['excerpt'])}</blockquote>
-{link('https://doi.org/10.1038/s41419-025-07660-7','Original paper')} · {link(obj('ghosh','figure2')['location'],'Figure 2')} · {more('ghosh')}</article>
-<p>MTT is a readout of metabolic activity used to estimate cell viability. The authors refer to a supplementary analysis for synergy. That analysis is outside this example. The figure and supplement remain at the journal.</p>
+</article>
+<p>MTT is a readout of metabolic activity used to estimate cell viability. CI means combination index. The authors cite a value below one as evidence of synergy in a supplementary analysis. That analysis is outside this example. The figure and supplement remain at the journal.</p>
 <section><small>Your assessment</small><h3>What did the assay measure directly?</h3>Write down the comparison, one other explanation for the result, and the additional evidence you would need to distinguish them.</section>
 {onward('sox5-review.html','Compare judgments')} <p>{link('sox5-files.html','Files for agents')}</p>{cite(sox)}""")
 page('sox5-review.html','SOX5 / Compare judgments','One experiment, two questions',f"""
 <p>{link('sox5.html','Return to the evidence')}</p>
+<p>{link('https://doi.org/10.1038/s41419-025-07660-7','Original paper')} · {link(obj('ghosh','figure2')['location'],'Figure 2')} · {more('ghosh')}</p>
 <h2>What the authors reported</h2><p>{e(art('response')['verdict'])}</p>{link(paths['response'],'Inspect the extraction and its limits')}
 <h2>What the investigator inferred</h2><p>{e(art('assessment')['verdict'])}. {e(art('assessment')['rationale'])}</p>
-<section><small>Follow a citation</small><p><code>@response.verdict</code>uses the source Argument’s judgment. <code>@ghosh#assay</code>addresses the assay description. Both lead to the same experiment. Counting them as separate replications would overstate support.</p></section>
+<section><small>Follow a citation</small><p><code>@response.verdict</code>uses the source Argument’s judgment. <code>@ghosh#assay</code>addresses the assay description. Trace both Grounds. How many independent experiments do they represent?</p></section>
 {onward(paths['assessment'],'Trace both Grounds')}<p>{link('../sal/#GRD-3','Read the SAL citation rule')} · {link('sarcalumenin.html','Try the full investigation')}</p>""")
 g='claude_data_gnomad_rs58255304_v1';p='claude_data_assum2022_srl_protein_v1'
 row=next(r for r in table(g,'counts') if r['key']=='genome_all')
@@ -174,7 +183,10 @@ for case,slug in [(sox,'sox5'),(srl,'sarcalumenin')]:
     lines=['# '+slug.upper()+' · evidence index','',f'[Read the question]({i["evidence"]}) · [Case guide]({i["guide"]}) · [Investigation Manifest]({i["manifest"]})','',
            'Start with the question and source material. Keep the original authors’ interpretation distinct from your own. Record what each observation measures and what it cannot establish. Do not open the investigator review until you have recorded your judgment.']
     if case==srl:lines[1:1]=['',f'Hypothesis from [Anthropic’s Claude Conjectures · Genome Gazing #281]({origin_url}). The SAX investigation is a separate assessment.']
-    if case==sox:lines+=['','Use only the two passages on the question page for the first judgment. The publication JSON includes the abstract and the source Argument includes the authors’ conclusion. Open them afterwards to check your reading.']
+    if case==sox:
+        lines[2]=lines[2].split(' · [Investigation')[0].replace('[Case guide]', '[Case guide without answers]')
+        lines[4]='Record your answer before opening any sources below.'
+        lines+=['','Use only the two passages on the question page for the first judgment. The publication JSON includes the abstract and the source Argument includes the authors’ conclusion. Open them afterwards to check your reading.','','## After recording your own judgment','',f'[Compare judgments]({i["review"]}) · [Investigation Manifest]({i["manifest"]})']
     if case==srl:lines+=['','Read the case guide first. Start with the count and signal tables. The locus summary is derived. Consult the full credible sets only to check details. Defer the protein survey and target description to the audit because they contain investigator interpretations.']
     delayed=[]
     if case==srl:
@@ -196,7 +208,8 @@ for case,slug in [(sox,'sox5'),(srl,'sarcalumenin')]:
                 title=a.get('title',n).replace('[','(').replace(']',')')
                 destination=delayed if n in ('claude_data_survey_srl_protein_v1','claude_data_ot_target_srl_v1') else lines
                 destination.append(f'- {what} · [{title}]({urls[n]}) · {sizes[urls[n]]/1000:.1f} kB')
-    lines+=['','## After recording your own judgment','',f'[Compare judgments]({i["review"]})','']
+    if case==sox:lines+=['','## Investigator assessment','']
+    else:lines+=['','## After recording your own judgment','',f'[Compare judgments]({i["review"]})','']
     lines+=delayed
     if case==srl:lines+=['',f'[Known errors and updated results]({home}sarcalumenin-results.html#known-errors-in-the-published-files)','']
     for n in members[case]:
@@ -220,7 +233,7 @@ def markdown_page(stem,md,source=None):
     html='<p class="origin">These HTML pages render the published files. If you can only read HTML, report “original digests not verified.” You can still assess the evidence shown here.</p>'+html
     html=html.replace('href="RESULTS.md"', 'href="sarcalumenin-results.html"')
     html=html.replace('<table>', '<div class="data"><table>').replace('</table>','</table></div>')
-    links=link(stem+'.md','Markdown')+(' · '+link(source,'Pinned original') if source else '')
+    links=link(stem+'.md','Markdown')+(' · '+link(source,'Original guide or results (separately versioned from the scientific record)') if source else '')
     page(stem+'.html','Scientific Artifact Exchange / Guide',title,html+'<hr><p>'+links+'</p>')
 
 mirrors={url:paths[n] for n,url in urls.items()}
@@ -276,6 +289,7 @@ for i,slug in zip([items[sox],items[srl]],['sox5','sarcalumenin']):
     guide=i['guide_markdown'];mirrors[guide]=slug+'-guide.html'
     md=pinned_text(guide)
     if slug=='sox5':
+        md=md.replace('Read [the extracted Argument]', 'Open [Compare judgments]('+i['review']+'). Read [the extracted Argument]')
         md=md.replace('[the publication excerpts]('+urls['ghosh']+')','[the two passages]('+home+'sox5.html)').replace('Read [the extracted Argument]', 'Now inspect [the publication excerpts including the abstract]('+urls['ghosh']+'). Read [the extracted Argument]').replace('[assessment.json]', '[the assessment]').replace('via the Reference locations','via their source links')
         md=md.replace('](assessment.json)',']('+urls['assessment']+')').replace('](manifest.json)',']('+i['manifest']+')')
     else:

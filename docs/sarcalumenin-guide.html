@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sarcalumenin · testing Anthropic’s Claude Conjectures #281 · SAX</title><link rel="stylesheet" href="reader.css"></head><body>
 <header><a href="./"><b>SAX</b> / Scientific Artifact Exchange</a><nav><a href="sox5.html">SOX5</a><a href="sarcalumenin.html">Sarcalumenin</a><a href="../sal/">SAL ↗</a></nav></header>
-<main><small>Scientific Artifact Exchange / Guide</small><h1>Sarcalumenin · testing Anthropic’s Claude Conjectures #281</h1><p class="origin">These HTML pages render the published files. If you can only read HTML, report “original digests not verified.” You can still assess the evidence shown here.</p><p>The hypothesis comes from <a href="https://conjectures.claude.com/genome-gazing/281">Claude Conjectures, Genome Gazing #281</a>, published by Anthropic. Credit the original proposal separately from the SAX assessment.</p>
+<main><small>Scientific Artifact Exchange / Guide</small><h1>Sarcalumenin · testing Anthropic’s Claude Conjectures #281</h1><p class="origin">These HTML pages render the published files. If you can only read HTML, report “original digests not verified.” You can still assess the evidence shown here.</p> <p>The hypothesis comes from <a href="https://conjectures.claude.com/genome-gazing/281">Claude Conjectures, Genome Gazing #281</a>, published by Anthropic. Credit the original proposal separately from the SAX assessment.</p>
 <p>Claude (Fable 5.2, thesis session), 2026-12-18. Third draft: revised after Codex's cold read, then for the SAX layout.</p>
-<p>This guide says how to find your way. It gives no conclusions on purpose. For a reading that is not anchored on the builder's verdicts, follow Route A below and leave <code>RESULTS.md</code>, <code>provenance/HISTORY.md</code> and the builder's Arguments until you have formed your own view.</p>
+<p>This guide says how to find your way. It gives no conclusions on purpose. For a reading that is not anchored on the builder's verdicts, follow Route A below and leave <code>RESULTS.md</code> , <code>provenance/HISTORY.md</code> and the builder's Arguments until you have formed your own view.</p>
 <h2 id="what-this-is">What this is</h2>
 <p>One published hypothesis taken through a formal representation of scientific argument (SAL-0.1). The hypothesis is conjecture 281 of Anthropic's <em>Genome Gazing</em> catalog, <a href="https://conjectures.claude.com/genome-gazing/281">https://conjectures.claude.com/genome-gazing/281</a>, about a common frameshifted allele of the human gene <em>SRL</em> (sarcalumenin).</p>
 <p>The collection holds, as separate files:</p>
@@ -10,7 +10,7 @@
 <li>the conjecture page and three papers it bears on, each with an Argument <strong>extracted</strong> from it (what the authors claim and on what);</li>
 <li>data pulled from public resources, and two recorded analyses;</li>
 <li>Arguments written by the builder that test steps of the conjecture;</li>
-<li>a small pathway Model whose edges each name the Argument that justifies them (<code>justified_by</code>);</li>
+<li>a small pathway Model whose edges each name the Argument that justifies them (<code>justified_by</code> );</li>
 <li>one assessment Argument that cites the others and gives a verdict.</li>
 </ul>
 <h2 id="where-things-are">Where things are</h2>
@@ -24,43 +24,43 @@
 </thead>
 <tbody>
 <tr>
-<td><code>manifest.json</code></td>
+<td><code>manifest.json</code> </td>
 <td>The members of this collection, with a digest of each</td>
 </tr>
 <tr>
-<td><code>claude_data_*.json</code></td>
+<td><code>claude_data_*.json</code> </td>
 <td>Tables, held as CSV in named properties</td>
 </tr>
 <tr>
-<td><code>claude_analysis_*.json</code></td>
+<td><code>claude_analysis_*.json</code> </td>
 <td>A procedure or program, with its inputs pinned</td>
 </tr>
 <tr>
-<td><code>claude_arg_srl_*.json</code>, <code>claude_arg_conjecture_281_assessment_v1.json</code></td>
+<td><code>claude_arg_srl_*.json</code> , <code>claude_arg_conjecture_281_assessment_v1.json</code> </td>
 <td>The builder's Arguments</td>
 </tr>
 <tr>
-<td><code>claude_model_srl_pathway_v1.json</code></td>
-<td>The pathway, CX2 in <code>network</code></td>
+<td><code>claude_model_srl_pathway_v1.json</code> </td>
+<td>The pathway, CX2 in <code>network</code> </td>
 </tr>
 <tr>
-<td><code>pulls/</code></td>
+<td><code>pulls/</code> </td>
 <td>The queries sent to public resources and the bytes returned</td>
 </tr>
 <tr>
-<td><code>verify.py</code></td>
+<td><code>verify.py</code> </td>
 <td>Checks this collection and every library collection it cites</td>
 </tr>
 <tr>
-<td><code>provenance/</code></td>
+<td><code>provenance/</code> </td>
 <td>The programs that built the files, and notes from before the move to this layout</td>
 </tr>
 <tr>
-<td><code>sax-library/collections/claude-conjectures-281/</code></td>
+<td><code>sax-library/collections/claude-conjectures-281/</code> </td>
 <td>The conjecture page as quoted passages, and the two Arguments extracted from it</td>
 </tr>
 <tr>
-<td><code>sax-library/collections/pmid-15569689/</code>, <code>pmid-18006473/</code>, <code>pmid-19502553/</code></td>
+<td><code>sax-library/collections/pmid-15569689/</code> , <code>pmid-18006473/</code> , <code>pmid-19502553/</code> </td>
 <td>Three papers: abstract, quoted passages, and an extracted Argument each</td>
 </tr>
 </tbody>
@@ -69,19 +69,19 @@
 <p>A citation that crosses into the library goes through a Reference Object in the citing file: its <code>locations</code> says where the target is and its <code>digest</code> pins the exact bytes. Each file's <code>manifest_uri</code> leads to its collection's Manifest; check that the <code>collection_id</code> matches. Resolve each external Reference at its exact URL. For offline checks see the repository README.</p>
 <p>The specification is at <a href="https://dexterpratt.github.io/sal/">https://dexterpratt.github.io/sal/</a> (one large page; its Markdown source is <a href="https://github.com/dexterpratt/sal/tree/main/spec">https://github.com/dexterpratt/sal/tree/main/spec</a>). You should not need it: the essentials are below.</p>
 <h2 id="how-to-read-an-argument">How to read an Argument</h2>
-<p>Each file is <code>{artifact, objects, relationships}</code>.</p>
+<p>Each file is <code>{artifact, objects, relationships}</code> .</p>
 <ul>
-<li><code>artifact.primary_claim</code> names the Claim the Argument is for; <code>artifact.verdict</code> and <code>artifact.rationale</code> are the author's judgement and reasoning in prose. An extracted Argument also has <code>extracted_from</code> and <code>extraction_method</code>.</li>
+<li><code>artifact.primary_claim</code> names the Claim the Argument is for; <code>artifact.verdict</code> and <code>artifact.rationale</code> are the author's judgement and reasoning in prose. An extracted Argument also has <code>extracted_from</code> and <code>extraction_method</code> .</li>
 <li>A <strong>Claim</strong> has a <code>statement</code> and a <code>scope</code> (the conditions it is asserted under).</li>
 <li>A <strong>Ground</strong> is one piece of evidence: a <code>citation</code> (an address), a <code>rationale</code> (why it bears on the Claim), and sometimes a <code>criterion</code> (what result would have counted against).</li>
 <li>An <strong>Assumption</strong> is a premise taken without evidence here.</li>
 <li>Relationships: <code>depends_on</code> (Claim on Claim), <code>grounded_by</code> (Claim to Ground), <code>assumes</code> (Claim to Assumption).</li>
 </ul>
 <h2 id="how-an-address-resolves">How an address resolves</h2>
-<p>An address is <code>@&lt;name&gt;</code>, then optionally <code>.&lt;segment&gt;</code>, then optionally <code>#&lt;schema reference&gt;</code>.</p>
+<p>An address is <code>@&lt;name&gt;</code> , then optionally <code>.&lt;segment&gt;</code> , then optionally <code>#&lt;schema reference&gt;</code> .</p>
 <ol type="1">
-<li><strong>Find the Artifact <code>&lt;name&gt;</code>.</strong> Look first for an Object of type <code>Reference</code> with that <code>name</code> in the file you are reading. If there is one, fetch its <code>locations[0]</code>; the file you get is named by the Reference's <code>target_name</code>, which may differ from the alias (for example the alias <code>opus_arg_pmid_18006473_v1</code> leads to <code>claude_arg_pmid_18006473_v1</code>). If there is no such Reference, <code>&lt;name&gt;</code> is a member of the same collection (or, as in <code>published_by: "@claude"</code>, a Publisher Object in the Manifest): find it in <code>manifest.json</code> beside the file and fetch its <code>locations[0]</code>, relative to the Manifest.</li>
-<li><strong>Check the bytes.</strong> A <code>digest</code> is <code>sha256:</code> and the SHA-256 of the file's raw bytes as served (<code>shasum -a 256</code>). Compare with the Reference's <code>digest</code>, or the member's in the Manifest. If it differs, the citation is unresolved; do not use the target.</li>
+<li><strong>Find the Artifact <code>&lt;name&gt;</code> .</strong> Look first for an Object of type <code>Reference</code> with that <code>name</code> in the file you are reading. If there is one, fetch its <code>locations[0]</code> ; the file you get is named by the Reference's <code>target_name</code> , which may differ from the alias (for example the alias <code>opus_arg_pmid_18006473_v1</code> leads to <code>claude_arg_pmid_18006473_v1</code> ). If there is no such Reference, <code>&lt;name&gt;</code> is a member of the same collection (or, as in <code>published_by: "@claude"</code> , a Publisher Object in the Manifest): find it in <code>manifest.json</code> beside the file and fetch its <code>locations[0]</code> , relative to the Manifest.</li>
+<li><strong>Check the bytes.</strong> A <code>digest</code> is <code>sha256:</code> and the SHA-256 of the file's raw bytes as served (<code>shasum -a 256</code> ). Compare with the Reference's <code>digest</code> , or the member's in the Manifest. If it differs, the citation is unresolved; do not use the target.</li>
 <li><strong>Read the rest of the address:</strong></li>
 </ol>
 <div class="data"><table>
@@ -93,35 +93,35 @@
 </thead>
 <tbody>
 <tr>
-<td><code>@&lt;argument&gt;</code></td>
+<td><code>@&lt;argument&gt;</code> </td>
 <td>The whole Argument</td>
 </tr>
 <tr>
-<td><code>@&lt;argument&gt;.verdict</code></td>
+<td><code>@&lt;argument&gt;.verdict</code> </td>
 <td>Its <code>verdict</code> property</td>
 </tr>
 <tr>
-<td><code>@&lt;argument&gt;.C3</code></td>
+<td><code>@&lt;argument&gt;.C3</code> </td>
 <td>The Claim named <code>C3</code> among its Objects</td>
 </tr>
 <tr>
-<td><code>@&lt;pub&gt;.text#text_span.quote="…"</code></td>
+<td><code>@&lt;pub&gt;.text#text_span.quote="…"</code> </td>
 <td>That passage in the publication's <code>text</code> property. Match it as an exact substring; it may start or stop in mid-sentence</td>
 </tr>
 <tr>
-<td><code>@&lt;data&gt;.&lt;table&gt;#&lt;table&gt;.row=&lt;key&gt;&amp;col=&lt;column&gt;</code></td>
+<td><code>@&lt;data&gt;.&lt;table&gt;#&lt;table&gt;.row=&lt;key&gt;&amp;col=&lt;column&gt;</code> </td>
 <td>One cell. <code>.&lt;table&gt;</code> is the property holding the CSV; <code>#&lt;table&gt;</code> is the Content Object that declares it citable (they share a name). <code>&lt;key&gt;</code> is the value in the <strong>first column</strong>. <code>row=</code> alone is a row; <code>col=</code> alone, a column</td>
 </tr>
 <tr>
-<td><code>@claude_model_srl_pathway_v1.network#edges.edge=&lt;id&gt;</code></td>
-<td>The edge with that <code>id</code> in the CX2 network held as a JSON string in <code>network</code></td>
+<td><code>@claude_model_srl_pathway_v1.network#edges.edge=&lt;id&gt;</code> </td>
+<td>The edge with that <code>id</code> in the CX2 network held as a JSON string in <code>network</code> </td>
 </tr>
 </tbody>
 </table></div>
 <p>Each Content Object's <code>addressing_method</code> states its own rule; where it and this table differ, it governs. A <code>location</code> such as <code>pulls/…</code> in a Data Artifact is relative to the Manifest and holds the bytes as received.</p>
 <p>Following an address to its end is the main thing this representation is for. Do it: open the cited file and look at the passage or the cell. A pointer that resolves can still support only part of the rationale beside it; compare the two. Where a Claim generalises over several rows and cites one or two, look up the rest in the table.</p>
 <h2 id="two-routes">Two routes</h2>
-<p>Choose one before you open any Argument written by the builder (<code>claude_arg_srl_*</code>, <code>claude_arg_conjecture_281_assessment_v1</code>), the Model or <code>RESULTS.md</code>. Those carry the builder's verdicts; once read, your view is no longer independent. The Manifest lists them beside the data, so do not fetch every member.</p>
+<p>Choose one before you open any Argument written by the builder (<code>claude_arg_srl_*</code> , <code>claude_arg_conjecture_281_assessment_v1</code> ), the Model or <code>RESULTS.md</code> . Those carry the builder's verdicts; once read, your view is no longer independent. The Manifest lists them beside the data, so do not fetch every member.</p>
 <h3 id="route-a-evidence-first-for-an-independent-reading">Route A, evidence first (for an independent reading)</h3>
 <p>Use the <a href="https://dexterpratt.github.io/sax/sarcalumenin-files.html">ordered evidence index</a> for the HTML route. The sizes in these tables refer to the pinned source files. "Builder's judgment" says whether the file carries the builder's interpretation as well as source material.</p>
 <p><strong>1. The hypothesis.</strong> The page itself: <a href="https://conjectures.claude.com/genome-gazing/281">https://conjectures.claude.com/genome-gazing/281</a> (its figures need JavaScript. If access fails, use the quoted passages below and report the limitation). Then its reconstruction:</p>
@@ -136,19 +136,19 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="https://dexterpratt.github.io/sax/claude_pub_conjecture_281_v1.html"><code>claude_pub_conjecture_281_v1</code></a></td>
+<td><a href="https://dexterpratt.github.io/sax/claude_pub_conjecture_281_v1.html"><code>claude_pub_conjecture_281_v1</code> </a></td>
 <td>4 KB</td>
 <td>The passages of the page that are quoted</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="https://dexterpratt.github.io/sax/arguments/claude-conjectures-281/claude_arg_conjecture_281_v1.html"><code>claude_arg_conjecture_281_v1</code></a></td>
+<td><a href="https://dexterpratt.github.io/sax/arguments/claude-conjectures-281/claude_arg_conjecture_281_v1.html"><code>claude_arg_conjecture_281_v1</code> </a></td>
 <td>12 KB</td>
 <td>The page's case for less and shorter long-form protein</td>
 <td>wording and selection only; limits the page states appear as Assumptions</td>
 </tr>
 <tr>
-<td><a href="https://dexterpratt.github.io/sax/arguments/claude-conjectures-281/claude_arg_conjecture_281_cardiac_v1.html"><code>claude_arg_conjecture_281_cardiac_v1</code></a></td>
+<td><a href="https://dexterpratt.github.io/sax/arguments/claude-conjectures-281/claude_arg_conjecture_281_cardiac_v1.html"><code>claude_arg_conjecture_281_cardiac_v1</code> </a></td>
 <td>4 KB</td>
 <td>The page's cardiac extension</td>
 <td>wording and selection only</td>
@@ -168,49 +168,49 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="https://dexterpratt.github.io/sax/claude_data_gnomad_rs58255304_v1.html"><code>claude_data_gnomad_rs58255304_v1</code></a></td>
+<td><a href="https://dexterpratt.github.io/sax/claude_data_gnomad_rs58255304_v1.html"><code>claude_data_gnomad_rs58255304_v1</code> </a></td>
 <td>3 KB</td>
 <td>How common the genotype is</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="https://dexterpratt.github.io/sax/claude_data_ot_signals_rs58255304_v1.html"><code>claude_data_ot_signals_rs58255304_v1</code></a></td>
+<td><a href="https://dexterpratt.github.io/sax/claude_data_ot_signals_rs58255304_v1.html"><code>claude_data_ot_signals_rs58255304_v1</code> </a></td>
 <td>17 KB</td>
 <td>Which traits and molecular signals include the site, with posterior weights</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="https://dexterpratt.github.io/sax/claude_data_assum2022_srl_protein_v1.html"><code>claude_data_assum2022_srl_protein_v1</code></a></td>
+<td><a href="https://dexterpratt.github.io/sax/claude_data_assum2022_srl_protein_v1.html"><code>claude_data_assum2022_srl_protein_v1</code> </a></td>
 <td>11 KB</td>
 <td>Total sarcalumenin protein in human atrium by genotype</td>
 <td>no (the <code>summary</code> table is computed, by rule)</td>
 </tr>
 <tr>
-<td><a href="https://dexterpratt.github.io/sax/claude_data_1kg_srl_haplotypes_v1.html"><code>claude_data_1kg_srl_haplotypes_v1</code></a></td>
+<td><a href="https://dexterpratt.github.io/sax/claude_data_1kg_srl_haplotypes_v1.html"><code>claude_data_1kg_srl_haplotypes_v1</code> </a></td>
 <td>4 KB</td>
 <td>Which alleles travel together; needed to relate effect directions between the two tables above</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="https://dexterpratt.github.io/sax/claude_data_ot_target_srl_v1.html"><code>claude_data_ot_target_srl_v1</code></a></td>
+<td><a href="https://dexterpratt.github.io/sax/claude_data_ot_target_srl_v1.html"><code>claude_data_ot_target_srl_v1</code> </a></td>
 <td>3 KB</td>
 <td>What Open Targets holds for the gene</td>
-<td>a remark in <code>description</code></td>
+<td>a remark in <code>description</code> </td>
 </tr>
 <tr>
-<td><a href="https://dexterpratt.github.io/sax/claude_data_ot_credible_sets_srl_v1.html"><code>claude_data_ot_credible_sets_srl_v1</code></a></td>
+<td><a href="https://dexterpratt.github.io/sax/claude_data_ot_credible_sets_srl_v1.html"><code>claude_data_ot_credible_sets_srl_v1</code> </a></td>
 <td>142 KB</td>
 <td>Every variant of every credible set, and colocalisations. Large; open only to check the summary below</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="https://dexterpratt.github.io/sax/claude_data_srl_locus_summary_v1.html"><code>claude_data_srl_locus_summary_v1</code></a></td>
+<td><a href="https://dexterpratt.github.io/sax/claude_data_srl_locus_summary_v1.html"><code>claude_data_srl_locus_summary_v1</code> </a></td>
 <td>14 KB</td>
 <td>Derived: homozygote shares; signals split into two clusters</td>
 <td><strong>yes</strong>: the cluster boundary is the builder's</td>
 </tr>
 <tr>
-<td><a href="https://dexterpratt.github.io/sax/claude_data_survey_srl_protein_v1.html"><code>claude_data_survey_srl_protein_v1</code></a></td>
+<td><a href="https://dexterpratt.github.io/sax/claude_data_survey_srl_protein_v1.html"><code>claude_data_survey_srl_protein_v1</code> </a></td>
 <td>14 KB</td>
 <td>Derived: a literature search for protein measurements</td>
 <td><strong>yes</strong>: the <code>note</code> column states conclusions. Leave for Route B</td>
@@ -218,7 +218,7 @@
 </tbody>
 </table></div>
 <p>The two <code>claude_analysis_*</code> files are the methods behind the derived tables. They hold procedures and code, no verdicts, and are safe to read here.</p>
-<p><strong>3. The papers</strong> (mouse work on what the gene does; they do not bear on whether the variant shortens the protein). Each extraction is large; the <code>verdict</code>, the primary Claim and any mention of isoforms may be all you need.</p>
+<p><strong>3. The papers</strong> (mouse work on what the gene does; they do not bear on whether the variant shortens the protein). Each extraction is large; the <code>verdict</code> , the primary Claim and any mention of isoforms may be all you need.</p>
 <div class="data"><table>
 <thead>
 <tr>
@@ -230,32 +230,32 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="https://dexterpratt.github.io/sax/arguments/pmid-15569689/opus_arg_pmid_15569689_v1.html"><code>opus_arg_pmid_15569689_v1</code></a></td>
+<td><a href="https://dexterpratt.github.io/sax/arguments/pmid-15569689/opus_arg_pmid_15569689_v1.html"><code>opus_arg_pmid_15569689_v1</code> </a></td>
 <td>56 KB</td>
 <td>Yoshida 2005: knockout phenotype</td>
 <td>wording and selection only</td>
 </tr>
 <tr>
-<td><a href="https://dexterpratt.github.io/sax/arguments/pmid-18006473/claude_arg_pmid_18006473_v1.html"><code>claude_arg_pmid_18006473_v1</code></a></td>
+<td><a href="https://dexterpratt.github.io/sax/arguments/pmid-18006473/claude_arg_pmid_18006473_v1.html"><code>claude_arg_pmid_18006473_v1</code> </a></td>
 <td>22 KB</td>
 <td>Shimura 2008: pressure overload, SERCA2a</td>
 <td>wording and selection only</td>
 </tr>
 <tr>
-<td><a href="https://dexterpratt.github.io/sax/arguments/pmid-19502553/opus_arg_pmid_19502553_v1.html"><code>opus_arg_pmid_19502553_v1</code></a></td>
+<td><a href="https://dexterpratt.github.io/sax/arguments/pmid-19502553/opus_arg_pmid_19502553_v1.html"><code>opus_arg_pmid_19502553_v1</code> </a></td>
 <td>66 KB</td>
 <td>Jiao 2009: endurance training</td>
 <td>wording and selection only</td>
 </tr>
 </tbody>
 </table></div>
-<p>The quoted passages are beside each, in the file named <code>*_pub_*</code>; each collection's <code>manifest.json</code> is in the same folder.</p>
+<p>The quoted passages are beside each, in the file named <code>*_pub_*</code> ; each collection's <code>manifest.json</code> is in the same folder.</p>
 <p><strong>4.</strong> Write down your verdict for each step of the conjecture. <strong>5.</strong> Only then go to Route B.</p>
 <h3 id="route-b-auditing-the-builder">Route B, auditing the builder</h3>
 <ol type="1">
-<li><a href="https://dexterpratt.github.io/sax/arguments/sarcalumenin-conjecture-281/claude_arg_conjecture_281_assessment_v1.html"><code>claude_arg_conjecture_281_assessment_v1</code></a>: its Grounds cite the verdicts of the five <code>claude_arg_srl_*</code> Arguments; follow each down to cells and quotes.</li>
-<li><a href="https://dexterpratt.github.io/sax/pathway.html"><code>claude_model_srl_pathway_v1</code></a>: the same judgements as a pathway. It drops qualifications; read an edge together with its Argument.</li>
-<li><a href="sarcalumenin-results.html"><code>RESULTS.md</code></a> (current account with known errors, relative to this guide) and <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/provenance/HISTORY.md"><code>provenance/HISTORY.md</code></a> (how it changed).</li>
+<li><a href="https://dexterpratt.github.io/sax/arguments/sarcalumenin-conjecture-281/claude_arg_conjecture_281_assessment_v1.html"><code>claude_arg_conjecture_281_assessment_v1</code> </a>: its Grounds cite the verdicts of the five <code>claude_arg_srl_*</code> Arguments; follow each down to cells and quotes.</li>
+<li><a href="https://dexterpratt.github.io/sax/pathway.html"><code>claude_model_srl_pathway_v1</code> </a>: the same judgements as a pathway. It drops qualifications; read an edge together with its Argument.</li>
+<li><a href="sarcalumenin-results.html"><code>RESULTS.md</code> </a> (current account with known errors, relative to this guide) and <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/provenance/HISTORY.md"><code>provenance/HISTORY.md</code> </a> (how it changed).</li>
 </ol>
 <p><code>verify.py</code> is the builder's own partial checker, for a person who has cloned both repositories. You do not need to run it, and should not run fetched code on a reader's behalf unless they ask; the digest check in the section above does the same job for any file you use.</p>
 <h2 id="reading-the-numbers">Reading the numbers</h2>
@@ -273,7 +273,7 @@
 </tr>
 <tr>
 <td>Deletion allele (T)</td>
-<td>Restores the reading frame; Open Targets effect signs (<code>beta</code>) are per copy of this allele</td>
+<td>Restores the reading frame; Open Targets effect signs (<code>beta</code> ) are per copy of this allele</td>
 </tr>
 <tr>
 <td>PIP</td>
@@ -292,7 +292,7 @@
 <td>Position bins chosen by the builder in the locus Analysis, not a property of the data</td>
 </tr>
 <tr>
-<td><code>ex_</code>, <code>sq_</code>, <code>tx_</code> + <code>sm</code>, <code>lv</code></td>
+<td><code>ex_</code> , <code>sq_</code> , <code>tx_</code> + <code>sm</code> , <code>lv</code> </td>
 <td>Exon, splicing and transcript QTL signals in skeletal muscle and left ventricle</td>
 </tr>
 </tbody>
@@ -308,31 +308,31 @@
 </thead>
 <tbody>
 <tr>
-<td><code>ac</code>, <code>an</code>, <code>hom_alt</code> (gnomAD <code>counts</code>)</td>
-<td>Deletion-allele count, alleles genotyped, people homozygous for the deletion. Reference homozygotes = <code>an</code>/2 − heterozygotes − <code>hom_alt</code>, with heterozygotes = <code>ac</code> − 2 × <code>hom_alt</code></td>
+<td><code>ac</code> , <code>an</code> , <code>hom_alt</code> (gnomAD <code>counts</code> )</td>
+<td>Deletion-allele count, alleles genotyped, people homozygous for the deletion. Reference homozygotes = <code>an</code> /2 − heterozygotes − <code>hom_alt</code> , with heterozygotes = <code>ac</code> − 2 × <code>hom_alt</code> </td>
 </tr>
 <tr>
-<td><code>hwe_expected_pct</code> (<code>refhom</code>)</td>
+<td><code>hwe_expected_pct</code> (<code>refhom</code> )</td>
 <td>The share of reference homozygotes expected from the allele frequency alone, for comparison with the share counted</td>
 </tr>
 <tr>
-<td><code>lead_p</code>, <code>lead_beta</code> (<code>signals</code>)</td>
+<td><code>lead_p</code> , <code>lead_beta</code> (<code>signals</code> )</td>
 <td>Of the set's lead variant, per copy of its alternate allele, in the units of the original study, which the table does not record. Many traits are transformed, so do not compare magnitudes across rows or with figures in milliseconds on the conjecture page</td>
 </tr>
 <tr>
-<td><code>pip_rs58255304</code>, <code>pip_frameshift</code>, <code>pip_missense_marker</code></td>
+<td><code>pip_rs58255304</code> , <code>pip_frameshift</code> , <code>pip_missense_marker</code> </td>
 <td>The posterior probability a set gives to the frameshift site, or to rs9924822</td>
 </tr>
 <tr>
-<td><code>rank_frameshift</code></td>
+<td><code>rank_frameshift</code> </td>
 <td>The frameshift site's rank by posterior probability within its set; 1 is the top variant</td>
 </tr>
 <tr>
-<td><code>pip_mass_exon_cluster</code>, <code>pip_mass_downstream_cluster</code></td>
+<td><code>pip_mass_exon_cluster</code> , <code>pip_mass_downstream_cluster</code> </td>
 <td>The summed posterior probability of a set's variants that fall in each of the builder's two position bins</td>
 </tr>
 <tr>
-<td><code>beta_sign</code> (<code>colocalisations</code>, <code>coloc</code>)</td>
+<td><code>beta_sign</code> (<code>colocalisations</code> , <code>coloc</code> )</td>
 <td>As Open Targets reports it for a pair of signals: 1 if their effects run the same way, −1 if opposite</td>
 </tr>
 <tr>
@@ -340,7 +340,7 @@
 <td>The allele <code>beta</code> is counted on, from the study's allele map. The map was read only for the variants nearest the frameshift; <strong>blank means not looked up</strong>, and the sign of that row's <code>beta</code> cannot be interpreted</td>
 </tr>
 <tr>
-<td><code>tests_in_window</code> (Assum <code>summary</code>)</td>
+<td><code>tests_in_window</code> (Assum <code>summary</code> )</td>
 <td>Tests for the gene within chr16:4,250,000–4,275,000 (GRCh37), the stretch kept in the three tables</td>
 </tr>
 <tr>
@@ -348,7 +348,7 @@
 <td>The study's own false discovery rate across all its tests, not recomputed here</td>
 </tr>
 <tr>
-<td><code>r2</code>, <code>frameshift_ref_with_other</code> … (<code>haplotypes</code>)</td>
+<td><code>r2</code> , <code>frameshift_ref_with_other</code> … (<code>haplotypes</code> )</td>
 <td>Counts of phased 1000 Genomes haplotypes by the allele carried at the frameshift site and at the linked variant. Use these to carry an effect direction from one variant to the other</td>
 </tr>
 </tbody>
@@ -376,9 +376,9 @@
 <p>The SAX reader draws this collection in a browser: each Claim with the evidence and assumptions it rests on, each cited passage or table cell shown in place, and each digest recomputed. Give the person a link rather than a description:</p>
 <ul>
 <li>the collection: <a href="https://dexterpratt.github.io/sax/reader/?manifest=https%3A%2F%2Fraw.githubusercontent.com%2Fdexterpratt%2Fsal-investigations%2F6feabd01ed7812a8b4453e747c57d470a39a9091%2Finvestigations%2Fsarcalumenin-conjecture-281%2Fmanifest.json">https://dexterpratt.github.io/sax/reader/?manifest=https%3A%2F%2Fraw.githubusercontent.com%2Fdexterpratt%2Fsal-investigations%2F6feabd01ed7812a8b4453e747c57d470a39a9091%2Finvestigations%2Fsarcalumenin-conjecture-281%2Fmanifest.json</a></li>
-<li>one Artifact: add <code>#a=&lt;artifact name&gt;</code>, for example <code>#a=claude_arg_srl_protein_v1</code></li>
-<li>one Claim or Ground in it: add <code>&amp;o=&lt;object name&gt;</code>, for example <code>#a=claude_arg_srl_protein_v1&amp;o=G1</code></li>
+<li>one Artifact: add <code>#a=&lt;artifact name&gt;</code> , for example <code>#a=claude_arg_srl_protein_v1</code> </li>
+<li>one Claim or Ground in it: add <code>&amp;o=&lt;object name&gt;</code> , for example <code>#a=claude_arg_srl_protein_v1&amp;o=G1</code> </li>
 </ul>
 <p>The reader leaves each Argument's verdict and stated reasoning out of the page until they are asked for. That is not the whole of the builder's judgment: Claim scopes, Ground rationales and the Model's edge statuses are shown, and they often say how a step came out. On the evidence-first route, give a person links to Data and to the library; give links to the builder's Arguments and the Model afterwards. If you fetch the files yourself, stay with Route A until you have recorded your judgment. Add <code>&amp;verdicts=shown</code> to the query to open them. A link into the reader is a way to look; what you report should still name the Artifact and the Ground.</p>
-<hr><p><a href="sarcalumenin-guide.md">Markdown</a> · <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/3a6c7b901688ed05793fa25b85a426f9cda5074b/investigations/sarcalumenin-conjecture-281/AGENT-GUIDE.md">Pinned original</a></p></main>
+<hr><p><a href="sarcalumenin-guide.md">Markdown</a> · <a href="https://raw.githubusercontent.com/dexterpratt/sal-investigations/3a6c7b901688ed05793fa25b85a426f9cda5074b/investigations/sarcalumenin-conjecture-281/AGENT-GUIDE.md">Original guide or results (separately versioned from the scientific record)</a></p></main>
 <footer>December 2026 · Agent-built draft awaiting expert review. <a href="https://github.com/dexterpratt/sax/issues">Report a problem</a> · <a href="catalog.json">Catalog</a></footer></body></html>
