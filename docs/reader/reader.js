@@ -165,8 +165,10 @@ async function citationHTML(ctx, addr) {
   let body = '';
   if (a.type === 'Argument') {
     const who = a.extracted_from ? `as extracted by ${esc(a.published_by)} from ${esc((a.authors || []).slice(0, 2).join(', '))}${(a.authors || []).length > 2 ? ' et al.' : ''}` : `by ${esc((a.authors || [a.published_by]).join(', '))}`;
-    if (!r.segs.length || r.segs[0] === 'verdict') body = where(`${r.segs.length ? 'The verdict' : 'The whole'} of the Argument`) + (EVIDENCE_FIRST ? `<details class="fold late-verdict"><summary>Show the verdict cited</summary><blockquote></blockquote></details>` : `<blockquote>${prose(a.verdict)}</blockquote>`) + `<div class="small muted">${who}</div>`;
-    if (EVIDENCE_FIRST) lateVerdicts.set(addr, a.verdict);
+    if (!r.segs.length || r.segs[0] === 'verdict') {
+      body = where(`${r.segs.length ? 'The verdict' : 'The whole'} of the Argument`) + (EVIDENCE_FIRST ? `<details class="fold late-verdict"><summary>Show the verdict cited</summary><blockquote></blockquote></details>` : `<blockquote>${prose(a.verdict)}</blockquote>`) + `<div class="small muted">${who}</div>`;
+      if (EVIDENCE_FIRST) lateVerdicts.set(addr, a.verdict);
+    }
     else {
       const c = objs.find((o) => o.name === r.segs[0] && o.type === 'Claim');
       body = c ? where(`Claim ${esc(c.name)} of the Argument`, c.name) + `<blockquote>${prose(c.statement)}</blockquote><div class="small muted">Scope: ${esc(c.scope || 'not stated')} · ${who}</div>`
