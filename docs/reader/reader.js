@@ -150,6 +150,8 @@ function columnHTML(rows, col) {
   const shown = list.slice(0, 12).map(([v, n]) => `<tr><td>${esc(v === '' ? '(empty)' : v)}</td><td>${n}</td></tr>`).join('');
   return `<table><tr><th>${esc(col)}</th><th>rows</th></tr>${shown}</table><p class="small muted">${rows.length - 1} rows, ${list.length} distinct value${list.length > 1 ? 's' : ''}${list.length > 12 ? '; the 12 most frequent shown' : ''}.</p>`;
 }
+// A cited verdict is also kept out of the page until asked for.
+const lateVerdicts = new Map();
 async function citationHTML(ctx, addr) {
   const r = await resolve(ctx, addr);
   const tail = `<div class="addr">${esc(addr)}</div>`;
@@ -163,7 +165,8 @@ async function citationHTML(ctx, addr) {
   let body = '';
   if (a.type === 'Argument') {
     const who = a.extracted_from ? `as extracted by ${esc(a.published_by)} from ${esc((a.authors || []).slice(0, 2).join(', '))}${(a.authors || []).length > 2 ? ' et al.' : ''}` : `by ${esc((a.authors || [a.published_by]).join(', '))}`;
-    if (!r.segs.length || r.segs[0] === 'verdict') body = where(`${r.segs.length ? 'The verdict' : 'The whole'} of the Argument`) + `<blockquote>${prose(a.verdict)}</blockquote><div class="small muted">${who}</div>`;
+    if (!r.segs.length || r.segs[0] === 'verdict') body = where(`${r.segs.length ? 'The verdict' : 'The whole'} of the Argument`) + (EVIDENCE_FIRST ? `<details class="fold late-verdict"><summary>Show the verdict cited</summary><blockquote></blockquote></details>` : `<blockquote>${prose(a.verdict)}</blockquote>`) + `<div class="small muted">${who}</div>`;
+    if (EVIDENCE_FIRST) lateVerdicts.set(addr, a.verdict);
     else {
       const c = objs.find((o) => o.name === r.segs[0] && o.type === 'Claim');
       body = c ? where(`Claim ${esc(c.name)} of the Argument`, c.name) + `<blockquote>${prose(c.statement)}</blockquote><div class="small muted">Scope: ${esc(c.scope || 'not stated')} · ${who}</div>`
@@ -370,7 +373,7 @@ async function showArtifact(coll, name, obj) {
   if (focusEl) { focusEl.classList.add('focus'); for (let p = focusEl.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true; focusEl.scrollIntoView({ block: 'center' }); }
   else window.scrollTo(0, 0);
   const marked = document.querySelector('.passage.focus'); if (marked && !focusEl) marked.scrollIntoView({ block: 'center' });
-  for (const box of $main.querySelectorAll('[data-cite]')) citationHTML(ctx, box.dataset.cite).then((h) => { box.innerHTML = h; wire(ctx, box); });
+  for (const box of $main.querySelectorAll('[data-cite]')) citationHTML(ctx, box.dataset.cite).then((h) => { box.innerHTML = h; wire(ctx, box); const lv = box.querySelector('.late-verdict'); if (lv) lv.addEventListener('toggle', () => { if (lv.open) lv.querySelector('blockquote').innerHTML = prose(lateVerdicts.get(box.dataset.cite)); }); });
   const current = document.getElementById('citedby');
   citedBy(ctx).then((h) => { const c = document.getElementById('citedby'); if (c && c === current) c.innerHTML = h; });
 }
